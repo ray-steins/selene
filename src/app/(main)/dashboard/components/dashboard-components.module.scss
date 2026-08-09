@@ -93,3 +93,33 @@
     }
   }
 }
+
+// Header
+.head {
+  display: flex;
+
+  width: 100%;
+  max-height: 50px;
+
+  padding: var(--unit-8px);
+
+  border-bottom: 1.5px solid var(--color-border);
+
+  &>* {
+    flex: 1;
+  }
+
+  &__left {
+    display: flex;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+
+    padding-right: var(--unit-32px);
+
+    // background-color: red;
+  }
+}

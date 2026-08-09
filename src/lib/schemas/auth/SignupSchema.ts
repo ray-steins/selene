@@ -13,15 +13,15 @@ export const SignupSchema = z.object({
     error: emailErr.invalid.error,
   })).trim(),
   password: z
-  .string()
-  .min(passwordReq.minLength, {
-    error: passwordErr.improperLength.error
-  })
-  .max(passwordReq.maxLength, {
-    error: passwordErr.improperLength.error
-  })
-  .regex(/[0-9]/, {
-    error: passwordErr.missing.error
-  })
-  .trim(),
+    .string()
+    .min(passwordReq.minLength, {
+      error: passwordErr.improperLength.error
+    })
+    .max(passwordReq.maxLength, {
+      error: passwordErr.improperLength.error
+    })
+    .regex(/[0-9]/, {
+      error: passwordErr.missing.error
+    })
+    .trim(),
 })

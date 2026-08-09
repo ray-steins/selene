@@ -8,11 +8,11 @@ export const SigninSchema = z.object({
     error: emailErr.invalid.error,
   })).trim(),
   password: z
-  .string()
-  .trim()
-  .refine((val) => {
-    return val.length >= 6 && /[0-9]/.test(val);
-  }, {
-    error: 'PASSWORD_INVALID',
-  })
+    .string()
+    .trim()
+    .refine((val) => {
+      return val.length >= 6 && /[0-9]/.test(val);
+    }, {
+      error: 'PASSWORD_INVALID',
+    })
 });

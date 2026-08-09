@@ -1,5 +1,5 @@
 import { AssignmentStatus } from "@/generated/prisma/client";
-import type { Assignment, Class } from "@/generated/prisma/client";
+import type { Assignment, AssignmentType, Class } from "@/generated/prisma/client";
 import { getStartAndEndOfDate } from "./utils/dateUtils";
 
 export type AssignmentWithClass = ({
@@ -10,9 +10,15 @@ export type AssignmentStatusFilterMode = 'recent' | 'past-due' | 'completed';
 export type AssignmentDueFilterMode = 'day' | 'week' | 'month';
 
 export const AssignmentStatusColors: Record<AssignmentStatus, string> = {
-  'completed': 'var(--color-semantic-ok)',
-  'pastdue': 'var(--color-semantic-warning)',
-  'pending': 'var(--color-mute)'
+  COMPLETED: 'var(--color-semantic-ok)',
+  PASTDUE: 'var(--color-semantic-warning)',
+  PENDING: 'var(--color-mute)'
+}
+
+export const AssignmentMappedTypes: Record<AssignmentType, string> = {
+  HOMEWORK: 'Homework',
+  PERFORMANCETASK: 'Performance Task',
+  ILT: 'ILT Task'
 }
 
 export function filterAssignmentOnStatus(
@@ -20,9 +26,9 @@ export function filterAssignmentOnStatus(
   mode: AssignmentStatusFilterMode
 ) {
   const modeToStatus: Record<AssignmentStatusFilterMode, AssignmentStatus> = {
-    recent: 'pending',
-    "past-due": 'pastdue',
-    completed: 'completed'
+    recent: 'PENDING',
+    "past-due": 'PASTDUE',
+    completed: 'COMPLETED'
   }
 
   return assignments.filter(v => v.status === modeToStatus[mode]);

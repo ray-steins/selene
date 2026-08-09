@@ -15,10 +15,10 @@ export async function verifyAssignmentStatus<T extends AssignmentWithClass>(assi
   }))?.completedAssignments;
 
   if (userCompletedAssignments?.some(v => v.slug === assignment.slug)) {
-    return { ...assignment, status: 'completed' };
+    return { ...assignment, status: 'COMPLETED' };
   }
-  if (addDays(submissionDate, 1) < new Date() && assignment.status !== 'completed') {
-    return { ...assignment, status: 'pastdue' };
+  if (addDays(submissionDate, 1) < new Date() && assignment.status !== 'COMPLETED') {
+    return { ...assignment, status: 'PASTDUE' };
   }
 
 
@@ -48,6 +48,8 @@ export async function getAssignmentBySlug(slug: string, userId?: string) {
       classes: true
     }
   });
+
+  console.log(assignment);
 
   if (!assignment) {
     return undefined;

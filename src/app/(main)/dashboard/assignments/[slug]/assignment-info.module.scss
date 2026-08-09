@@ -8,7 +8,7 @@
       @include flex-column(var(--unit-8px));
 
       &__main {
-        @include flex-column(var(--unit-4px));
+        @include flex-column();
       }
     }
   }
@@ -20,7 +20,7 @@
 }
 
 .minor-1 {
-  font-size: var(--font-size-m);
+  font-size: var(--font-size-xsm);
   color: var(--color-mute-partial);
 }
 

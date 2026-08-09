@@ -24,11 +24,11 @@ export default function ClassSlugClient({
         <section className={style['class-info-wrapper__assignment-section__upper']}>
           <DashboardPercentageContianer title='Total Assignments'
             max={data.assignments.length}
-            value={data.assignments.filter(v => v.status === 'completed').length}
+            value={data.assignments.filter(v => v.status === 'COMPLETED').length}
           />
           <DashboardPercentageContianer title='Total Assignments This Week' 
             max={assignmentsThisWeek.length}
-            value={assignmentsThisWeek.filter(v => v.status === 'completed').length}
+            value={assignmentsThisWeek.filter(v => v.status === 'COMPLETED').length}
           />
         </section>
         <section className={style['class-info-wrapper__assignment-section__lower']}>

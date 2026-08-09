@@ -60,11 +60,11 @@ export default function AssignmentsPageClient({
         <section className={style['assignment-lists-wrapper__main__upper']}>
           <DashboardPercentageContianer title='Completed assignments' 
             max={assignments.length}
-            value={assignments.filter(v => v.status === 'completed').length}
+            value={assignments.filter(v => v.status === 'COMPLETED').length}
           />
           <DashboardPercentageContianer title='Completed assignments this week' 
             max={filteredAssignmentsOnDate.week.length}
-            value={filteredAssignmentsOnDate.week.filter(v => v.status === 'completed').length}
+            value={filteredAssignmentsOnDate.week.filter(v => v.status === 'COMPLETED').length}
           />
         </section>
         <section className={style['assignment-lists-wrapper__main__lower']}>

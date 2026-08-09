@@ -6,7 +6,7 @@ import { ROUTES } from '@/configs/app.config';
 import TabSwitch, { TabSwitchData } from '@/components/containers/Tabswitch';
 import Link from 'next/link';
 import DashboardContainer from './DashboardContainer';
-import { AssignmentStatusColors, AssignmentWithClass } from '@/lib/assignments';
+import { AssignmentMappedTypes, AssignmentStatusColors, AssignmentWithClass } from '@/lib/assignments';
 import { capitalize } from '@/lib/utils/stringUtils';
 
 type AssignmentListProps = {
@@ -55,6 +55,7 @@ function AssignmentListTable({
               <th>#</th>
               <th>Title</th>
               <th>Class(es)</th>
+              <th>Type</th>
               <th>Submission Date</th>
               { showStatus && <th>Status</th> }
             </tr>
@@ -73,6 +74,7 @@ function AssignmentListTable({
                   <td>{ index }</td>
                   <td>{ v.title }</td>
                   <td>{ classes }</td>
+                  <td>{ AssignmentMappedTypes[v.type] }</td>
                   <td>{ submissionDate }</td>
                   { showStatus && 
                     <td>

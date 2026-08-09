@@ -8,10 +8,16 @@ datasource db {
 }
 
 enum AssignmentStatus {
-  pending
-  pastdue
-  completed
+  PENDING   @map("pending")
+  PASTDUE   @map("past_due")
+  COMPLETED @map("completed")
 }
+
+enum AssignmentType {
+  PERFORMANCETASK @map("performance_task")
+  HOMEWORK        @map("homework")
+  ILT             @map("ilt")
+} 
 
 model User {
   id            String   @id @default(uuid())
@@ -99,7 +105,8 @@ model Assignment {
 
   totalScore Int?
 
-  status AssignmentStatus @default(pending)
+  status AssignmentStatus @default(PENDING)
+  type   AssignmentType   @default(HOMEWORK)
 
   classes          Class[]
   usersCompleted   User[]
