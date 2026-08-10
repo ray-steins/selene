@@ -49,8 +49,6 @@ export async function getAssignmentBySlug(slug: string, userId?: string) {
     }
   });
 
-  console.log(assignment);
-
   if (!assignment) {
     return undefined;
   }

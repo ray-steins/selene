@@ -51,7 +51,7 @@
 
   min-width: 200px;
   height: 100%;
-  border-right: var(--contianer-border-size) solid var(--color-border);
+  border-right: var(--container-border-size) solid var(--color-border);
 
   &__new-button-wrapper {
     @include horizontal-padding(var(--unit-16px), 0);

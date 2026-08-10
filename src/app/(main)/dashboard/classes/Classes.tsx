@@ -47,10 +47,7 @@ function ClassCard({
             value={value}
             ref={inputRef}
             onChange={(e) => setValue(e.target.value)}
-            onBlur={(e) => {
-              console.log(data.name, 'blurred');
-              commit();
-            }}
+            onBlur={commit}
             onKeyDown={(e) => {
               if (e.key === 'Enter') commit();
               if (e.key === 'Escape') {

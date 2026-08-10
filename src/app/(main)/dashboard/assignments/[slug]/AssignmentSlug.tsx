@@ -9,8 +9,8 @@ import { GhostButton, PrimaryButton } from "@/components/ui/buttons";
 import { startTransition, useContext, useOptimistic, useState } from "react";
 import { markCompleteAssignmentForUser, unmarkCompleteAssignmentForUser } from "@/actions/user";
 import { UserContext } from "@/contexts/UserContex";
-import { titleCase } from "@/lib/utils/stringUtils";
 import { AssignmentMappedTypes } from "@/lib/assignments";
+import DashboardContainer from "../../components/ui/DashboardContainer";
 
 function MarkCompleteButton({
   slug,
@@ -67,8 +67,6 @@ function MarkCompleteButton({
 
 export default function AssignmentSlugClient({ data }: { data: AssignmentComplete }) {
   if (!data) notFound();
-
-  console.log(data.type);
   
   const [completed, setCompleted] = useState(data.status === 'COMPLETED');
 
@@ -77,28 +75,36 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
 
   return (
     <div className={style['assignment-info-wrapper']}>
-      <div className={style['assignment-info-wrapper__info-container']}>
+      <DashboardContainer className={style['assignment-info-wrapper__info-container']}>
         <div className={style['assignment-info-wrapper__info-container__title']}>
           <div className={style['assignment-info-wrapper__info-container__title__main']}>
-            <span className={style['minor-1']}>{ AssignmentMappedTypes[data.type] }</span>
-            <span className={style['title']}>{ data.title }</span>
+            <div className={style['assignment-info-wrapper__info-container__title__main__upper']}>
+              <span className={style['minor-1']}>{ AssignmentMappedTypes[data.type] }</span>
+              <span className={style['title']}>{ data.title }</span>
+            </div>
             <span>{ classes }</span> 
-          </div> 
-          <span className={style['minor-2']}>To be submitted on <i>{ submissionDate }</i></span>
-          <div>
-            <MarkCompleteButton 
-              slug={data.slug}
-              isCompleted={completed}
-              setIsCompleted={setCompleted}
-            />
-          </div>          
+          </div>
+          <div className={style['assignment-info-wrapper__info-container__title__submission-details']}>
+            <span className={style['minor-2']}>To be submitted on <i>{ submissionDate }</i></span>
+            <div>
+              <MarkCompleteButton 
+                slug={data.slug}
+                isCompleted={completed}
+                setIsCompleted={setCompleted}
+              />
+            </div>
+          </div>
         </div>
         <div className={style['assignment-info-wrapper__info-container__lower']}>
           <p style={{
             whiteSpace: 'pre-line'
           }}>{ data.description }</p>
         </div>
-      </div>
+      </DashboardContainer>
+      <DashboardContainer title="Assignments from the Same Class"
+        className={style['assignment-info-wrapper__similar-assignments']}>
+
+      </DashboardContainer>
     </div>
   )
 } 

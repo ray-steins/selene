@@ -3,7 +3,7 @@
 import { notFound } from "next/navigation";
 import { ClassComplete } from "./page";
 import { AssignmentDisplay } from "../../components/ui/AssignmentDisplay/AssignmentDisplay";
-import { DashboardPercentageContianer } from "../../components/ui/DashboardContainer";
+import { DashboardPercentagecontainer } from "../../components/ui/DashboardContainer";
 
 import style from './class-info.module.scss';
 import { filterAssignmentOnDue } from "@/lib/assignments";
@@ -22,11 +22,11 @@ export default function ClassSlugClient({
       <h3>{ data.name }</h3>
       <section className={style['class-info-wrapper__assignment-section']}>
         <section className={style['class-info-wrapper__assignment-section__upper']}>
-          <DashboardPercentageContianer title='Total Assignments'
+          <DashboardPercentagecontainer title='Total Assignments'
             max={data.assignments.length}
             value={data.assignments.filter(v => v.status === 'COMPLETED').length}
           />
-          <DashboardPercentageContianer title='Total Assignments This Week' 
+          <DashboardPercentagecontainer title='Total Assignments This Week' 
             max={assignmentsThisWeek.length}
             value={assignmentsThisWeek.filter(v => v.status === 'COMPLETED').length}
           />

@@ -29,14 +29,7 @@
 
 .dashboard-container {
   @include flex-column(var(--unit-8px));
-
-  width: 100%;
-
-  background-color: var(--color-background-container);
-  border: var(--contianer-border-size) solid var(--color-border);
-  border-radius: var(--border-radius-container);
-
-  padding: var(--unit-16px);
+  @include dashboard-container;
 
   &__title {
     font-size: var(--font-size-xl);

@@ -52,3 +52,11 @@
   padding-left: $left;
   padding-right: $right;
 }
+
+@mixin dashboard-container {
+  background-color: var(--color-background-container);
+  border: var(--container-border-size) solid var(--color-border);
+  border-radius: var(--border-radius-container);
+
+  padding: var(--unit-16px);
+}

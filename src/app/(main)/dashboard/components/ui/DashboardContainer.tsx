@@ -15,9 +15,11 @@ export default function DashboardContainer({
       className={`${style['dashboard-container']} ${className}`}
       {...props}
     >
-      <div>
-        <h1 className={style['dashboard-container__title']}>{ title }</h1>
-      </div>
+      {title && (
+        <div>
+          <h1 className={style['dashboard-container__title']}>{ title }</h1>
+        </div>        
+      )}
       { children }
     </div>
   )
@@ -42,7 +44,7 @@ export function DashboardMinorContainer({
   )
 }
 
-export function DashboardPercentageContianer({
+export function DashboardPercentagecontainer({
   title,
   value,
   max,
@@ -84,7 +86,7 @@ export function DashboardPercentageContianer({
               }}
             />
           </div>
-          <span className={style['dashboard-percentage-contianer-wrapper__progress-bar__percentage']}>{ Math.round(perecentage) }%</span>
+          <span className={style['dashboard-percentage-container-wrapper__progress-bar__percentage']}>{ Math.round(perecentage) }%</span>
         </div>
       </div>
     </DashboardMinorContainer>

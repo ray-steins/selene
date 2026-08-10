@@ -54,7 +54,7 @@ export default function TabSwitch({
           visted.has(i) &&
           <div
             key={neutralizeString(v.name)}
-            className={style['tab-switch-component-contianer']}
+            className={style['tab-switch-component-container']}
             hidden={i !== activeIndex}
           >
             { v.component }

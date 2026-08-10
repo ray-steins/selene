@@ -1,30 +1,61 @@
 @use '../../../../../styles/utils/index.scss' as *;
 
 .assignment-info-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: var(--gap-dashboard-containers);
+  height: 100%;
+
   &__info-container {
-    @include flex-column();
+    @include flex-column(var(--unit-32px));
+
+    overflow: auto;
+
+    flex: 1;
+    min-width: 200px;
+
+    height: 100%;
 
     &__title {
-      @include flex-column(var(--unit-8px));
+      @include flex-column(var(--unit-16px));
 
       &__main {
-        @include flex-column();
+        @include flex-column(var(--unit-4px));
+
+        &__upper {
+          @include flex-column();
+        }
+      }
+
+      &__submission-details {
+        @include flex-column(var(--unit-4px));
       }
     }
+
+    &__lower {
+      @include flex-column();
+    }
+  }
+
+  &__similar-assignments {
+    overflow: auto;
+
+    max-width: 35%;
   }
 }
 
 .title {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-xxl);
   font-weight: var(--font-weight-bold);
 }
 
 .minor-1 {
-  font-size: var(--font-size-xsm);
+  font-size: var(--font-size-sm);
   color: var(--color-mute-partial);
 }
 
 .minor-2 {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-md);
   color: var(--color-mute-half);
 }
