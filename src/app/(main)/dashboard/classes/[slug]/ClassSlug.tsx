@@ -2,7 +2,7 @@
 
 import { notFound } from "next/navigation";
 import { ClassComplete } from "./page";
-import { AssignmentDisplay } from "../../components/ui/AssignmentDisplay";
+import { AssignmentDisplay } from "../../components/ui/AssignmentDisplay/AssignmentDisplay";
 import { DashboardPercentageContianer } from "../../components/ui/DashboardContainer";
 
 import style from './class-info.module.scss';

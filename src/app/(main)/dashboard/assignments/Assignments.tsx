@@ -1,5 +1,5 @@
 'use client'
-import { AssignmentDisplay, AssignmentDisplayProps, AssignmentTabData } from "../components/ui/AssignmentDisplay"
+import { AssignmentDisplay, AssignmentDisplayProps, AssignmentTabData } from "../components/ui/AssignmentDisplay/AssignmentDisplay"
 import { DashboardPercentageContianer } from "../components/ui/DashboardContainer"
 
 import style from './dashboard-assignments.module.scss'

@@ -80,9 +80,9 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
       <div className={style['assignment-info-wrapper__info-container']}>
         <div className={style['assignment-info-wrapper__info-container__title']}>
           <div className={style['assignment-info-wrapper__info-container__title__main']}>
-            <span className={style['minor-1']}>{ classes }</span> 
+            <span className={style['minor-1']}>{ AssignmentMappedTypes[data.type] }</span>
             <span className={style['title']}>{ data.title }</span>
-            <span>{ AssignmentMappedTypes[data.type] }</span>
+            <span>{ classes }</span> 
           </div> 
           <span className={style['minor-2']}>To be submitted on <i>{ submissionDate }</i></span>
           <div>
