@@ -37,8 +37,8 @@ export default function TimeCounter({
 
   return (
     <div className={style['time-wrapper']}>
-      {includeDate && <span ref={dateRef}>{fixDate(new Date())}</span>}
       <span ref={timeRef}>{new Date().toLocaleTimeString([], TIME_FORMAT)}</span>
+      {includeDate && <span ref={dateRef}>{fixDate(new Date())}</span>}
     </div>
   );
 }

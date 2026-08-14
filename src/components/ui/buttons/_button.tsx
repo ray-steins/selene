@@ -11,7 +11,7 @@ export type ButtonProps = {
 
 export default function _Button({
   className,
-  size,
+  size = 'm',
   variant,
   children,
   interactive = true,

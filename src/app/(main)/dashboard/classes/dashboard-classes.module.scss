@@ -48,9 +48,29 @@
 }
 
 .classes-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--unit-16px);
+  @include flex-column(var(--unit-32px));
+
+  &__search {
+    width: 100%;
+    display: flex;
+
+    gap: var(--unit-4px);
+
+    &__search-bar-wrapper {
+      flex-grow: 1;      
+
+      &__bar {
+        padding: var(--unit-12px);
+        width: 100%;
+      }
+    }
+  }
+
+  &__class-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--unit-16px);
+  }
 }
 
 .class-name-edit {

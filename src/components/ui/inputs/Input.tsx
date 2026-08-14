@@ -45,9 +45,7 @@ export function InputWrapper({
           { label }
         </label>
       }
-      <div>
-        { children }
-      </div>
+      { children }
     </div>
   )
 }
@@ -57,7 +55,7 @@ export function Input({
   label,
   name,
   id,
-  uisize = 'md',
+  uisize = 'm',
   className,
   errorMessages,
   fieldSchema,

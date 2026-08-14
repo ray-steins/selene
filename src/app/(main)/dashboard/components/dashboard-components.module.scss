@@ -51,7 +51,7 @@
 
   min-width: 200px;
   height: 100%;
-  border-right: var(--container-border-size) solid var(--color-border);
+  border-right: var(--border-size-container) solid var(--color-border);
 
   &__new-button-wrapper {
     @include horizontal-padding(var(--unit-16px), 0);
@@ -103,7 +103,7 @@
 
   padding: var(--unit-8px);
 
-  border-bottom: 1.5px solid var(--color-border);
+  border-bottom: var(--border-size-container) solid var(--color-border);
 
   &>* {
     flex: 1;

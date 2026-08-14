@@ -35,7 +35,7 @@ export async function removeUserFromClass(id: string, classSlug: string) {
     await prisma.user.update({ where: { id },
       data: {
         classes: {
-          disconnect: { slug: classSlug }
+          disconnect: { slug: classSlug  }
         }
       }
     })

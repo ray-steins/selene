@@ -68,7 +68,8 @@
 
 .time-wrapper {
   @include flex-column(var(--unit-4px));
-  @include full-center;
+  align-items: end;
+  justify-content: center;
 
   &>* {
     font-size: var(--font-size-sm);

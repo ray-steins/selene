@@ -1,14 +1,20 @@
 .btn {
-  all: unset;
   cursor: pointer;
   user-select: none;
 
-  padding: var(--unit-8px);
   border-radius: 4px;
+
+  border: none;
+  font-family: var(--font-global);
 
   &:disabled {
     opacity: var(--opacity-disabled);
     cursor: not-allowed;
+  }
+
+  &--m {
+    font-size: var(--font-size-sm);
+    padding: var(--unit-8px);
   }
 
   &--primary {
@@ -46,7 +52,7 @@
   }
 
   &--blank {
-    background-color: none;
+    background-color: #00000000;
     outline: none;
     color: var(--color-foreground);
   }

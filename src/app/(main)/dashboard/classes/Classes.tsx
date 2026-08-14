@@ -10,6 +10,7 @@ import { PrimaryButton } from "@/components/ui/buttons";
 
 import style from './dashboard-classes.module.scss';
 import { removeUserFromClass } from "@/actions/user";
+import { Input } from "@/components/ui/inputs/Input";
 
 function ClassCard({
   data,
@@ -66,6 +67,17 @@ function ClassCard({
           </span>
         )}
       </div>
+    </div>
+  )
+}
+
+function SearchBar() {
+  return (
+    <div className={style['classes-container__search__search-bar-wrapper']}>
+      <Input 
+        className={style['classes-container__search__search-bar-wrapper__bar']}
+        placeholder='Search...'
+      />
     </div>
   )
 }
@@ -130,9 +142,18 @@ export default function ClassesPageClient({
   }  
 
   return (
-    <div>
-      <PrimaryButton type='button' onClick={addClass}>Add Class</PrimaryButton>
-      <div className={style['classes-container']}>
+    <div className={style['classes-container']}>
+      <div className={style['classes-container__search']}>
+        <SearchBar />
+        <PrimaryButton 
+          type='button' 
+          onClick={addClass}
+          className={style['classes-container__search__button']}
+        >
+          Add Class
+        </PrimaryButton>
+      </div>
+      <div className={style['classes-container__class-list']}>
         {optimisticClass.map((v, i) => {
           const link = `${ROUTES.dashboard.classes}/${v.slug}`;
 
