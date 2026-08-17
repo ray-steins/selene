@@ -13,14 +13,7 @@
   }
 
   &__input {
-    border: none;
-    outline: 1.5px solid var(--color-border);
-
-    padding: var(--unit-8px);
-    font-size: var(--font-size-sm);
-    font-family: var(--font-inter);
-
-    border-radius: 4px;
+    @include input-style;
 
     &:focus {
       outline-color: var(--color-primary);

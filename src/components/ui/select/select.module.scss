@@ -1,0 +1,7 @@
+@use '../../../styles/utils/index' as *;
+
+.select {
+  @include input-style;
+
+  background: none;
+}

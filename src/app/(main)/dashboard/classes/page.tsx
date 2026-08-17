@@ -1,5 +1,5 @@
 import { getClasses } from "@/data/class"
-import ClassesPageClient from "./Classes"
+import ClassesPageClient from "./Classes";
 
 /** Class without `id` */
 export type ClassType = {
@@ -12,7 +12,7 @@ export default async function ClassesPage() {
 
   return (
     <>
-      <ClassesPageClient classList={classes}/>
+      <ClassesPageClient classList={classes} />
     </>
   )
 }

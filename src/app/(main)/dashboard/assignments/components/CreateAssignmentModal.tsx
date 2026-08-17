@@ -1,5 +1,5 @@
 import Modal from "@/components/containers/Modal";
-import { PrimaryButton } from "@/components/ui/buttons";
+import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/buttons";
 import ActionStateForm from "@/components/ui/forms/ActionStateForm";
 import { Input } from "@/components/ui/inputs/Input";
 import { assignmentPrefixGenerator } from "@/lib/prefixes";
@@ -9,6 +9,7 @@ import { useState } from "react";
 
 import style from './assignment-components.module.scss';
 import TextArea from "@/components/ui/inputs/textarea";
+import Select from "@/components/ui/select/Select";
 
 function SubmitForm(pending: boolean) {
   return (
@@ -43,25 +44,38 @@ function ClassSelect({
     setSelectedClasses(prev => prev.filter((_, i) => i !== index))
   }
 
-  return (
-    <div>
-      {selectedClasses.map((v, i) => {
-        const prefix = prefixes[`classes${i}`];
+  /** TODO
+   * implement your own select element, so that it can be implemented with a search bar, and custom stylings.
+   */
 
-        return (
-          <div key={`${v}-${i}`} >
-            <select defaultValue={classes[0].slug} name={`${prefix}classId`}>
-              {classes.map((v, i) => {
-                return (
-                  <option key={`${v}-${i}`} value={v.id}>{ v.name }</option>
-                )
-              })}
-            </select>
-            <button onClick={() => removeClass(i)} type='button'>X</button>            
-          </div>
-        )
-      })}
-      <button onClick={addClass} type='button'>+</button>
+  return (
+    <div className={style['selected-class-container']}>
+      <div className={style['selected-class-container__list']}>
+        {selectedClasses.map((v, i) => {
+          const prefix = prefixes[`classes${i}`];
+
+          return (
+            <div key={`${v}-${i}`} className={style['selected-class-container__list__select-wrapper']}>
+              <Select defaultValue={classes[0].slug} name={`${prefix}classId`}>
+                {classes.map((v, i) => {
+                  return (
+                    <option key={`${v}-${i}`} value={v.id}>{ v.name }</option>
+                  )
+                })}
+              </Select>
+              <BlankButton style={{color: 'var(--color-mute-parital)'}} onClick={() => removeClass(i)} type='button'>X</BlankButton>            
+            </div>
+          )
+        })}
+      </div>
+      <GhostButton 
+        className={style['selected-class-container__add-btn']}
+        
+        onClick={addClass}
+        type='button'
+      >
+        +
+      </GhostButton>
     </div>
   )  
 }

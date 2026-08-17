@@ -28,3 +28,36 @@
     }
   }
 }
+
+.selected-class-container {
+  @include flex-column(var(--unit-4px));
+
+  &__list {
+    @include flex-column(var(--unit-4px));
+
+    &__select-wrapper {
+      display: flex;
+      gap: var(--unit-4px);
+
+      select {
+        flex-grow: 1;
+
+        option {
+          color: var(--color-mute-partial);
+        }
+      }
+    }
+  }
+
+  &__add-btn {
+    outline: var(--border-size-container) dashed var(--color-mute);
+    color: var(--color-mute);
+
+    &:hover {
+      background: none;
+
+      outline-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+  }
+}

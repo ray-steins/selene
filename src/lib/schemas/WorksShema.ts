@@ -1,6 +1,6 @@
 import z from "zod";
-import { ASSIGNMENT_REQUIREMENTS } from "../errors/work/requirements";
-import { ASSIGNMENT_ERROR_MESSAGES } from "../errors/work/errorMessages";
+import { ASSIGNMENT_REQUIREMENTS } from "../errors/assignment/requirements";
+import { ASSIGNMENT_ERROR_MESSAGES } from "../errors/assignment/errorMessages";
 
 const assignmentTitleReq = ASSIGNMENT_REQUIREMENTS.title;
 const assignmentDescriptionReq = ASSIGNMENT_REQUIREMENTS.description;

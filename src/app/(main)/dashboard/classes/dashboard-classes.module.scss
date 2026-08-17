@@ -49,27 +49,44 @@
 
 .classes-container {
   @include flex-column(var(--unit-32px));
+  @include full-size;
 
   &__search {
     width: 100%;
     display: flex;
 
-    gap: var(--unit-4px);
+    gap: var(--unit-8px);
 
-    &__search-bar-wrapper {
-      flex-grow: 1;      
-
-      &__bar {
-        padding: var(--unit-12px);
-        width: 100%;
-      }
+    &__search-bar {
+      flex-grow: 1;
     }
   }
 
   &__class-list {
+    @include full-size;
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 200px));
     gap: var(--unit-16px);
+
+    &__no-result {
+      @include full-size;
+      @include flex-column;
+      @include full-center;
+
+      &__title, &__search-value {
+        color: var(--color-mute-partial);
+      }
+
+      &__title {
+        font-size: var(--font-size-l);
+      }
+
+      &__search-value {
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+      }
+    }
   }
 }
 

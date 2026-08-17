@@ -1,16 +1,19 @@
 'use client'
-import { createClass, deleteClass, updateClassName } from "@/actions/class";
-import { ClassType } from "./page";
-import { useContext, useRef } from "react";
+import { useContext, useMemo, useRef } from "react";
+import { useState, useOptimistic, startTransition } from "react";
+
+import { createClass, updateClassName } from "@/actions/class";
+import { removeUserFromClass } from "@/actions/user";
+
 import { UserContext } from "@/contexts/UserContex";
 
-import { useState, useOptimistic, startTransition } from "react";
+import { ClassType } from "./page";
 import { ROUTES } from "@/configs/app.config";
+
 import { PrimaryButton } from "@/components/ui/buttons";
+import SearchBar from "@/components/misc/searchbar/Searchbar";
 
 import style from './dashboard-classes.module.scss';
-import { removeUserFromClass } from "@/actions/user";
-import { Input } from "@/components/ui/inputs/Input";
 
 function ClassCard({
   data,
@@ -71,17 +74,6 @@ function ClassCard({
   )
 }
 
-function SearchBar() {
-  return (
-    <div className={style['classes-container__search__search-bar-wrapper']}>
-      <Input 
-        className={style['classes-container__search__search-bar-wrapper__bar']}
-        placeholder='Search...'
-      />
-    </div>
-  )
-}
-
 export default function ClassesPageClient({
   classList
 }: {
@@ -91,6 +83,8 @@ export default function ClassesPageClient({
   const currentUser = user?.user;
 
   const [classes, setClasses] = useState(classList);
+  const [searchValue, setSearchValue] = useState('');
+
   const [optimisticClass, applyOptimistic] = useOptimistic(classes,
     (state, action:
       | { type: 'add', class: ClassType }
@@ -106,6 +100,13 @@ export default function ClassesPageClient({
       return state;
     } 
   )
+
+  const filteredClasses = useMemo(() => {
+    if (!searchValue) return classes;
+    return optimisticClass.filter(c => 
+      c.name.toLowerCase().includes(searchValue.toLowerCase())
+    );
+  }, [classes, searchValue]);
 
   function addClass() {
     const tempClass: ClassType = { slug: `new-class-${optimisticClass.length}`, name: `New Class ${optimisticClass.length}` }
@@ -139,22 +140,12 @@ export default function ClassesPageClient({
       await updateClassName(slug, name);
       setClasses((prev) => prev.map((v) => (v.slug === slug ? { ...v, name } : v)));
     });
-  }  
+  }
 
-  return (
-    <div className={style['classes-container']}>
-      <div className={style['classes-container__search']}>
-        <SearchBar />
-        <PrimaryButton 
-          type='button' 
-          onClick={addClass}
-          className={style['classes-container__search__button']}
-        >
-          Add Class
-        </PrimaryButton>
-      </div>
+  const ClassListComponent = () => {
+    return (
       <div className={style['classes-container__class-list']}>
-        {optimisticClass.map((v, i) => {
+        {filteredClasses.map((v, i) => {
           const link = `${ROUTES.dashboard.classes}/${v.slug}`;
 
           return (
@@ -165,6 +156,38 @@ export default function ClassesPageClient({
           )
         })}
       </div>
+    )
+  }
+
+  const NoResults = () => {
+    return (
+      <div className={style['classes-container__class-list__no-result']}>
+        <span className={style['classes-container__class-list__no-result__title']}>No results for</span>
+        <span className={style['classes-container__class-list__no-result__search-value']}>
+          "{ searchValue }".
+        </span>
+      </div>
+    )
+  }
+
+  return (
+    <div className={style['classes-container']}>
+      <div className={style['classes-container__search']}>
+        <SearchBar 
+          className={style['casses-container__search__search-bar']}
+        
+          searchValue={searchValue}
+          setSearchValue={setSearchValue}
+        />
+        <PrimaryButton 
+          type='button' 
+          onClick={addClass}
+          className={style['classes-container__search__button']}
+        >
+          Add Class
+        </PrimaryButton>
+      </div>
+      {filteredClasses.length <= 0 ? <NoResults /> : <ClassListComponent />}
     </div>
   )
 }
