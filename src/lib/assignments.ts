@@ -7,7 +7,7 @@ export type AssignmentWithClass = ({
 } & Assignment);
 
 export type AssignmentStatusFilterMode = 'recent' | 'past-due' | 'completed';
-export type AssignmentDueFilterMode = 'day' | 'week' | 'month';
+export type AssignmentDueFilterMode = 'day' | 'tomorrow' | 'week' | 'month';
 
 export const AssignmentStatusColors: Record<AssignmentStatus, string> = {
   COMPLETED: 'var(--color-semantic-ok)',
@@ -41,7 +41,13 @@ export function filterAssignmentOnDue(
   const filterToday = (a: AssignmentWithClass[]) => {
     const dateToday = new Date();
 
-    return a.filter(v => v.submissionDate === dateToday);
+    return a.filter(v => v.submissionDate.toDateString() === dateToday.toDateString());
+  }
+  const filterTomorrow = (a: AssignmentWithClass[]) => {
+    const today: Date = new Date()
+    const tom: Date = new Date(today.getDate() + 1);
+
+    return a.filter(v => v.submissionDate.toDateString() === tom.toDateString());
   }
   const filterWeek = (a: AssignmentWithClass[]) => {
     const { start, end } = getStartAndEndOfDate('week', true);
@@ -60,6 +66,7 @@ export function filterAssignmentOnDue(
 
   const values: Record<AssignmentDueFilterMode, AssignmentWithClass[]> = {
     'day': filterToday(assignments),
+    'tomorrow': filterTomorrow(assignments),
     'week': filterWeek(assignments),
     'month': filterMonth(assignments)
   }

@@ -53,7 +53,7 @@
   padding-right: $right;
 }
 
-@mixin dashboard-container {
+@mixin container {
   background-color: var(--color-background-container);
   border: var(--border-size-container) solid var(--color-border);
   border-radius: var(--border-radius-container);
@@ -70,4 +70,13 @@
   font-family: var(--font-inter);
 
   border-radius: 4px;  
+}
+
+@mixin dynamic-hover-press($color: var(--color-background), $hover-i: 0.1, $press-i: 0.2) {
+  &:hover {
+    background-color: oklch(from $color calc(l - $hover-i) c h);
+  }
+  &:active {
+    background-color: oklch(from $color calc(l - $press-i) c h);
+  } 
 }

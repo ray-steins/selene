@@ -44,10 +44,6 @@ function ClassSelect({
     setSelectedClasses(prev => prev.filter((_, i) => i !== index))
   }
 
-  /** TODO
-   * implement your own select element, so that it can be implemented with a search bar, and custom stylings.
-   */
-
   return (
     <div className={style['selected-class-container']}>
       <div className={style['selected-class-container__list']}>
@@ -83,7 +79,7 @@ function ClassSelect({
 export default function CreateAssignmentModal({ 
   classes, 
   openMessage 
-}: { 
+}: {
   classes: Class[], 
   openMessage?: string
 }) {

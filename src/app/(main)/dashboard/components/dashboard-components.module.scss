@@ -65,8 +65,10 @@
 
     &__link {
       @include full-size;
+      @include dynamic-hover-press;
       
       background-color: inherit;
+      
       &--active {
         background-color: var(--color-primary);
         color: var(--color-foreground-inverse);
@@ -78,13 +80,6 @@
         &:active {
           background-color: var(--color-primary) !important;
         }        
-      }
-
-      &:hover {
-        @include darkenBackground(var(--color-background), 0.1)
-      }
-      &:active {
-        @include darkenBackground(var(--color-background), 0.2)
       }
 
       padding: var(--unit-16px);    

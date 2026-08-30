@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import { AssignmentWithClass } from "@/lib/assignments";
 import { addDays } from "@/lib/utils/dateUtils";
+import { Assignment } from "@/generated/prisma/client";
 
 export type AssignmentComplete = Awaited<ReturnType<typeof getAssignmentBySlug>>
 
@@ -40,6 +41,30 @@ export async function getAssignments<T extends Prisma.AssignmentSelect>(select?:
   return await prisma.assignment.findMany({
     select: select ?? defaultAssignmentSelect
   });
+}
+
+export async function getPaginatedAssignments(
+  cursor: string,
+  limit: number = 10,
+): Promise<{
+  assignments: Assignment[],
+  nextCursor: string | null
+}> {
+  const query: Prisma.AssignmentFindManyArgs = {
+    take: limit,
+    orderBy: { submissionDate: 'asc' },
+    cursor: { id: cursor },
+    skip: 1
+  }
+
+  const paginatedAssignments = await prisma.assignment.findMany(query);
+
+  const nextCursor = paginatedAssignments.length === limit ? paginatedAssignments[paginatedAssignments.length - 1].id : null;
+
+  return { 
+    assignments: paginatedAssignments,
+    nextCursor
+   }
 }
 
 export async function getAssignmentBySlug(slug: string, userId?: string) {

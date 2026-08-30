@@ -1,0 +1,20 @@
+@use '../../../../../styles/utils/index.scss' as *;
+
+.menu {
+  @include container;
+  padding: var(--unit-8px);
+
+  min-width: 150px;
+}
+
+.item {
+  @include dynamic-hover-press();
+
+  width: 100%;
+  height: 100%;
+  padding: var(--unit-8px);
+
+  border-radius: calc(var(--border-radius-container) - 0.8px);
+
+  cursor: pointer;
+}

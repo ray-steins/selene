@@ -11,6 +11,7 @@ import { markCompleteAssignmentForUser, unmarkCompleteAssignmentForUser } from "
 import { UserContext } from "@/contexts/UserContex";
 import { AssignmentMappedTypes } from "@/lib/assignments";
 import DashboardContainer from "../../components/ui/DashboardContainer";
+import Dropdown, { DropdownItems } from "@/components/ui/buttons/types/dropdown/Dropdown";
 
 function MarkCompleteButton({
   slug,
@@ -73,9 +74,24 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
   const submissionDate = data.submissionDate ? fixDate(data.submissionDate) : 'Unspecified.';
   const classes = data.classes ? data.classes.map(c => `${c.name}${data.classes.length <= 1 ? '' : ', '}`) : 'Unspecified';
 
+  const items: DropdownItems = [
+    {
+      text: 'Home'
+    }
+  ]
+
   return (
     <div className={style['assignment-info-wrapper']}>
       <DashboardContainer className={style['assignment-info-wrapper__info-container']}>
+        <Dropdown>
+          <Dropdown.Trigger>
+            <div>Test</div>
+          </Dropdown.Trigger>
+          <Dropdown.Menu>
+            <Dropdown.Item text='Home' action={() => console.log('Home')}/>
+            <Dropdown.Item text='Settings' action={() => console.log('Settings')}/>
+          </Dropdown.Menu>
+        </Dropdown>
         <div className={style['assignment-info-wrapper__info-container__title']}>
           <div className={style['assignment-info-wrapper__info-container__title__main']}>
             <div className={style['assignment-info-wrapper__info-container__title__main__upper']}>
@@ -103,7 +119,6 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
       </DashboardContainer>
       <DashboardContainer title="Assignments from the Same Class"
         className={style['assignment-info-wrapper__similar-assignments']}>
-
       </DashboardContainer>
     </div>
   )

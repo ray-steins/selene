@@ -9,6 +9,8 @@
   cursor: default;
 
   &--line {
+    @include dynamic-hover-press;
+
     display: flex;
     flex-direction: row;
 
@@ -16,20 +18,12 @@
     border-radius: 4px;
     
     padding: var(--unit-8px);
-
-    &:hover {
-      @include darkenBackground(var(--color-background), 0.5)
-    }
-
-    &:active {
-      @include darkenBackground(var(--color-background), 0.2)
-    }
   }
 }
 
 .dashboard-container {
   @include flex-column(var(--unit-8px));
-  @include dashboard-container;
+  @include container;
 
   &__title {
     font-size: var(--font-size-xl);

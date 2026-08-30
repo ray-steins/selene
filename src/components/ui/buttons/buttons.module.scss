@@ -1,3 +1,5 @@
+@use '../../../styles/utils/index' as *;
+
 .btn {
   cursor: pointer;
   user-select: none;
@@ -23,12 +25,7 @@
 
     &--interactive {
       &:enabled {
-        &:hover {
-          background-color: oklch(from var(--color-primary) calc(l - 0.1) c h);
-        }
-        &:active {
-          background-color: oklch(from var(--color-primary) calc(l - 0.2) c h);
-        }
+        @include dynamic-hover-press(var(--color-primary));
       }
     }
   }
@@ -40,13 +37,7 @@
 
     &--interactive {
       &:enabled {
-        &:hover {
-          background-color: oklch(from var(--color-background) calc(l - 0.01) c h);
-        }
-
-        &:active {
-          background-color: oklch(from var(--color-background) calc(l - 0.05) c h)
-        }
+        @include dynamic-hover-press()
       }
     }
   }

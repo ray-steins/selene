@@ -20,6 +20,7 @@ export default function AssignmentsPageClient({
 
   const filteredAssignmentsOnDate = {
     today: filterAssignmentOnDue(sortedAssignments, 'day'),
+    tomorrow: filterAssignmentOnDue(sortedAssignments, 'tomorrow'),
     week: filterAssignmentOnDue(sortedAssignments, 'week'),
     month: filterAssignmentOnDue(sortedAssignments, 'month'),
   }
@@ -43,6 +44,10 @@ export default function AssignmentsPageClient({
     {
       name: 'This day',
       assignments: filteredAssignmentsOnDate.today
+    },
+    {
+      name: 'Tomorrow',
+      assignments: filteredAssignmentsOnDate.tomorrow
     },
     {
       name: 'This week',

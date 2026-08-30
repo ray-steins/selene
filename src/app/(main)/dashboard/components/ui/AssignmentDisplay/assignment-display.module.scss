@@ -75,16 +75,10 @@
 
   tbody {
     tr {
+      @include dynamic-hover-press;
+
       border-radius: 8px;
       text-overflow: ellipsis;
-
-      &:hover {
-        @include darkenBackground(var(--color-background), 0.05)
-      }
-
-      &:active {
-        @include darkenBackground(var(--color-background), 0.1)
-      }
     }
   }
 }
