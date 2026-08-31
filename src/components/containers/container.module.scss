@@ -1,6 +1,15 @@
 @use '../../styles/utils/index.scss' as *;
 
-.tab-switch-button {
+.tab-trigger-list {
+  display: flex;
+	flex-shrink: 0;
+	border-bottom: 1px solid var(--mauve-6);
+}
+
+.tab-trigger {
+  @include button;
+  @include blank-button;
+
   color: var(--color-mute-partial);
   border-radius: 0;
 
@@ -18,7 +27,7 @@
   }
 }
 
-.tab-switch-component-container {
+.tab-content {
   height: 100%;
   overflow: scroll;
 }

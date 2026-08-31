@@ -80,3 +80,51 @@
     background-color: oklch(from $color calc(l - $press-i) c h);
   } 
 }
+
+// -- BUTTONS
+@mixin button {
+  cursor: pointer;
+  user-select: none;
+
+  border-radius: 4px;
+
+  border: none;
+  font-family: var(--font-global);
+
+  font-size: var(--font-size-sm);
+  padding: var(--unit-8px);  
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+@mixin primary-button {
+  background-color: var(--color-primary);
+  color: var(--color-foreground-inverse);
+
+  &--interactive {
+    &:enabled {
+      @include dynamic-hover-press(var(--color-primary));
+    }
+  }
+}
+
+@mixin ghost-button {
+  background-color: #00000000;
+  outline: 2px solid var(--color-primary);
+  color: var(--color-primary);
+
+  &--interactive {
+    &:enabled {
+      @include dynamic-hover-press()
+    }
+  }
+}
+
+@mixin blank-button {
+  background-color: #00000000;
+  outline: none;
+  color: var(--color-foreground);  
+}

@@ -1,7 +1,7 @@
 import style from './assignment-display.module.scss';
 
 import { DashboardItemListDisplayType } from "@/types/UI";
-import TabSwitch, { TabSwitchData } from '@/components/containers/Tabswitch';
+import { Tab, TabProps } from '@/components/containers/Tabswitch';
 import DashboardContainer from '../DashboardContainer';
 import { AssignmentWithClass } from '@/lib/assignments';
 
@@ -82,14 +82,21 @@ export function AssignmentDisplay({
 
   const ComponentToDisplay = () => {
     if (tab && assignmentTabs) {
-      const TabswitchData: TabSwitchData = assignmentTabs!.map(v => {
+      const AssignmentTabData = assignmentTabs!.map(v => {
         return {
           name: v.name,
           component: <DisplayComponent assignments={v.assignments} showStatus={showStatus}/>
         }
       });
 
-      return <TabSwitch data={TabswitchData}/>
+      const TabsData: TabProps = {
+        assignments: {
+          label: 'Assignments',
+          data: AssignmentTabData
+        }
+      }
+
+      return <Tab data={TabsData}/>
     } else {
       return (
         <DisplayComponent 
