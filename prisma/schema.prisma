@@ -16,8 +16,7 @@ enum AssignmentStatus {
 enum AssignmentType {
   PERFORMANCETASK @map("performance_task")
   HOMEWORK        @map("homework")
-  ILT             @map("ilt")
-} 
+}
 
 model User {
   id            String   @id @default(uuid())

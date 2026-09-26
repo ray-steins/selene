@@ -4,23 +4,19 @@ import { neutralizeString } from "@/lib/utils/stringUtils";
 import { NextResponse } from "next/server";
 import z from "zod";
 
-type Payload = {
+export type AssignmentPayload = {
   main: {
     title: string,
     submissionDate: string,
     description: string,
+    type: string,
     totalScore: string,
   },
-  classes: {
-    [x: string]: {
-      classId: string
-    }
-  },  
+  classes: string[]
 }
 
 export async function POST(req: Request) {
-  const body: Payload = await req.json();
-
+  const body: AssignmentPayload = await req.json();
   const main = body.main
 
   const parsed = await AssignmentSchema.safeParseAsync(main);
@@ -56,7 +52,7 @@ export async function POST(req: Request) {
         submissionDate,
         totalScore,
         classes: {
-          connect: Object.values(body.classes).map((c) => ({ id: c.classId }))
+          connect: body.classes.map((c) => ({ id: c }))
         }
       }
     });
