@@ -30,8 +30,7 @@ export function Tab({ data }: { data: TabProps }) {
     <>
       <Tabs.Root defaultValue={defaultTabValue} 
         style={{
-          height: '100%',
-          overflow: 'hidden'
+          display: 'contents'
         }}
       >
         {dataValues.map((v, i) => {

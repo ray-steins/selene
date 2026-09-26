@@ -42,12 +42,12 @@ export default function AssignmentsPageClient({
 
   const AssignmentsSubmissionTabs: AssignmentTabData[] = [
     {
-      name: 'This day',
-      assignments: filteredAssignmentsOnDate.today
-    },
-    {
       name: 'Tomorrow',
       assignments: filteredAssignmentsOnDate.tomorrow
+    },
+    {
+      name: 'This day',
+      assignments: filteredAssignmentsOnDate.today
     },
     {
       name: 'This week',

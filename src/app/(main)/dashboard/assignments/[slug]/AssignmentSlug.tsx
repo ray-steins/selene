@@ -84,9 +84,6 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
     <div className={style['assignment-info-wrapper']}>
       <DashboardContainer className={style['assignment-info-wrapper__info-container']}>
         <Dropdown>
-          <Dropdown.Trigger>
-            <div>Test</div>
-          </Dropdown.Trigger>
           <Dropdown.Menu>
             <Dropdown.Item text='Home' action={() => console.log('Home')}/>
             <Dropdown.Item text='Settings' action={() => console.log('Settings')}/>

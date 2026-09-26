@@ -5,10 +5,8 @@ import { useActionState, startTransition } from "react";
 import style from './forms.module.scss';
 
 type ActionStateFormProps = {
-  children: React.ReactNode,
   submitSection: (pending: boolean) => React.ReactNode
   submitFunction: (_state: void, formData: FormData) => void
-  className?: string,
   persist?: boolean
 } & React.ComponentProps<'form'>
 

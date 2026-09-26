@@ -47,7 +47,7 @@ function Trigger({ children, variant = 'primary' }: TriggerProps) {
       variant={variant}
       onClick={() => setIsOpen(!isOpen)}
     >
-      {children}
+      { children }
     </_Button>
   );
 }

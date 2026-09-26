@@ -45,7 +45,9 @@ export function filterAssignmentOnDue(
   }
   const filterTomorrow = (a: AssignmentWithClass[]) => {
     const today: Date = new Date()
-    const tom: Date = new Date(today.getDate() + 1);
+    const tom: Date = new Date(today)
+
+    tom.setDate(tom.getDate() + 1)
 
     return a.filter(v => v.submissionDate.toDateString() === tom.toDateString());
   }
