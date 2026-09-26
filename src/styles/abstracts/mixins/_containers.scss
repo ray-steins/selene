@@ -1,0 +1,31 @@
+@mixin container {
+  background-color: var(--color-background-container);
+  border: var(--border-size-container) solid var(--color-border);
+  border-radius: var(--border-radius-container);
+
+  padding: var(--unit-16px);
+}
+
+@mixin input-style {
+  border: none;
+  outline: 1.5px solid var(--color-border);
+
+  padding: var(--unit-8px);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-inter);
+
+  border-radius: 4px;  
+}
+
+@mixin floating-overlay {
+  background-color: var(--color-background-container);
+  
+  border: var(--border-size-container) solid var(--color-border);
+  border-radius: var(--border-radius-container);
+
+  padding: var(--unit-16px);
+
+  animation-duration: var(--transition-speed);
+	animation-timing-function: var(--transition-timing);
+	will-change: transform, opacity;
+}

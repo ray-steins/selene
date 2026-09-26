@@ -12,8 +12,8 @@
 
   --color-mute-full: #eeeeee;
   --color-mute: #b9b9b9;
-  --color-mute-half: #a3a2a2;
-  --color-mute-partial: #6b6b6b;
+  --color-mute-half: #7e7e7e;
+  --color-mute-partial: #4b4b4b;
 
   --opacity-mute: .1;
   --opacity-mute-partial: .75;
@@ -27,9 +27,11 @@
   --font-weight-semi-bold: 600;
   --font-weight-bold: 700;
 
+  --font-size-xxsm: .5rem;
   --font-size-xsm: .75rem;
   --font-size-semi-xsm: .85rem;
   --font-size-sm: .9rem;
+  --font-size-semi-m: 1rem;
   --font-size-m: 1.15rem;
   --font-size-semi-l: 1.30rem;
   --font-size-l: 1.40rem;
@@ -43,6 +45,9 @@
   --gap-dashboard-containers: var(--unit-32px);
 
   --font-global: var(--font-inter);
+
+  --transition-speed: .3s;
+  --transition-timing: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 html,
@@ -55,6 +60,8 @@ body {
 body {
   gap: var(--unit-xsm);
   font-family: var(--font-global);
+  font-size: var(--font-size-semi-m);
+  font-weight: var(--font-weight-light);
   
   padding: var(--unit-xsm);
   background: var(--color-background);
@@ -70,7 +77,7 @@ body {
   padding: 0;
   margin: 0;
 
-  transition: .2s ease-out;
+  list-style: none;
 
   &::selection {
     background-color: rgb(from var(--color-primary) r g b / 0.75);

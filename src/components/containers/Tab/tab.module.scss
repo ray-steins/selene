@@ -1,0 +1,33 @@
+@use '../../../styles/abstracts/index.scss' as *;
+
+.tab-trigger-list {
+  display: flex;
+	flex-shrink: 0;
+	border-bottom: 1px solid var(--mauve-6);
+}
+
+.tab-trigger {
+  @include button;
+  @include blank-button;
+
+  color: var(--color-mute-half);
+  border-radius: 0;
+
+  transition: var(--transition-speed) var(--transition-timing);
+
+  font-size: var(--font-size-sm);
+
+  &:hover {
+    color: var(--color-foreground);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+  }
+}
+
+.tab-content {
+  height: 100%;
+  overflow: scroll;
+}

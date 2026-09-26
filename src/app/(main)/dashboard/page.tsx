@@ -1,4 +1,4 @@
-import { Tab, TabProps } from '@/components/containers/Tabswitch';
+import { Tab, TabProps } from '@/components/containers/Tab/Tab';
 
 export default function Dashboard() {
   const Test: TabProps = {
