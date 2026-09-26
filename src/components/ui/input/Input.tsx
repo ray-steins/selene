@@ -1,10 +1,14 @@
-import { UIComponentSizes } from "@/types/UI"
-import { useInputValidation } from "@/hooks/useInputValidation";
-import { ErrorGroup } from "@/types/FieldErrors";
+'use client';
 
-import style from './inputs.module.scss';
+import { UIComponentSizes } from "@/types/UI";
+import { useInputValidation } from "@/hooks/useInputValidation";
+import { ErrorGroup } from '@/types/FieldErrors';
+
+import _PasswordField from "./_Password";
+
+import style from './input.module.scss';
 import { z } from "zod";
-import { useState } from "react";
+import { ComponentPropsWithoutRef, Fragment, HTMLInputTypeAttribute, useState } from "react";
 
 type NoValidation = {
   errorMessages?: never
@@ -61,6 +65,7 @@ export function Input({
   fieldSchema,
   checklistTitle,
   onChange,
+  type,
   ...props
 }: InputProps) {
   const [showChecklist, setShowChecklist] = useState(false);
@@ -79,27 +84,32 @@ export function Input({
     setShowChecklist(keepChecklist);
   }
 
+  const Wrapper = type === 'password' ? _PasswordField : Fragment
+  const inputClassnames = `${className} ${type !== 'password' ? `${style['wrapper__input']}` : null}`
+
   return (
     <InputWrapper id={inputId} label={label}>
-      <input 
-        {...props}
+      <Wrapper>
+        <input 
+          {...props}
 
-        name={name}
+          name={name}
 
-        onChange={actualOnChange}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        suppressHydrationWarning
-        className={`${className} ${style['wrapper__input']}`}
-        style={{
-          borderColor: state === 'invalid' ? 'var(--color-semantic-warning) !important' : undefined
-        }}
-      />
-      <div
-        className={style['checklist-container']}
-        style={{display: showChecklist ? 'block' : 'none'}}
-      >
-        {errorMessages && (
+          onChange={actualOnChange}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+          suppressHydrationWarning
+          className={inputClassnames}
+          style={{
+            borderColor: state === 'invalid' ? 'var(--color-semantic-warning) !important' : undefined
+          }}
+        />
+      </Wrapper>
+      {errorMessages && (
+        <div
+          className={style['checklist-container']}
+          style={{display: showChecklist ? 'block' : 'none'}}
+        >
           <div>
             <span>{checklistTitle ?? `${label} must:`}</span>
             <div>
@@ -122,8 +132,8 @@ export function Input({
               })}
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </InputWrapper>
   )
 }

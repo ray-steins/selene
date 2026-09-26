@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Portal from "./Portal";
-import { BlankButton, PrimaryButton } from '../ui/buttons/index';
+import { BlankButton, PrimaryButton } from '../ui/button';
 
 import style from './container.module.scss';
 

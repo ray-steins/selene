@@ -1,6 +1,6 @@
 'use client';
 
-import { APP_NAVIGATION_ROUTES } from "@/configs/app.config";
+import { APP_NAVIGATION_ROUTES } from "@/configs/app";
 import style from './dashboard-components.module.scss';
 import { usePathname } from "next/navigation";
 import CreateAssignmentModal from "../assignments/components/CreateAssignmentModal";

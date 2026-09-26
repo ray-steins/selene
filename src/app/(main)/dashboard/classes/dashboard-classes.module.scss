@@ -1,4 +1,4 @@
-@use '../../../../styles/utils/index' as *;
+@use '../../../../styles/abstracts/index' as *;
 
 .class-card-container {
   @include flex-column(var(--unit-4px));
@@ -18,7 +18,7 @@
       border: 1.5px solid var(--color-border);
 
       &:hover {
-        @include containerDropShadow;
+        @include container-drop-shadow;
       }
     }
   }

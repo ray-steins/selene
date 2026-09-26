@@ -4,7 +4,7 @@ import { User } from "better-auth"
 import { AssignmentDisplay } from "./dashboard/components/ui/AssignmentDisplay/AssignmentDisplay"
 import { AssignmentWithClass } from "@/lib/assignments"
 import { UserClasses } from "@/data/user"
-import { ROUTES } from "@/configs/app.config"
+import { ROUTES } from "@/configs/app"
 
 export default function HomePageClient() {
   return (

@@ -1,4 +1,4 @@
-@use '../../../styles/utils/index' as *;
+@use '../../../styles/abstracts/index' as *;
 
 .form {
   @include flex-column(var(--unit-8px));

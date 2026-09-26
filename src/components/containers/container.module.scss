@@ -1,4 +1,4 @@
-@use '../../styles/utils/index.scss' as *;
+@use '../../styles/abstracts/index' as *;
 
 .tab-trigger-list {
   display: flex;
@@ -51,7 +51,7 @@
   overflow: auto;
 
   &__main-container {
-    @include containerDropShadow;
+    @include container-drop-shadow;
 
     margin: auto;
 

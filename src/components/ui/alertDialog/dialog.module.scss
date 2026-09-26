@@ -1,0 +1,43 @@
+@use '../../../styles/abstracts/index' as *;
+
+.overlay {
+  @include dark-background-blur;
+  @include full-center;
+
+	position: fixed;
+	inset: 0;
+
+  &__content {
+    @include container;
+    @include container-drop-shadow;
+
+    position: relative;
+
+    width: 90vw;
+    max-width: 500px;
+    max-height: 85vh;
+
+    &__contents {
+      @include flex-column(var(--unit-24px));
+      
+      &__details {
+        @include flex-column(var(--unit-8px));
+
+        &__title {
+          font-size: var(--font-size-semi-l);
+        }
+      }
+
+      &__buttons {
+        display: flex;
+        gap: var(--unit-16px);
+
+        justify-content: flex-end;
+      }   
+    }
+  }
+}
+
+.close-button {
+  @include close-button;
+}

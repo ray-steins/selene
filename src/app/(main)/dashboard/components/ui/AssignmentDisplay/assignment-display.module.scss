@@ -1,10 +1,14 @@
-@use '../../../../../../styles/utils/index.scss' as *;
+@use '../../../../../../styles/abstracts/index' as *;
 
 .assignment-display-container {
   width: 100%;
   min-height: 50dvh;
   max-height: 500px;
   padding-bottom: 0;
+
+  * {
+    @include transition;
+  }
 
   &__wrapper {
     @include full-size;
@@ -38,6 +42,10 @@
     padding: var(--unit-12px);
 
     font-size: var(--font-size-semi-xsm);
+  }
+
+  th {
+    font-weight: var(--font-weight-semi-bold);
   }
 
   thead {

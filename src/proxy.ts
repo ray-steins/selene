@@ -1,4 +1,4 @@
-import { ROUTES } from "./configs/app.config";
+import { ROUTES } from "./configs/app";
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 

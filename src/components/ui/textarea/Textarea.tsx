@@ -1,8 +1,8 @@
 'use client';
 
-import { InputWrapper } from "./Input";
+import { InputWrapper } from '../input/Input';
 
-import style from './inputs.module.scss';
+import style from '../input/input.module.scss';
 
 type TextAreaProps = {
   label?: string

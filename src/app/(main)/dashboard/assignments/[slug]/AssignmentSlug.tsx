@@ -5,14 +5,12 @@ import { fixDate } from "@/lib/utils/dateUtils";
 import { notFound } from "next/navigation";
 
 import style from './assignment-info.module.scss';
-import { GhostButton, PrimaryButton } from "@/components/ui/buttons";
+import { GhostButton, PrimaryButton } from "@/components/ui/button";
 import { startTransition, useContext, useOptimistic, useState } from "react";
 import { markCompleteAssignmentForUser, unmarkCompleteAssignmentForUser } from "@/actions/user";
 import { UserContext } from "@/contexts/UserContex";
 import { AssignmentMappedTypes } from "@/lib/assignments";
 import DashboardContainer from "../../components/ui/DashboardContainer";
-import Dropdown, { DropdownItems } from "@/components/ui/buttons/types/dropdown/Dropdown";
-
 function MarkCompleteButton({
   slug,
   isCompleted,
@@ -74,21 +72,9 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
   const submissionDate = data.submissionDate ? fixDate(data.submissionDate) : 'Unspecified.';
   const classes = data.classes ? data.classes.map(c => `${c.name}${data.classes.length <= 1 ? '' : ', '}`) : 'Unspecified';
 
-  const items: DropdownItems = [
-    {
-      text: 'Home'
-    }
-  ]
-
   return (
     <div className={style['assignment-info-wrapper']}>
       <DashboardContainer className={style['assignment-info-wrapper__info-container']}>
-        <Dropdown>
-          <Dropdown.Menu>
-            <Dropdown.Item text='Home' action={() => console.log('Home')}/>
-            <Dropdown.Item text='Settings' action={() => console.log('Settings')}/>
-          </Dropdown.Menu>
-        </Dropdown>
         <div className={style['assignment-info-wrapper__info-container__title']}>
           <div className={style['assignment-info-wrapper__info-container__title__main']}>
             <div className={style['assignment-info-wrapper__info-container__title__main__upper']}>

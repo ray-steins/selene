@@ -9,6 +9,8 @@ export type AssignmentWithClass = ({
 export type AssignmentStatusFilterMode = 'recent' | 'past-due' | 'completed';
 export type AssignmentDueFilterMode = 'day' | 'tomorrow' | 'week' | 'month';
 
+export const AssignmentTypes: AssignmentType[] = ['HOMEWORK', 'PERFORMANCETASK'];
+
 export const AssignmentStatusColors: Record<AssignmentStatus, string> = {
   COMPLETED: 'var(--color-semantic-ok)',
   PASTDUE: 'var(--color-semantic-warning)',
@@ -18,7 +20,6 @@ export const AssignmentStatusColors: Record<AssignmentStatus, string> = {
 export const AssignmentMappedTypes: Record<AssignmentType, string> = {
   HOMEWORK: 'Homework',
   PERFORMANCETASK: 'Performance Task',
-  ILT: 'ILT Task'
 }
 
 export function filterAssignmentOnStatus(

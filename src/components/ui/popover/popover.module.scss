@@ -1,0 +1,51 @@
+@use '../../../styles/abstracts/index' as *;
+
+.popover-content {
+	@include floating-overlay;
+	@include transition;
+
+	position: relative;
+
+  max-width: 360px;
+	width: max-content;
+	min-width: 240px;
+
+  max-height: 400px;
+
+	&[data-state="open"][data-side="top"] {
+		animation-name: slideDownAndFade;
+	}
+	&[data-state="open"][data-side="right"] {
+		animation-name: slideLeftAndFade;
+	}
+	&[data-state="open"][data-side="bottom"] {
+		animation-name: slideUpAndFade;
+	}
+	&[data-state="open"][data-side="left"] {
+		animation-name: slideRightAndFade;
+	}
+
+	&:focus {
+		@include container-drop-shadow;
+
+		border-color: var(--color-primary);
+
+		.popover-content__arrow {
+			fill: var(--color-primary);
+		}
+	}
+
+	&__contents {
+		@include full-size;
+
+		overflow-y: auto;
+	}
+
+	&__arrow {
+		fill: var(--color-border);
+	}
+
+  &__close {
+		@include close-button;
+  }
+}

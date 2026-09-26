@@ -1,6 +1,7 @@
 import z from "zod";
 import { ASSIGNMENT_REQUIREMENTS } from "../errors/assignment/requirements";
 import { ASSIGNMENT_ERROR_MESSAGES } from "../errors/assignment/errorMessages";
+import { AssignmentTypes } from "../assignments";
 
 const assignmentTitleReq = ASSIGNMENT_REQUIREMENTS.title;
 const assignmentDescriptionReq = ASSIGNMENT_REQUIREMENTS.description;
@@ -22,6 +23,8 @@ export const AssignmentSchema = z.object({
     .max(assignmentDescriptionReq.maxLength, {
       error: assignmentDescriptionErr.improperLength.error
     }),
+  type: z.enum([...AssignmentTypes]),
   submissionDate: z.string(),
+  announcedDate: z.string(),
   totalScore: z.string().optional(),
 });

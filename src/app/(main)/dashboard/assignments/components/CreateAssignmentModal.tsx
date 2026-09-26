@@ -1,23 +1,19 @@
+import { useState } from "react";
+import { Cross2Icon } from "@radix-ui/react-icons";
+import type { Class } from "@/generated/prisma/client";
+
+import TextArea from "@/components/ui/textarea/Textarea";
+import Form from "@/components/ui/form/Form"
 import Modal from "@/components/containers/Modal";
-import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/buttons";
-import ActionStateForm from "@/components/ui/forms/ActionStateForm";
-import { Input } from "@/components/ui/inputs/Input";
+
+import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/button";
+import { Input } from "@/components/ui/input/Input";
+import Select, { GroupedSelectOption } from "@/components/ui/select/Select";
+
 import { assignmentPrefixGenerator } from "@/lib/prefixes";
 import { sortPrefixMapArray } from "@/lib/utils/stringUtils";
-import type { Class } from "@/generated/prisma/client";
-import { useState } from "react";
 
 import style from './assignment-components.module.scss';
-import TextArea from "@/components/ui/inputs/textarea";
-import Select from "@/components/ui/select/Select";
-
-function SubmitForm(pending: boolean) {
-  return (
-    <>
-      <PrimaryButton type='submit' disabled={pending}>Add</PrimaryButton>
-    </>
-  )
-}
 
 function ClassSelect({ 
   classes,
@@ -44,6 +40,13 @@ function ClassSelect({
     setSelectedClasses(prev => prev.filter((_, i) => i !== index))
   }
 
+  const ClassSelectData: GroupedSelectOption = {
+    'Classes': classes.map(v => { return {
+      value: v.id,
+      label: v.name
+    }})
+  }
+
   return (
     <div className={style['selected-class-container']}>
       <div className={style['selected-class-container__list']}>
@@ -52,14 +55,23 @@ function ClassSelect({
 
           return (
             <div key={`${v}-${i}`} className={style['selected-class-container__list__select-wrapper']}>
-              <Select defaultValue={classes[0].slug} name={`${prefix}classId`}>
-                {classes.map((v, i) => {
-                  return (
-                    <option key={`${v}-${i}`} value={v.id}>{ v.name }</option>
-                  )
-                })}
-              </Select>
-              <BlankButton style={{color: 'var(--color-mute-parital)'}} onClick={() => removeClass(i)} type='button'>X</BlankButton>            
+              <Select 
+                name={`${prefix}classId`} 
+                data={ClassSelectData}
+
+                trigger={{
+                  label: 'Class',
+                  placeholder: 'Select a class...'
+                }}
+
+                contentProps={{ className: `${style['selected-class-container__list__select-wrapper__select']}` }}
+              />
+              <BlankButton 
+                onClick={() => removeClass(i)} 
+                type='button'
+              >
+                <Cross2Icon fill='var(--color-mute-parital)'/>
+              </BlankButton>            
             </div>
           )
         })}
@@ -105,43 +117,47 @@ export default function CreateAssignmentModal({
         <div className={style['form-wrapper__title-wrapper']}>
           <h1 className={style['form-wrapper__title-wrapper__title']}>Create Assignment</h1>
         </div>
-        <ActionStateForm
-          submitFunction={handleSubmit}
-          submitSection={SubmitForm}
+        <Form
+          handleSubmit={handleSubmit}
         >
-          <fieldset>
-            <legend>Main Information</legend>
-            <Input
-              label='Title'
-              name={`${prefixes.main}title`}
-            />
-            <Input 
-              label='Submission Date'
-              name={`${prefixes.main}submissionDate`}
-              type='date'
-            />
-            <Input 
-              label='Total Score'
-              name={`${prefixes.main}totalScore`}
-              type='number'
-            />
-            <TextArea 
-              label='Description'
-              name={`${prefixes.main}description`}
-            />
-          </fieldset>
-          <fieldset>
-            <legend>Classes</legend>
-            <ClassSelect 
-              classes={classes}
-              
-              selectedClasses={selectedClasses}
-              setSelectedClasses={setSelectedClasses}
+          <Form.InputSection>
+            <fieldset>
+              <legend>Main Information</legend>
+              <Input
+                label='Title'
+                name={`${prefixes.main}title`}
+              />
+              <Input 
+                label='Submission Date'
+                name={`${prefixes.main}submissionDate`}
+                type='date'
+              />
+              <Input 
+                label='Total Score'
+                name={`${prefixes.main}totalScore`}
+                type='number'
+              />
+              <TextArea 
+                label='Description'
+                name={`${prefixes.main}description`}
+              />
+            </fieldset>
+            <fieldset>
+              <legend>Classes</legend>
+              <ClassSelect 
+                classes={classes}
+                
+                selectedClasses={selectedClasses}
+                setSelectedClasses={setSelectedClasses}
 
-              prefixes={prefixes}
-            />
-          </fieldset>
-        </ActionStateForm>
+                prefixes={prefixes}
+              />
+            </fieldset>
+          </Form.InputSection>
+          <Form.SubmitSection>
+            <PrimaryButton type='submit'>Create</PrimaryButton>
+          </Form.SubmitSection>
+        </Form>
       </div>
     </Modal>
   )

@@ -1,4 +1,4 @@
-@use '../../../../styles/utils/index' as *;
+@use '../../../../styles/abstracts/index' as *;
 
 // Dashboard wrapper
 .dashboard-wrapper {
@@ -45,6 +45,10 @@
 // Sidebar Navigation
 .sidebar-wrapper {
   @include flex-column(var(--unit-24px));
+
+  * {
+    @include transition;
+  }
 
   background-color: var(--color-background);
   padding-top: var(--unit-64px);

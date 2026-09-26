@@ -1,5 +1,8 @@
+'use client';
+
 import _Button from "./_button";
-import { ButtonProps, ButtonVariants } from "./_button";
+import { ButtonProps } from "./_button";
+import { ButtonVariants } from "@/types/UI";
 
 function createActionButtonVariant(variant: ButtonVariants) {
   return (props: Omit<ButtonProps, 'variant'>) => (

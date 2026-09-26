@@ -5,7 +5,7 @@ import style from '../assignment-display.module.scss';
 
 import { fixDate } from "@/lib/utils/dateUtils";
 import { capitalize } from "@/lib/utils/stringUtils";
-import { ROUTES } from "@/configs/app.config";
+import { ROUTES } from "@/configs/app";
 import { AssignmentMappedTypes, AssignmentStatusColors } from "@/lib/assignments";
 
 export function AssignmentListTable({
