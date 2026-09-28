@@ -65,8 +65,7 @@ export default function RootLayout({
               </DialogProvider>
             </AlertDialogProvider>
           </RadixToast.Provider>
-        </Tooltip.Provider>        
-        { children }
+        </Tooltip.Provider>
       </body>
     </html>
   );

@@ -103,6 +103,7 @@ export default function CreateAssignmentModal({
   const { addToast } = useToastContext();
   const { closeDialog } = useDialogContext();
 
+
   async function handleSubmit(_state: void, formData: FormData) {
     const entries = [...formData.entries()];
     const payload = sortPrefixMapArray(entries);
@@ -114,6 +115,10 @@ export default function CreateAssignmentModal({
       },
       body: JSON.stringify(payload),
     });
+
+    if (res.ok) {
+      
+    }
   }
 
   return (
