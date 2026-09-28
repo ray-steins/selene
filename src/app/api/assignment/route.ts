@@ -53,6 +53,7 @@ export async function POST(req: Request) {
         slug,
         submissionDate,
         totalScore,
+        announcedAt: data.announcedAt ? new Date(data.announcedAt) : undefined,        
         classes: {
           connect: Object.values(body.classes).map((c) => ({ id: c.classId }))
         }

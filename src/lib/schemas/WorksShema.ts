@@ -24,7 +24,7 @@ export const AssignmentSchema = z.object({
       error: assignmentDescriptionErr.improperLength.error
     }),
   type: z.enum(AssignmentTypes).optional(),
-  submissionDate: z.string(),
-  announcedDate: z.string().optional,
-  totalScore: z.string().optional(),
+  submissionDate: z.coerce.date(),
+  announcedAt: z.coerce.date().optional(),
+  totalScore: z.coerce.number().optional(),  
 });
