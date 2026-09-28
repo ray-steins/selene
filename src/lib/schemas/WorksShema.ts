@@ -23,8 +23,8 @@ export const AssignmentSchema = z.object({
     .max(assignmentDescriptionReq.maxLength, {
       error: assignmentDescriptionErr.improperLength.error
     }),
-  type: z.enum([...AssignmentTypes]),
+  type: z.enum(AssignmentTypes).optional(),
   submissionDate: z.string(),
-  announcedDate: z.string(),
+  announcedDate: z.string().optional,
   totalScore: z.string().optional(),
 });
