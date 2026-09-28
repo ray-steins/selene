@@ -3,6 +3,15 @@ import { Inter } from "next/font/google";
 
 import NextTopLoader from 'nextjs-toploader';
 
+import { Tooltip, Toast as RadixToast } from "radix-ui";
+import { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
+import { DialogProvider } from "@/components/ui/dialog/Dialog";
+import { ToastProvider } from "@/components/ui/toast/Toast";
+
+import AlertDialog from "@/components/ui/alertDialog/AlertDialog";
+import Dialog from "@/components/ui/dialog/Dialog";
+import Toast from "@/components/ui/toast/Toast";
+
 import "@/styles/global.scss";
 import "@/styles/tokens.scss";
 
@@ -35,6 +44,28 @@ export default function RootLayout({
           speed={200}
           shadow={false}
         />
+        <Tooltip.Provider
+          delayDuration={400}
+        >
+          <RadixToast.Provider
+            duration={3200}
+            swipeDirection='right'
+          >
+            <AlertDialogProvider>
+              <DialogProvider>
+                <ToastProvider>
+                  <AlertDialog>
+                    <Dialog>
+                      <Toast>
+                        { children }
+                      </Toast>
+                    </Dialog>
+                  </AlertDialog>
+                </ToastProvider>
+              </DialogProvider>
+            </AlertDialogProvider>
+          </RadixToast.Provider>
+        </Tooltip.Provider>        
         { children }
       </body>
     </html>

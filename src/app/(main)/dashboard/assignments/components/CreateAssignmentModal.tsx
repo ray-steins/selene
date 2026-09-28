@@ -14,6 +14,8 @@ import { assignmentPrefixGenerator } from "@/lib/prefixes";
 import { sortPrefixMapArray } from "@/lib/utils/stringUtils";
 
 import style from './assignment-components.module.scss';
+import { useToastContext } from "@/components/ui/toast/Toast";
+import { useDialogContext } from "@/components/ui/dialog/Dialog";
 
 function ClassSelect({ 
   classes,
@@ -97,6 +99,9 @@ export default function CreateAssignmentModal({
 }) {
   const [selectedClasses, setSelectedClasses] = useState<string[]>([classes[0].id]);
   const prefixes = assignmentPrefixGenerator(selectedClasses.length);
+
+  const { addToast } = useToastContext();
+  const { closeDialog } = useDialogContext();
 
   async function handleSubmit(_state: void, formData: FormData) {
     const entries = [...formData.entries()];
