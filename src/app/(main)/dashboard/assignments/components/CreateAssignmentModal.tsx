@@ -14,8 +14,9 @@ import { assignmentPrefixGenerator } from "@/lib/prefixes";
 import { sortPrefixMapArray } from "@/lib/utils/stringUtils";
 
 import style from './assignment-components.module.scss';
-import { useToastContext } from "@/components/ui/toast/Toast";
+import { ToastData, useToastContext } from "@/components/ui/toast/Toast";
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
+import { TOAST_MESSAGES } from "@/configs/toast";
 
 function ClassSelect({ 
   classes,
@@ -103,6 +104,14 @@ export default function CreateAssignmentModal({
   const { addToast } = useToastContext();
   const { closeDialog } = useDialogContext();
 
+  const toastSucess: ToastData = {
+    title: TOAST_MESSAGES.assignment.create.sucessful.title,
+    content: TOAST_MESSAGES.assignment.create.sucessful.description
+  }
+  const toastFail: ToastData = {
+    title: TOAST_MESSAGES.assignment.create.fail.title,
+    content: TOAST_MESSAGES.assignment.create.fail.description
+  }
 
   async function handleSubmit(_state: void, formData: FormData) {
     const entries = [...formData.entries()];
@@ -116,8 +125,12 @@ export default function CreateAssignmentModal({
       body: JSON.stringify(payload),
     });
 
-    if (res.ok) {
-      
+    if(res.ok) {
+      addToast(toastSucess);
+
+      closeDialog();
+    } else {
+      addToast(toastFail);
     }
   }
 
