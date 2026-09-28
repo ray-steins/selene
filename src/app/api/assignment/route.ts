@@ -12,7 +12,9 @@ export type AssignmentPayload = {
     type: string,
     totalScore: string,
   },
-  classes: string[]
+  classes: Record<string, {
+    classId: string
+  }>
 }
 
 export async function POST(req: Request) {
@@ -52,7 +54,7 @@ export async function POST(req: Request) {
         submissionDate,
         totalScore,
         classes: {
-          connect: body.classes.map((c) => ({ id: c }))
+          connect: Object.values(body.classes).map((c) => ({ id: c.classId }))
         }
       }
     });
