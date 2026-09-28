@@ -55,8 +55,17 @@ export default function Dialog({ children }: { children: React.ReactNode }) {
 
       <RadixDialog.Root open={isOpen} onOpenChange={setIsOpen}>
         <RadixDialog.Portal>
-          <RadixDialog.Overlay className={style['overlay']}>
-            <RadixDialog.Content className={style['overlay__content']}>
+          <RadixDialog.Overlay className={style['overlay']}
+            style={{overflow: 'auto'}}
+          >
+            <RadixDialog.Content className={style['overlay__content']}
+              style={{
+                width: 'fit-content',
+                height: 'fit-content',
+                maxHeight: 'none',
+                maxWidth: 'none',
+              }}
+            >
               {data && (
                 <div className={style['overlay__content__contents']}>
                   <div className={style['overlay__content__contents__details']}>

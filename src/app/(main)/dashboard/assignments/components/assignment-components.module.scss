@@ -3,12 +3,7 @@
 .form-wrapper {
   @include limit-width(500px, 50dvw, 1600px);
 
-  @include vertical-padding(
-    var(--unit-24px)
-  );
-  @include horizontal-padding(
-    var(--unit-32px)
-  );
+  max-height: 100%;
 
   @include flex-column(var(--unit-16px));
 
@@ -20,21 +15,16 @@
     height: 10em;
     resize: none;
   }
-
-  &__title-wrapper {
-    &__title {
-      font-size: var(--font-size-l);
-      font-weight: var(--font-weight-semi-bold);
-    }
-  }
 }
 
 .selected-class-container {
   @include flex-column(var(--unit-4px));
 
+  background-color: var(--color-background-container);
+
   &__list {
     @include flex-column(var(--unit-4px));
-
+    
     &__select-wrapper {
       display: flex;
       gap: var(--unit-4px);
@@ -50,7 +40,7 @@
   }
 
   &__add-btn {
-    outline: var(--border-size-container) dashed var(--color-mute);
+    border: var(--border-size-container) dashed var(--color-mute);
     color: var(--color-mute);
 
     &:hover {

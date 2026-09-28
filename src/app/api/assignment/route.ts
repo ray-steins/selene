@@ -19,7 +19,7 @@ export type AssignmentPayload = {
 
 export async function POST(req: Request) {
   const body: AssignmentPayload = await req.json();
-  const main = body.main
+  const main = body.main;
 
   const parsed = await AssignmentSchema.safeParseAsync(main);
 
@@ -42,6 +42,10 @@ export async function POST(req: Request) {
       )
     }
 
+    const classIds = [...new Set(
+      Object.values(body.classes).map(({ classId }) => classId)
+    )];
+
     const submissionDate = new Date(data.submissionDate);
     const totalScore = data.totalScore !== undefined && data.totalScore !== null
       ? Number(data.totalScore)
@@ -53,9 +57,9 @@ export async function POST(req: Request) {
         slug,
         submissionDate,
         totalScore,
-        announcedAt: data.announcedAt ? new Date(data.announcedAt) : undefined,        
+        announcedAt: data.announcedAt ? new Date(data.announcedAt) : undefined,
         classes: {
-          connect: Object.values(body.classes).map((c) => ({ id: c.classId }))
+          connect: classIds.map(id => ({ id }))
         }
       }
     });

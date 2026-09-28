@@ -7,9 +7,20 @@
 	position: fixed;
 	inset: 0;
 
+  overflow: auto;
+
+  margin: auto;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 99;
+
   &__content {
     @include container;
     @include container-drop-shadow;
+
+    padding: var(--unit-24px);
 
     position: relative;
 

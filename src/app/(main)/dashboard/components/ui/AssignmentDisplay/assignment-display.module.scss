@@ -52,9 +52,10 @@
     position: sticky;
     background-color: var(--color-background-container);
 
+    z-index: 1;
+
     width: auto;
     top: 0;
-    z-index: 1;
   }
 
   tr {

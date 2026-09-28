@@ -16,7 +16,9 @@
   border-radius: var(--border-radius-container);
   background-color: var(--color-background-container);
 
-  z-index: 999;
+  max-height: fit-content;
+
+  z-index: 99;
 
   &__viewport {
     @include flex-column(var(--unit-8px));

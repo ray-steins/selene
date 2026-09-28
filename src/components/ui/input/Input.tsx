@@ -100,6 +100,7 @@ export function Input({
           onBlur={handleBlur}
           suppressHydrationWarning
           className={inputClassnames}
+          type={type}
           style={{
             borderColor: state === 'invalid' ? 'var(--color-semantic-warning) !important' : undefined
           }}
