@@ -17,6 +17,14 @@
   border-radius: 4px;  
 }
 
+@mixin hyperlink {
+  color: var(--color-hyperlink);
+
+  &:hover {
+    border-bottom: 1.5px solid var(--color-hyperlink);
+  }
+}
+
 @mixin floating-overlay {
   background-color: var(--color-background-container);
   

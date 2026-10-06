@@ -1,10 +1,11 @@
 'use client';
+import { PrimaryButton } from "@/components/ui/button";
 import AuthForm from "../components/AuthForm";
-import { Input } from "@/components/ui/inputs/Input";
+import { Input } from "@/components/ui/input/Input";
 
 function submitSection(pending: boolean) {
   return (
-    <button type='submit' disabled={pending}>Sign In</button>
+    <PrimaryButton type='submit' disabled={ pending }>Sign In</PrimaryButton>
   )
 }
 
@@ -41,6 +42,8 @@ export default function SignInPageClient() {
       },
       body: JSON.stringify(payload),
     });
+
+    console.log(res);
   }
 
   return (
