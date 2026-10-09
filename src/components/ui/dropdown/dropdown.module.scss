@@ -1,0 +1,55 @@
+@use '../../../styles/abstracts/index.scss' as *;
+
+.content {
+  @include container;
+  @include container-drop-shadow;
+
+  border: none;
+
+  padding: var(--unit-8px);
+
+	&[data-side="top"] {
+		animation-name: slideDownAndFade;
+	}
+	&[data-side="right"] {
+		animation-name: slideLeftAndFade;
+	}
+	&[data-side="bottom"] {
+		animation-name: slideUpAndFade;
+	}
+	&[data-side="left"] {
+		animation-name: slideRightAndFade;
+	}
+
+}
+
+.item {
+  @include option-item;
+}
+
+.sub-trigger {
+  @include option-item;
+
+  display: flex;
+  justify-content: space-between;
+
+  width: 100%;
+
+  &__right-slot {
+    position: absolute;
+
+    right: var(--unit-4px);
+
+    [data-highlighted] > & {
+      color: var(--color-foreground);
+    }
+    [data-disabled] & {
+      color: var(--color-mute);
+    }
+  }
+}
+
+.arrow {
+  fill: var(--color-background-container);
+  color: var(--color-background-container);
+}
