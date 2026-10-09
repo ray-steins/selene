@@ -53,7 +53,7 @@ export function DashboardPercentagecontainer({
   value: number,
   max: number
 } & DashboardContainerProps) {
-  const perecentage = (value / max) * 100;
+  const percentage = (value / max) * 100;
   const barLength = '20vw';
 
   return (
@@ -69,24 +69,28 @@ export function DashboardPercentagecontainer({
           /{max}
         </span>
         <div className={style['dashboard-percentage-container-wrapper__progress']}>
-          <div
-            style={{
-              width: `${barLength}`,
-              height: '15px',
-              borderRadius: '999px',
-              backgroundColor: 'var(--color-foreground-inverse)'
-            }}
-          >
+          {percentage ? (          
             <div
               style={{
-                width: `calc(${barLength} * (${ perecentage / 100 }))`,
+                width: `${barLength}`,
                 height: '15px',
                 borderRadius: '999px',
-                backgroundColor: 'var(--color-primary)',
+                backgroundColor: 'var(--color-foreground-inverse)'
               }}
-            />
-          </div>
-          <span className={style['dashboard-percentage-container-wrapper__progress-bar__percentage']}>{ Math.round(perecentage) }%</span>
+            >
+              <div
+                style={{
+                  width: `calc(${barLength} * (${ percentage / 100 }))`,
+                  height: '15px',
+                  borderRadius: '999px',
+                  backgroundColor: 'var(--color-primary)',
+                }}
+              />
+            </div>
+          ): (
+            <span>None</span>
+          )}
+          <span className={style['dashboard-percentage-container-wrapper__progress-bar__percentage']}>{ Math.round(percentage) }%</span>
         </div>
       </div>
     </DashboardMinorContainer>
