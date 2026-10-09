@@ -8,7 +8,7 @@ import _PasswordField from "./_Password";
 
 import style from './input.module.scss';
 import { z } from "zod";
-import { ComponentPropsWithoutRef, Fragment, HTMLInputTypeAttribute, useState } from "react";
+import { Fragment, useState } from "react";
 
 type NoValidation = {
   errorMessages?: never
@@ -100,7 +100,6 @@ export function Input({
           onBlur={handleBlur}
           suppressHydrationWarning
           className={inputClassnames}
-          type={type}
           style={{
             borderColor: state === 'invalid' ? 'var(--color-semantic-warning) !important' : undefined
           }}
