@@ -9,6 +9,7 @@ import { SignupSchema } from "@/lib/schemas/auth/SignupSchema";
 import style from './signup.module.scss';
 import Link from "next/link";
 import { ROUTES } from "@/configs/app";
+import { redirect } from 'next/navigation';
 
 function submitSection(pending: boolean) {
   return (
@@ -65,6 +66,10 @@ export default function SignUpPageClient() {
       },
       body: JSON.stringify(payload),
     });
+
+    if (res.ok) {
+      redirect(ROUTES.auth.signin);
+    }
   }
 
   return (

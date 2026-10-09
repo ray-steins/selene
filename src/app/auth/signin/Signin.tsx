@@ -3,6 +3,7 @@
 import { PrimaryButton } from "@/components/ui/button";
 import AuthForm from "../components/AuthForm";
 import { Input } from "@/components/ui/input/Input";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -63,7 +64,9 @@ export default function SignInPageClient() {
       body: JSON.stringify(payload),
     });
 
-    console.log(res);
+    if (res.ok) {
+      redirect(ROUTES.dashboard.base);
+    }    
   }
 
   return (
@@ -71,7 +74,7 @@ export default function SignInPageClient() {
       <Image 
         src='/images/DualGradientOrbBackground.webp'
         alt='Background'
-        style={{zIndex: '-1'}}
+        style={{ zIndex: '-1' }}
         fill
         priority
       />
