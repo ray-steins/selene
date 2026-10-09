@@ -45,7 +45,7 @@
       }
 
       &:active {
-        @include darkenBackground(var(--color-primary), .05);
+        @include darken-background(var(--color-primary), .05);
         color: var(--color-foreground-inverse);
       }
     }

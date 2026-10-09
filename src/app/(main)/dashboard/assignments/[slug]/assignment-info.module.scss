@@ -13,9 +13,11 @@
     overflow: auto;
 
     flex: 1;
-    min-width: 200px;
 
+    min-width: 200px;
     height: 100%;
+
+    position: relative;
 
     &__title {
       @include flex-column(var(--unit-16px));

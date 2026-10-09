@@ -6,7 +6,7 @@ import style from './dropdown.module.scss';
 import { ChevronRightIcon } from "@radix-ui/react-icons";
 
 type DropdownItem = (DropdownActionItem | DropdownSubItem) & {
-  label: string
+  label: React.ReactNode
   props?: React.ComponentPropsWithoutRef<typeof RadixDropdown.Item>
 }
 
@@ -79,7 +79,7 @@ export default function Dropdown({
         { children }
         
         <RadixDropdown.Portal>
-          <RadixDropdown.Content className={style['content']} sideOffset={6}>
+          <RadixDropdown.Content className={style['content']}>
             {config
               ? Object.values(config).map((v, i) => (
                   <DropdownItem key={`${v.label}${i}`} data={v} />

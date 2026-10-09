@@ -1,4 +1,5 @@
 import { Tab, TabProps } from '@/components/containers/Tab/Tab';
+import { Input } from '@/components/ui/input/Input';
 
 export default function Dashboard() {
   const Test: TabProps = {
@@ -7,11 +8,11 @@ export default function Dashboard() {
       data: [
         {
           name: 'Account',
-          component: <><h1>Test</h1></>
+          component: <><h1>Account</h1></>
         },
         {
           name: 'Settings',
-          component: <><h1>Lol</h1></>
+          component: <><h1>Settings</h1></>
         }
       ]
     }

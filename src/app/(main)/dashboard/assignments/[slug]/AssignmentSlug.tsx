@@ -11,6 +11,8 @@ import { markCompleteAssignmentForUser, unmarkCompleteAssignmentForUser } from "
 import { UserContext } from "@/contexts/UserContex";
 import { AssignmentMappedTypes } from "@/lib/assignments";
 import DashboardContainer from "../../components/ui/DashboardContainer";
+import AssignmentEditDropdown from "./components/assignmentDropdown/AssignmentDropdown";
+
 function MarkCompleteButton({
   slug,
   isCompleted,
@@ -75,13 +77,14 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
   return (
     <div className={style['assignment-info-wrapper']}>
       <DashboardContainer className={style['assignment-info-wrapper__info-container']}>
+        <AssignmentEditDropdown />
         <div className={style['assignment-info-wrapper__info-container__title']}>
           <div className={style['assignment-info-wrapper__info-container__title__main']}>
             <div className={style['assignment-info-wrapper__info-container__title__main__upper']}>
               <span className={style['minor-1']}>{ AssignmentMappedTypes[data.type] }</span>
               <span className={style['title']}>{ data.title }</span>
             </div>
-            <span>{ classes }</span> 
+            <span>{ classes }</span>
           </div>
           <div className={style['assignment-info-wrapper__info-container__title__submission-details']}>
             <span className={style['minor-2']}>To be submitted on <i>{ submissionDate }</i></span>
@@ -95,12 +98,23 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
           </div>
         </div>
         <div className={style['assignment-info-wrapper__info-container__lower']}>
-          <p style={{
-            whiteSpace: 'pre-line'
-          }}>{ data.description }</p>
+          <div>
+            {data.description ? (
+              <p style={{
+                whiteSpace: 'pre-line'
+              }}>
+                { data.description }
+              </p>
+            ) : (
+              <div>
+                <span>No description.</span>
+              </div>
+            )}
+          </div>
         </div>
       </DashboardContainer>
-      <DashboardContainer title="Assignments from the Same Class"
+      <DashboardContainer 
+        title="Assignments from the same class"
         className={style['assignment-info-wrapper__similar-assignments']}>
       </DashboardContainer>
     </div>

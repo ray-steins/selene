@@ -35,7 +35,7 @@
   height: 100%;
 }
 
-@mixin darkenBackground($ref, $int) {
+@mixin darken-background($ref, $int) {
   background-color: oklch(from $ref calc(l - $int) c h)
 }
 
