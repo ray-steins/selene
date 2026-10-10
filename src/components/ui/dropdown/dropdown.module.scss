@@ -4,6 +4,8 @@
   @include container;
   @include container-drop-shadow;
 
+  @include flex-column(var(--unit-8px));
+
   border: none;
 
   padding: var(--unit-8px);
@@ -20,7 +22,17 @@
 	&[data-side="left"] {
 		animation-name: slideRightAndFade;
 	}
+}
 
+.group {
+  @include flex-column(var(--unit-2px));
+
+  &__label {
+    color: var(--color-mute-half);
+
+    font-size: var(--font-size-xsm);
+    font-weight: var(--font-weight-medium); 
+  }
 }
 
 .item {

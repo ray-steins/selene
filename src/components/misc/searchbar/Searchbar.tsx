@@ -2,7 +2,7 @@
 
 import style from './searchbar.module.scss';
 
-import { Input } from '@/components/ui/inputs/Input';
+import { Input } from '@/components/ui/input/Input';
 
 type SearchBarProps = {
   searchValue: string,

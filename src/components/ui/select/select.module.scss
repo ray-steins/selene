@@ -18,6 +18,8 @@
   border-radius: var(--border-radius-container);
   background-color: var(--color-background-container);
 
+  z-index: 999;
+
   &__viewport {
     @include flex-column(var(--unit-8px));
 

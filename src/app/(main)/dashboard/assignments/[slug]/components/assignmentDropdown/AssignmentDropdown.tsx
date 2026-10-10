@@ -1,8 +1,10 @@
 'use client';
 
-import Dropdown, { DropdownConfig } from "@/components/ui/dropdown/dropdown";
+import Dropdown from "@/components/ui/dropdown/dropdown";
 import { BlankButton } from "@/components/ui/button";
 import { Pencil1Icon, TrashIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
+
+import { DropdownConfig } from "@/types/Dropdown";
 
 import style from './assignmentDropdown.module.scss';
 

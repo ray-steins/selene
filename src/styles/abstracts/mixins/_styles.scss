@@ -19,7 +19,7 @@
   border-radius: 4px;  
 }
 
-@mixin option-item {
+@mixin option-item($highlight-color: var(--color-primary)) {
   @include transition;
 
   @include horizontal-padding(var(--unit-20px), var(--unit-32px));
@@ -45,9 +45,9 @@
   &[data-highlighted]:not([data-state='checked']) {
     outline: none;
 
-    background-color: rgb(from var(--color-primary) r g b / 0.45);
+    background-color: rgb(from $highlight-color r g b / 0.45);
     color: var(--color-red);
-  }    
+  }
 }
 
 @mixin floating-overlay {

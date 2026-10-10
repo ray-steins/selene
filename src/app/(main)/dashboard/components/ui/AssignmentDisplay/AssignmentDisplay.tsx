@@ -1,7 +1,7 @@
 import style from './assignment-display.module.scss';
 
 import { DashboardItemListDisplayType } from "@/types/UI";
-import { Tab, TabProps } from '@/components/containers/Tab/Tab';
+import { Tab, TabProps } from '@/components/containers/tab/Tab';
 import DashboardContainer from '../DashboardContainer';
 import { AssignmentWithClass } from '@/lib/assignments';
 

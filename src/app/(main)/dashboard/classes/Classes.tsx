@@ -10,7 +10,7 @@ import { UserContext } from "@/contexts/UserContex";
 import { ClassType } from "./page";
 import { ROUTES } from "@/configs/app";
 
-import { PrimaryButton } from "@/components/ui/buttons";
+import { PrimaryButton } from "@/components/ui/button";
 import SearchBar from "@/components/misc/searchbar/Searchbar";
 
 import style from './dashboard-classes.module.scss';

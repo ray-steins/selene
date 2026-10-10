@@ -17,7 +17,8 @@ type SelectOption = {
 type TriggerProps = {
   label: string,
   placeholder?: React.ReactNode,
-  classNames?: string
+  classNames?: string,
+  style?: React.CSSProperties
 }
 
 export type GroupedSelectOption = Record<string, SelectOption[]>
@@ -39,6 +40,7 @@ export default function Select({
       <RadixSelect.Root {...rootProps}>
         <RadixSelect.Trigger
           className={`${trigger.classNames} ${style['trigger']}`}
+          style={trigger.style}
 
           aria-label={trigger.label}
         >
@@ -48,7 +50,10 @@ export default function Select({
           </RadixSelect.Icon>
         </RadixSelect.Trigger>
         <RadixSelect.Portal>
-          <RadixSelect.Content className={style['select-content']} {...contentProps}>
+          <RadixSelect.Content
+            {...contentProps}
+            className={[style['select-content'], contentProps?.className].filter(Boolean).join(' ')}
+          >
             <RadixSelect.ScrollUpButton>
               <ChevronUpIcon />
             </RadixSelect.ScrollUpButton>
@@ -63,6 +68,7 @@ export default function Select({
                         return (
                           <SelectItem 
                             key={`${v.value}-${i}`}
+                            disabled={v.disabled}
 
                             value={v.value}
                           >
@@ -91,6 +97,7 @@ function SelectItem({
   ref,
   ...props
 }: React.ComponentPropsWithoutRef<typeof RadixSelect.Item> & { ref?: React.Ref<HTMLDivElement> }) {
+
 	return (
 		<RadixSelect.Item
 			className={`${className} ${style['select-group__item']}`}
