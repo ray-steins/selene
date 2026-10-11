@@ -1,6 +1,6 @@
 'use client'
 import { AssignmentDisplay, AssignmentDisplayProps, AssignmentTabData } from "../components/ui/AssignmentDisplay/AssignmentDisplay"
-import { DashboardPercentagecontainer } from "../components/ui/DashboardContainer"
+import { DashboardPercentageContainer } from "../components/ui/dashboardContainer/DashboardContainer"
 
 import style from './dashboard-assignments.module.scss'
 import { AssignmentWithClass, filterAssignmentOnDue, filterAssignmentOnStatus } from "@/lib/assignments"
@@ -63,11 +63,11 @@ export default function AssignmentsPageClient({
     <div className={style['assignment-lists-wrapper']}>
       <div className={`${style['assignment-lists-wrapper__main']} ${style['section']}`}>
         <section className={style['assignment-lists-wrapper__main__upper']}>
-          <DashboardPercentagecontainer title='Completed assignments' 
+          <DashboardPercentageContainer title='Completed assignments' 
             max={assignments.length}
             value={assignments.filter(v => v.status === 'COMPLETED').length}
           />
-          <DashboardPercentagecontainer title='Completed assignments this week' 
+          <DashboardPercentageContainer title='Completed assignments this week' 
             max={filteredAssignmentsOnDate.week.length}
             value={filteredAssignmentsOnDate.week.filter(v => v.status === 'COMPLETED').length}
           />

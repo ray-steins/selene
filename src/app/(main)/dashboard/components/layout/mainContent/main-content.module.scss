@@ -1,0 +1,22 @@
+@use '../../../../../../styles/abstracts/index.scss' as *;
+
+.main-contents-container {
+  @include flex-column();
+
+  padding: var(--unit-32px);
+
+  width: 100%;
+  height: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  overflow-y: auto;
+
+  background-color: var(--color-background-deep);
+}
+
+.main-contents-wrapper {
+  width: 100%;
+  max-width: 1600px;
+
+  height: 100%;
+}

@@ -1,6 +1,6 @@
-import style from './dashboard-components.module.scss';
+import style from './main-content.module.scss';
 
-export default function MainContentsWrapper({ children }: { children: React.ReactNode }) {
+export default function MainContents({ children }: { children: React.ReactNode }) {
   return (
     <main className={style['main-contents-container']}>
       <div className={style['main-contents-wrapper']}>

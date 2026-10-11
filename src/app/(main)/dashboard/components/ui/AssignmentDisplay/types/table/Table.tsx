@@ -1,12 +1,13 @@
-import { AssignmentListProps } from "../AssignmentDisplay";
+import { AssignmentListProps } from "../../AssignmentDisplay";
 import Link from "next/link";
-
-import style from '../assignment-display.module.scss';
 
 import { fixDate } from "@/lib/utils/dateUtils";
 import { capitalize } from "@/lib/utils/stringUtils";
 import { ROUTES } from "@/configs/app";
 import { AssignmentMappedTypes, AssignmentStatusColors } from "@/lib/assignments";
+
+import style from './table.module.scss';
+import assignmentDisplayStyle from '../../assignment-display.module.scss';
 
 export function AssignmentListTable({
   assignments,
@@ -79,8 +80,14 @@ export function AssignmentListTable({
           </tbody>
         </table>
       ): (
-        <div className={style['assignment-display-container__wrapper__no-assignment']}>
-          <span className={style['assignment-display-container__wrapper__no-assignment__text']}>No assignments.</span>
+        <div 
+          className={assignmentDisplayStyle['assignment-display-container__wrapper__no-assignment']}
+        >
+          <span 
+            className={assignmentDisplayStyle['assignment-display-container__wrapper__no-assignment__text']}
+          >
+            No assignments.
+          </span>
         </div>
       )}
     </>

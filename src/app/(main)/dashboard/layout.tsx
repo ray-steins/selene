@@ -1,9 +1,11 @@
-import style from './components/dashboard-components.module.scss'
-import SidebarNavigation from "./components/SidebarNavigation";
-import MainContentsWrapper from "./components/MainContentsWrapper";
 import { getCurrentUserFromServer, getUserClasses } from '@/data/user';
 import { redirect } from 'next/navigation';
-import HeadBar from './components/HeadBar';
+
+import Headbar from './components/layout/headbar/Headbar';
+import Sidebar from './components/layout/sidebar/Sidebar';
+import MainContents from './components/layout/mainContent/MainContents';
+
+import style from './components/dashboard.module.scss';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const currentUser = await getCurrentUserFromServer();
@@ -13,12 +15,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className={style['dashboard-wrapper']}>
-      <HeadBar />
+      <Headbar />
       <section className={style['main-dashboard-contents-wrapper']} >
-        <SidebarNavigation userClasses={classes}/>
-        <MainContentsWrapper>
+        <Sidebar userClasses={classes}/>
+        <MainContents>
           { children }
-        </MainContentsWrapper>
+        </MainContents>
       </section>
     </div>
   )

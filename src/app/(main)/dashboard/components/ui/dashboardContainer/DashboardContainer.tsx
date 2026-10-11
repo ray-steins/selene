@@ -1,4 +1,4 @@
-import style from './dashboard-ui-components.module.scss';
+import style from './dashboard-container.module.scss';
 
 type DashboardContainerProps = {
   title?: string
@@ -44,7 +44,7 @@ export function DashboardMinorContainer({
   )
 }
 
-export function DashboardPercentagecontainer({
+export function DashboardPercentageContainer({
   title,
   value,
   max,

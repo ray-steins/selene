@@ -1,0 +1,11 @@
+@use '../../../styles/abstracts/index.scss' as *;
+
+.time-wrapper {
+  @include flex-column(var(--unit-4px));
+  align-items: end;
+  justify-content: center;
+
+  &>* {
+    font-size: var(--font-size-sm);
+  }
+}

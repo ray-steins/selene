@@ -1,11 +1,11 @@
-import style from './assignment-display.module.scss';
+import style from './assignment-display.module.scss'; 
 
 import { DashboardItemListDisplayType } from "@/types/UI";
 import { Tab, TabProps } from '@/components/containers/tab/Tab';
-import DashboardContainer from '../DashboardContainer';
 import { AssignmentWithClass } from '@/lib/assignments';
+import DashboardContainer from '../dashboardContainer/DashboardContainer';
 
-import { AssignmentListTable } from './types/Table';
+import { AssignmentListTable } from './types/table/Table';
 
 export type AssignmentListProps = {
   assignments: AssignmentWithClass[],

@@ -1,8 +1,8 @@
-import style from './dashboard-components.module.scss';
+import style from './headbar.module.scss';
 
-import TimeCounter from './ui/Time';
+import TimeCounter from '@/components/misc/time/Time';
 
-export default function HeadBar() {
+export default function Headbar() {
   return (
     <header className={style['head']}>
       <div className={style['head__left']}>

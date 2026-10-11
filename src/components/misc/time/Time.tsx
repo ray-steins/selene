@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
 import { useEffect, useRef } from 'react';
 import { fixDate } from '@/lib/utils/dateUtils';
 
-import style from './dashboard-ui-components.module.scss';
+import style from './time.module.scss';
 
 const TIME_FORMAT: Intl.DateTimeFormatOptions = {
   hour: '2-digit',

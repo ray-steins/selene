@@ -1,4 +1,4 @@
-@use '../../../../../styles/abstracts/index.scss' as *;
+@use '../../../../../../styles/abstracts/index.scss' as *;
 
 .item-container {
   @include full-size;
@@ -57,15 +57,5 @@
     &__percentage {
       font-size: var(--font-size-sm);
     }
-  }
-}
-
-.time-wrapper {
-  @include flex-column(var(--unit-4px));
-  align-items: end;
-  justify-content: center;
-
-  &>* {
-    font-size: var(--font-size-sm);
   }
 }

@@ -1,10 +1,13 @@
 'use client';
 
-import { APP_NAVIGATION_ROUTES } from "@/configs/app";
-import style from './dashboard-components.module.scss';
 import { usePathname } from "next/navigation";
-import CreateAssignmentModal from "../assignments/components/CreateAssignmentModal";
 import type { Class } from "@/generated/prisma/client";
+
+import { APP_NAVIGATION_ROUTES } from "@/configs/app";
+
+import CreateAssignmentModal from "../../../assignments/components/CreateAssignmentModal";
+
+import style from './sidebar.module.scss';
 
 function Item({
   children,
@@ -31,7 +34,7 @@ function Item({
   )
 }
 
-export default function SidebarNavigation({ userClasses }: { userClasses: Class[] }) {
+export default function Sidebar({ userClasses }: { userClasses: Class[] }) {
   const currentPath = usePathname();
 
   const isActive = (path: string) => {
