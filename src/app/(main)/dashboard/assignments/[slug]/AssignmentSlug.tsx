@@ -10,7 +10,7 @@ import { startTransition, useContext, useOptimistic, useState } from "react";
 import { markCompleteAssignmentForUser, unmarkCompleteAssignmentForUser } from "@/actions/user";
 import { UserContext } from "@/contexts/UserContex";
 import { AssignmentMappedTypes } from "@/lib/assignments";
-import DashboardContainer from "../../components/ui/DashboardContainer";
+import DashboardContainer from "../../components/ui/dashboardContainer/DashboardContainer";
 import AssignmentEditDropdown from "./components/assignmentDropdown/AssignmentDropdown";
 
 function MarkCompleteButton({

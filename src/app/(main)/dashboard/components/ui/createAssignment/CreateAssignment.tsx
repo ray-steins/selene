@@ -12,12 +12,13 @@ import Select, { GroupedSelectOption } from "@/components/ui/select/Select";
 import { assignmentPrefixGenerator } from "@/lib/prefixes";
 import { sortPrefixMapArray } from "@/lib/utils/stringUtils";
 
-import style from './assignment-components.module.scss';
 import { ToastData, useToastContext } from "@/components/ui/toast/Toast";
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import { TOAST_MESSAGES } from "@/configs/toast";
 import { DIALOG_CONFIG } from "@/configs/dialog";
 import { DialogData } from "@/types/Dialog";
+
+import style from './create-assignment.module.scss';
 
 function ClassSelect({ 
   classes,

@@ -5,7 +5,7 @@ import type { Class } from "@/generated/prisma/client";
 
 import { APP_NAVIGATION_ROUTES } from "@/configs/app";
 
-import CreateAssignmentModal from "../../../assignments/components/CreateAssignmentModal";
+import CreateAssignmentModal from "../../ui/createAssignment/CreateAssignment";
 
 import style from './sidebar.module.scss';
 

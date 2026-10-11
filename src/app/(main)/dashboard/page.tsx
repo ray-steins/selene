@@ -1,17 +1,30 @@
 import { Tab, TabProps } from '@/components/containers/tab/Tab';
+import DashboardAssignments from './components/tabs/assignment/Assignment';
+import DashboardClasses from './components/tabs/classes/Classes';
 
-export default function Dashboard() {
-  const Test: TabProps = {
-    test: {
-      label: 'test',
+import { redirect } from 'next/navigation';
+
+import { getCurrentUserFromServer, getUserClasses } from '@/data/user';
+
+export default async function Dashboard() {
+  const currentUser = await getCurrentUserFromServer();
+    
+  const classes = await getUserClasses(currentUser!.id);
+  if (!classes) redirect('/classes');
+
+  const userAssignmentsFromClass = classes.flatMap(v => v.assignments);
+
+  const DashboardTabs: TabProps = {
+    dashboard: {
+      label: 'dashboard',
       data: [
         {
-          name: 'Account',
-          component: <><h1>Account</h1></>
+          name: 'Assignments',
+          component: <DashboardAssignments assignments={userAssignmentsFromClass} />
         },
         {
-          name: 'Settings',
-          component: <><h1>Settings</h1></>
+          name: 'Classes',
+          component: <DashboardClasses />
         }
       ]
     }
@@ -19,7 +32,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <Tab data={Test} />
+      <Tab data={DashboardTabs} />
     </>
   )
 }
