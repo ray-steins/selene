@@ -1,9 +1,11 @@
 import style from './assignment-display.module.scss'; 
 
 import { DashboardItemListDisplayType } from "@/types/UI";
-import { Tab, TabProps } from '@/components/containers/tab/Tab';
+import { Tab } from '@/components/containers/tab/Tab';
 import { AssignmentWithClass } from '@/lib/assignments';
 import DashboardContainer from '../dashboardContainer/DashboardContainer';
+
+import { TabProps } from '@/types/Tab';
 
 import { AssignmentListTable } from './types/table/Table';
 
@@ -90,10 +92,8 @@ export function AssignmentDisplay({
       });
 
       const TabsData: TabProps = {
-        assignments: {
-          label: 'Assignments',
-          data: AssignmentTabData
-        }
+        label: 'Assignments',
+        tabs: AssignmentTabData
       }
 
       return <Tab data={TabsData}/>

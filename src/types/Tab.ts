@@ -6,7 +6,7 @@ type TabItem = {
 
 export type TabProps = {
   label: string,
-  tabs: [TabItem, ...TabItem[]],
+  tabs: TabItem[],
   styles?: TabStyles
 }
 
