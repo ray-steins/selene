@@ -64,34 +64,40 @@ export function DashboardPercentageContainer({
       <div
         className={style['dashboard-percentage-container-wrapper']}
       >
-        <span className={style['dashboard-percentage-container-wrapper__ratio']}>
-          <span className={style['dashboard-percentage-container-wrapper__ratio__value']}>{value}</span>
-          /{max}
-        </span>
-        <div className={style['dashboard-percentage-container-wrapper__progress']}>
-          {percentage ? (          
-            <div
-              style={{
-                width: `${barLength}`,
-                height: '15px',
-                borderRadius: '999px',
-                backgroundColor: 'var(--color-foreground-inverse)'
-              }}
-            >
+        {!Number.isNaN(percentage) ? (
+          <>
+            <span className={style['dashboard-percentage-container-wrapper__ratio']}>         
+              <span className={style['dashboard-percentage-container-wrapper__ratio__value']}>{value}</span>
+              /{max}
+            </span>
+            <div className={style['dashboard-percentage-container-wrapper__progress']}>
               <div
                 style={{
-                  width: `calc(${barLength} * (${ percentage / 100 }))`,
+                  width: `${barLength}`,
                   height: '15px',
                   borderRadius: '999px',
-                  backgroundColor: 'var(--color-primary)',
+                  backgroundColor: 'var(--color-foreground-inverse)'
                 }}
-              />
+              >
+                <div
+                  style={{
+                    width: `calc(${barLength} * (${ percentage / 100 }))`,
+                    height: '15px',
+                    borderRadius: '999px',
+                    backgroundColor: 'var(--color-primary)',
+                  }}
+                />
+              </div>
+              <span className={style['dashboard-percentage-container-wrapper__progress-bar__percentage']}>{ Math.round(percentage) }%</span>
             </div>
-          ): (
-            <span>None</span>
-          )}
-          <span className={style['dashboard-percentage-container-wrapper__progress-bar__percentage']}>{ Math.round(percentage) }%</span>
-        </div>
+          </>
+        ): (
+          <span
+            className={style['dashboard-percentage-container-wrapper__ratio__value']}
+          >
+            No assignments
+          </span>
+        )}
       </div>
     </DashboardMinorContainer>
   )
