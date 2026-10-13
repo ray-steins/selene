@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { Toast as RadixToast } from "radix-ui";
-import { Cross2Icon } from "@radix-ui/react-icons";
+import { X } from 'lucide-react';
 
 import style from './toast.module.scss';
 interface ToastAction {
@@ -85,7 +85,7 @@ function ToastComponent({
         )}
         {!action && (
           <RadixToast.Close className={style['toast-root__close']} asChild>
-            <Cross2Icon />
+            <X />
           </RadixToast.Close>
         )}
       </RadixToast.Root>

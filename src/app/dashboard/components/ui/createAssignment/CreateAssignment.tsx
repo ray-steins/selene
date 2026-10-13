@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cross2Icon } from "@radix-ui/react-icons";
+import { X } from "lucide-react";
 import type { Class } from "@/generated/prisma/client";
 
 import TextArea from "@/components/ui/textarea/Textarea";
@@ -94,7 +94,7 @@ function ClassSelect({
                 type='button'
                 style={{ color: 'var(--color-mute-half)' }}
               >
-                <Cross2Icon />
+                <X />
               </BlankButton>
             </div>
           );

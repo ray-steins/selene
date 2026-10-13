@@ -14,10 +14,9 @@ export default function Headbar() {
           <Image 
             src='/images/brand/Selene.svg'
             alt='Selene Word Logo'
+            
             width={0}
             height={0}
-
-            quality={100}
 
             className={style['base__left__app_title__logo']}
           />

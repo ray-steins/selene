@@ -2,7 +2,7 @@
 
 import Dropdown from "@/components/ui/dropdown/dropdown";
 import { BlankButton } from "@/components/ui/button";
-import { Pencil1Icon, TrashIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
+import { Pencil, Trash, Ellipsis } from 'lucide-react';
 
 import { DropdownConfig } from "@/types/Dropdown";
 
@@ -25,11 +25,11 @@ function AssignmentEditOption({
 
 const AssignmentOptions: DropdownConfig = {
   edit: {
-    label: <AssignmentEditOption icon={<Pencil1Icon />} label='Edit'/>,
+    label: <AssignmentEditOption icon={<Pencil />} label='Edit'/>,
     action: () => console.log('Assignment Edit'),
   },
   delete: {
-    label: <AssignmentEditOption icon={<TrashIcon />} label='Delete'/>,
+    label: <AssignmentEditOption icon={<Trash />} label='Delete'/>,
     action: () => console.log('Assignment Deleted'),
     props: {
       style: {
@@ -47,7 +47,7 @@ export default function AssignmentEditDropdown() {
           <BlankButton 
             className={style['edit-button']}
           >
-            <DotsHorizontalIcon />
+            <Ellipsis />
           </BlankButton>
         </Dropdown.Trigger>
       </Dropdown>

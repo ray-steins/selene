@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "@radix-ui/react-icons";
+import { Check, ChevronDown, ChevronUp } from 'lucide-react'
 import { Select as RadixSelect } from "radix-ui";
 import { ComponentPropsWithoutRef } from "react";
 
@@ -46,7 +46,7 @@ export default function Select({
         >
           <RadixSelect.Value placeholder={trigger.placeholder}/>
           <RadixSelect.Icon>
-            <ChevronDownIcon />
+            <ChevronDown />
           </RadixSelect.Icon>
         </RadixSelect.Trigger>
         <RadixSelect.Portal>
@@ -55,7 +55,7 @@ export default function Select({
             className={[style['select-content'], contentProps?.className].filter(Boolean).join(' ')}
           >
             <RadixSelect.ScrollUpButton>
-              <ChevronUpIcon />
+              <ChevronUp />
             </RadixSelect.ScrollUpButton>
             <RadixSelect.Viewport className={style['select-content__viewport']}>
               {Object.entries(data).map(([group, options], i) => {
@@ -82,7 +82,7 @@ export default function Select({
               })}
             </RadixSelect.Viewport>
             <RadixSelect.ScrollDownButton>
-              <ChevronDownIcon />
+              <ChevronDown />
             </RadixSelect.ScrollDownButton>
           </RadixSelect.Content>
         </RadixSelect.Portal>
@@ -106,7 +106,7 @@ function SelectItem({
 		>
 			<RadixSelect.ItemText>{children}</RadixSelect.ItemText>
 			<RadixSelect.ItemIndicator className={style['select-group__item__indicator']}>
-				<CheckIcon />
+				<Check />
 			</RadixSelect.ItemIndicator>
 		</RadixSelect.Item>
 	);

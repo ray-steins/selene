@@ -1,7 +1,7 @@
 'use client';
 
 import * as RadixPopover from '@radix-ui/react-popover';
-import { Cross2Icon } from "@radix-ui/react-icons";
+import { X } from 'lucide-react';
 import { ComponentPropsWithoutRef } from 'react';
 
 import style from './popover.module.scss';
@@ -43,7 +43,7 @@ export const Popover = ({
           </div>
           {showClose && (
             <RadixPopover.Close aria-label="Close" className={style['popover-content__close']}>
-              <Cross2Icon />
+              <X />
             </RadixPopover.Close>
           )}
           <RadixPopover.Arrow className={style['popover-content__arrow']} />

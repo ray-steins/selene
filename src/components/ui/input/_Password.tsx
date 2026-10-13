@@ -1,6 +1,6 @@
 'use client';
 
-import { EyeClosedIcon, EyeOpenIcon } from "@radix-ui/react-icons";
+import { Eye, EyeClosed } from 'lucide-react';
 import { unstable_PasswordToggleField as RadixPasswordField } from "radix-ui";
 
 import style from './input.module.scss';
@@ -20,8 +20,8 @@ export default function _PasswordField({
         </RadixPasswordField.Input>
         <RadixPasswordField.Toggle className={style['wrapper__p-root__toggle']}>
           <RadixPasswordField.Icon 
-            visible={<EyeOpenIcon />}
-            hidden={<EyeClosedIcon />}
+            visible={<Eye />}
+            hidden={<EyeClosed />}
           />
         </RadixPasswordField.Toggle>
       </div>

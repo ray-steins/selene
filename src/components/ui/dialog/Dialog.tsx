@@ -1,7 +1,7 @@
 'use client';
 
 import { Dialog as RadixDialog } from "radix-ui";
-import { Cross2Icon } from "@radix-ui/react-icons";
+import { X } from 'lucide-react';
 
 import { DialogContextType, DialogData } from "@/types/Dialog";
 import { createContext, useContext, useState } from "react";
@@ -87,7 +87,7 @@ export default function Dialog({ children }: { children: React.ReactNode }) {
               )}
               <RadixDialog.Close asChild className={style['close-button']}>
                 <button aria-label="Close">
-                  <Cross2Icon />
+                  <X />
                 </button>
               </RadixDialog.Close>
             </RadixDialog.Content>
