@@ -53,8 +53,19 @@
   padding-right: $right;
 }
 
-@mixin transition {
-  transition: var(--transition-speed) var(--transition-timing);
+@mixin transition($speed: var(--transition-speed-quick), $timing: var(--transition-timing)) {
+  transition: $speed $timing;
+}
+
+@mixin animate(
+  $animation-name, 
+  $distance: 2px, 
+  $speed: var(--transition-speed-quick), 
+  $timing: var(--transition-timing)
+) {
+  --slide-distance: #{$distance};
+
+  animation: #{$animation-name} #{$speed} #{$timing};
 }
 
 @mixin dynamic-hover-press($color: var(--color-background), $hover-i: 0.05, $press-i: 0.1) {

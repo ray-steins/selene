@@ -50,6 +50,16 @@
   }
 }
 
+@mixin hyperlink {
+  @include transition;
+
+  color: var(--color-hyperlink);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 @mixin floating-overlay {
   background-color: var(--color-background-container);
   
@@ -58,7 +68,7 @@
 
   padding: var(--unit-16px);
 
-  animation-duration: var(--transition-speed);
+  animation-duration: var(--transition-speed-quick);
 	animation-timing-function: var(--transition-timing);
 	will-change: transform, opacity;
 }

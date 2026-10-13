@@ -1,0 +1,126 @@
+@use '../../../styles/abstracts/index' as *;
+
+.section-container {
+  @include flex-column();
+
+  --font-size-sub-title: 1rem;
+  --font-size-caption: calc(var(--font-size-sub-title) - 0.2rem);
+  --font-size-title: 10rem;
+
+  --alignment-contents: center;
+
+  --width-message: 100%;
+
+  @media (min-width: $bp-tablet) {
+    --font-size-sub-title: 1.2rem;
+    --font-size-title: 10rem;
+  }
+
+  @media (min-width: $bp-desktop) {
+    --font-size-sub-title: 1.3rem;
+    --font-size-title: 13rem;
+
+    --alignment-contents: start;
+    --width-message: clamp(500px, 30vw, 1200px);
+    --padding-main: calc(var(--unit-64px) * 2);        
+  }
+
+  align-items: center;
+
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+
+  section {
+    width: clamp(300px, 80vw, 1200px);
+  
+    flex: 0 0 100%;
+    min-height: 100dvh;
+    scroll-snap-align: start;
+  }
+
+  &__hero {
+    @include full-center;
+
+    &__graphics,
+    &__welcome {
+      @include animate(slideUpAndFade, var(--animation-distance-medium), var(--transition-speed-normal));      
+    }
+
+    &__welcome {
+      @include flex-column(var(--unit-32px));
+
+      justify-content: center;
+
+      width: 100%;
+      height: 100%;
+
+      &__message {
+        @include flex-column(var(--unit-16px));
+
+        align-items: var(--alignment-contents);
+
+        width: var(--width-message);
+
+        &__title__sub,
+        &__caption {
+          letter-spacing: -4%;
+        }
+
+        &__title {
+          @include flex-column();
+
+          align-items: var(--alignment-contents);
+
+          width: 100%;
+
+          &__sub {
+            font-size: var(--font-size-sub-title);
+          }
+
+          &__primary {
+            &__logo {
+              width: var(--font-size-title);
+              height: auto;
+            }
+          }
+        }
+
+        &__caption {
+          text-align: var(--alignment-contents);
+
+          font-size: var(--font-size-caption);
+        }
+      }
+
+      &__cta {
+        @include flex-column();
+
+        align-items: var(--alignment-contents);
+
+        &__button {
+          width: fit-content;
+
+          border-radius: 100vw;
+        }
+      }
+    }
+
+    &__graphics {
+      @include full-size;
+
+      display: none;
+
+      @media (min-width: $bp-desktop) {
+        @include full-center;
+      }
+
+      &__image {
+        aspect-ratio: 1 / 1.0092779;
+
+        width: 300px;
+        height: auto;
+      }
+    }
+  }
+}

@@ -1,7 +1,11 @@
 @use 'utilities' as *;
 
 @mixin button {
+  --vertical-padding: var(--unit-8px);
+
   @include transition;
+  @include vertical-padding(var(--vertical-padding));
+  @include horizontal-padding(calc(var(--vertical-padding) * 2));
 
   cursor: pointer;
   user-select: none;
@@ -13,7 +17,6 @@
 
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  padding: var(--unit-8px);  
 
   &:disabled {
     opacity: var(--opacity-disabled);
@@ -22,6 +25,8 @@
 }
 
 @mixin primary-button {
+  @include horizontal-padding(var(--unit-16px));
+
   background-color: var(--color-primary);
   color: var(--color-foreground-inverse);
 

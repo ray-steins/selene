@@ -1,4 +1,4 @@
-import HomePageClient from "./Home";
+import HomePageClient from "./home/Home";
 
 export default async function MainPage() {
   return (

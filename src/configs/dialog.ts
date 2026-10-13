@@ -1,5 +1,3 @@
-import { DialogConfig } from "@/types/Dialog";
-
 export const ALERT_DIALOG_CONFIG = {
   assignment: {
     delete: {

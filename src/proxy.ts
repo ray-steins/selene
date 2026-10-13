@@ -18,7 +18,7 @@ export function proxy(request: NextRequest) {
 
   if (isPublicRoute) return NextResponse.next();
 
-  return NextResponse.redirect(new URL(ROUTES.auth.signin, request.url));
+  if (pathname !== '/') return NextResponse.redirect(new URL(ROUTES.auth.signin, request.url));
 }
 
 export const config = {

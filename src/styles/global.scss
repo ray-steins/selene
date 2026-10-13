@@ -1,6 +1,6 @@
 :root {
   --color-primary: #6421FF;
-  --color-background: #fefefe;
+  --color-background: #FFFBFF;
   --color-background-deep: #fbf9ff;
   --color-background-container: #fff;
   --color-foreground: #090909;
@@ -30,6 +30,7 @@
   --font-weight-medium: calc(var(--font-weight-regular) + 100);
   --font-weight-semi-bold: calc(var(--font-weight-regular) + 200);
   --font-weight-bold: calc(var(--font-weight-regular) + 300);
+  --font-weight-semi-black: calc(var(--font-weight-regular) + 400);
 
   --font-size-xxsm: .5rem;
   --font-size-xsm: .75rem;
@@ -50,8 +51,12 @@
 
   --font-global: var(--font-inter);
 
-  --transition-speed: .3s;
+  --transition-speed-quick: .3s;
+  --transition-speed-normal: 1s;
+
   --transition-timing: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  --animation-distance-medium: 24px;
 }
 
 html,
