@@ -1,28 +1,31 @@
 @use '../../../../../styles/abstracts/index' as *;
 
 .base {
-  --gap-item-list: var(--unit-4px);
+  --gap-item-list: var(--unit-24px);
   --size-logo: 64px;
 
   --padding-vertical: var(--unit-4px);
   --padding-horizontal: var(--unit-16px);
 
-  @media (min-width: mobile) {
+  @media (min-width: $bp-mobile) {
     --size-logo: 96px;
 
     --padding-vertical: var(--unit-12px);
-    --padding-horizontal: var(--unit-32px);
+    --padding-horizontal: calc(var(--unit-48px));
   }
 
   display: flex;
   flex: 1;
 
-  position: sticky;
+  position: fixed;
+  z-index: 999;
 
   width: 100%;
   height: 60px;
 
   border-bottom: var(--border-size-container) solid var(--color-border);
+
+  background-color: #fff;
 
   &__left,
   &__right {
@@ -58,6 +61,8 @@
       &__actions {
         display: flex;
         gap: var(--gap-item-list);
+
+        align-items: center;
       }      
     }
   }

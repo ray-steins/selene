@@ -29,14 +29,12 @@
 
   height: 100dvh;
   overflow-y: scroll;
-  scroll-snap-type: y mandatory;
 
   section {
-    width: clamp(300px, 80vw, 1200px);
+    width: clamp(300px, 80vw, 1160px);
   
     flex: 0 0 100%;
     min-height: 100dvh;
-    scroll-snap-align: start;
   }
 
   &__hero {
@@ -44,7 +42,9 @@
 
     &__graphics,
     &__welcome {
-      @include animate(slideUpAndFade, var(--animation-distance-medium), var(--transition-speed-normal));      
+      @include animate(slideUpAndFade, var(--animation-distance-medium), var(--transition-speed-normal));
+      
+      animation-timeline: view();
     }
 
     &__welcome {
@@ -100,8 +100,18 @@
 
         &__button {
           width: fit-content;
+          height: var(--height-button-emphasis);
 
-          border-radius: 100vw;
+          &__contents {
+            display: flex;
+            gap: var(--unit-4px);
+            
+            align-items: center;
+            
+            &__arrow {
+              stroke-width: 10px;
+            }
+          }
         }
       }
     }
