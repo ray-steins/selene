@@ -1,7 +1,7 @@
 import { UserProvider } from "@/contexts/UserContex";
 import { getCurrentUserFromServer } from "@/data/user";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
+
+import Headbar from "./components/layout/headbar/Headbar";
 
 export default async function MainLayout({
   children
@@ -12,11 +12,12 @@ export default async function MainLayout({
 
   return (
     <>
-    <UserProvider
-      initialUser={currentuser ? { ...currentuser, image: currentuser.image ?? null } : undefined}
-    >
-      { children }
-    </UserProvider>
+      <UserProvider
+        initialUser={currentuser ? { ...currentuser, image: currentuser.image ?? null } : undefined}
+      >
+        <Headbar />
+        { children }
+      </UserProvider>
     </>
   )
 }
