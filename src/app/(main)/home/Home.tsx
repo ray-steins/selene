@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { PrimaryButton } from '@/components/ui/button';
 import style from './home.module.scss';
 import { ArrowRightIcon } from '@radix-ui/react-icons';
+import Link from 'next/link';
+import { ROUTES } from '@/configs/app';
 
 export default function HomePageClient() {
   return (
@@ -41,17 +43,19 @@ export default function HomePageClient() {
             </div>
           </div>
           <div className={style['section-container__hero__welcome__cta']}>
-            <PrimaryButton 
-              className={style['section-container__hero__welcome__cta__button']}
-            >
-              <div className={style['section-container__hero__welcome__cta__button__contents']}>
-                Get Started
-                <ArrowRightIcon 
-                  className={style['section-container__hero__welcome__cta__button__contents__arrow']}
-                  style={{ strokeWidth: '50px' }}
-                />
-              </div>
-            </PrimaryButton>
+            <Link href={ROUTES.auth.signup}>
+              <PrimaryButton 
+                className={style['section-container__hero__welcome__cta__button']}
+              >
+                <div className={style['section-container__hero__welcome__cta__button__contents']}>
+                  Get Started
+                  <ArrowRightIcon 
+                    className={style['section-container__hero__welcome__cta__button__contents__arrow']}
+                    style={{ strokeWidth: '50px' }}
+                  />
+                </div>
+              </PrimaryButton>       
+            </Link>
           </div>
         </div>
         <div className={style['section-container__hero__graphics']}>

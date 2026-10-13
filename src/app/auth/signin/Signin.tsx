@@ -24,7 +24,12 @@ function submitSection(pending: boolean) {
       </PrimaryButton>
       <div className={style['actions__sign-up']}>
         <span>Don't have an account yet? </span>
-        <Link href={`${ROUTES.auth.signup}`} className={style['actions__sign-up__link']}>Sign Up</Link>
+        <Link 
+          href={`${ROUTES.auth.signup}`} 
+          className={style['actions__sign-up__link']}
+        >
+          Create Account
+        </Link>
       </div>
     </div>
   )

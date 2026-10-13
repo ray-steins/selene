@@ -1,8 +1,10 @@
 'use client';
 
-import { BlankButton, PrimaryButton } from '@/components/ui/button';
+import { PrimaryButton } from '@/components/ui/button';
 import Image from 'next/image';
 import style from './headbar.module.scss';
+import { ROUTES } from '@/configs/app';
+import Link from 'next/link';
 
 export default function Headbar() {
   return (
@@ -23,8 +25,10 @@ export default function Headbar() {
       </div>
       <div className={style['base__right']}>
         <div className={style['base__right__actions']}>
-          <BlankButton>Log in</BlankButton>
-          <PrimaryButton>Get Started</PrimaryButton>
+          <Link href={ROUTES.auth.signin}>Log In</Link>
+          <Link href={ROUTES.auth.signup}>
+            <PrimaryButton >Get Started</PrimaryButton>
+          </Link>
         </div>
       </div>
     </header>

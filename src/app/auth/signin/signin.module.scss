@@ -66,7 +66,7 @@
   width: 100%;
 
   &__submit {
-    padding: var(--unit-12px);
+    @include horizontal-padding(var(--unit-12px));
     width: 100%;
   }
 
