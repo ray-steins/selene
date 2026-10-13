@@ -1,7 +1,18 @@
 @use '../../../../../styles/abstracts/index' as *;
 
 .base {
-  --item-list-gap: var(--unit-4px);
+  --gap-item-list: var(--unit-4px);
+  --size-logo: 64px;
+
+  --padding-vertical: var(--unit-4px);
+  --padding-horizontal: var(--unit-16px);
+
+  @media (min-width: mobile) {
+    --size-logo: 96px;
+
+    --padding-vertical: var(--unit-12px);
+    --padding-horizontal: var(--unit-32px);
+  }
 
   display: flex;
   flex: 1;
@@ -15,20 +26,20 @@
 
   &__left,
   &__right {
-    @include vertical-padding(var(--unit-12px));
-    @include horizontal-padding(var(--unit-32px));
+    @include vertical-padding(var(--padding-vertical));
+    @include horizontal-padding(var(--padding-horizontal));
 
     display: flex;
     align-items: center;
-
-    width: 100%;
   }
 
   &__left {
+    width: fit-content;
+    
     &__app_title {
       &__logo {
-        width: auto;
-        height: 28px;
+        width: var(--size-logo);
+        height: auto;
       }
     }
   }
@@ -36,14 +47,18 @@
   &__right {
     display: none;
 
-    @media (min-width: $bp-tablet) {
+    padding-left: 0;
+
+    @media (min-width: $bp-mobile) {
       display: flex;
       justify-content: flex-end;
-    }
 
-    &__actions {
-      display: flex;
-      gap: var(--item-list-gap);
+      width: 100%;
+
+      &__actions {
+        display: flex;
+        gap: var(--gap-item-list);
+      }      
     }
   }
 }
