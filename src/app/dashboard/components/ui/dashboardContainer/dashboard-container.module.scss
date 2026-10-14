@@ -1,61 +1,63 @@
 @use '../../../../../styles/abstracts/index.scss' as *;
 
-.item-container {
-  @include full-size;
+@layer components {
+  .item-container {
+    @include full-size;
 
-  background-color: var(--color-background);
-  outline: var(--color-outline);
+    background-color: var(--color-background);
+    outline: var(--color-outline);
 
-  cursor: default;
+    cursor: default;
 
-  &--line {
-    @include dynamic-hover-press;
+    &--line {
+      @include dynamic-hover-press;
 
-    display: flex;
-    flex-direction: row;
+      display: flex;
+      flex-direction: row;
 
-    outline: none;
-    border-radius: 4px;
-    
-    padding: var(--unit-8px);
-  }
-}
-
-.dashboard-container {
-  @include flex-column(var(--unit-8px));
-  @include container;
-
-  &__title {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semi-bold);
-
-    &--minor {
-      font-size: var(--font-size-m);
-      font-weight: var(--font-weight-medium);
+      outline: none;
+      border-radius: 4px;
+      
+      padding: var(--unit-8px);
     }
   }
-}
 
-.dashboard-percentage-container-wrapper {
-  @include flex-column(var(--unit-8px));
+  .dashboard-container {
+    @include flex-column(var(--unit-8px));
+    @include container;
 
-  &__ratio {
-    &__value {
-      font-size: var(--font-size-l);
+    &__title {
+      font-size: var(--font-size-xl);
       font-weight: var(--font-weight-semi-bold);
-      color: var(--color-foreground);
+
+      &--minor {
+        font-size: var(--font-size-m);
+        font-weight: var(--font-weight-medium);
+      }
     }
-    
-    font-size: var(--font-size-sm);
-    color: var(--color-mute);
   }
 
-  &__progress {
-    display: flex;
-    gap: var(--unit-8px);
+  .dashboard-percentage-container-wrapper {
+    @include flex-column(var(--unit-8px));
 
-    &__percentage {
+    &__ratio {
+      &__value {
+        font-size: var(--font-size-l);
+        font-weight: var(--font-weight-semi-bold);
+        color: var(--color-foreground);
+      }
+      
       font-size: var(--font-size-sm);
+      color: var(--color-mute);
+    }
+
+    &__progress {
+      display: flex;
+      gap: var(--unit-8px);
+
+      &__percentage {
+        font-size: var(--font-size-sm);
+      }
     }
   }
 }
