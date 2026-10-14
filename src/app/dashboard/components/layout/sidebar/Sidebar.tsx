@@ -3,33 +3,44 @@
 import { usePathname } from "next/navigation";
 import type { Class } from "@/generated/prisma/client";
 
-import { APP_NAVIGATION_ROUTES } from "@/configs/app";
+import { APP_NAVIGATION_ROUTES, ROUTES } from "@/configs/app";
 
 import CreateAssignmentModal from "../../ui/createAssignment/CreateAssignment";
 
 import style from './sidebar.module.scss';
+import { EllipsisVertical, LucideIcon } from "lucide-react";
+import { BlankButton } from "@/components/ui/button";
+
+import Image from "next/image";
+import Link from "next/link";
 
 function Item({
   children,
   active,
+  icon,
   link
 }: {
   children: React.ReactNode,
-  active?: boolean
+  active?: boolean,
+  icon: LucideIcon
   link: string
 } & React.ComponentProps<'li'>) {
+  const Icon = icon;
+  const iconFill = active ? 'var(--color-foreground)' : 'none';
+
   return (
     <li>
-      <a href={link}
+      <Link href={link}
         className={`
-          ${style[`sidebar-wrapper__nav-list__link`]}
-          ${active ? `${style['sidebar-wrapper__nav-list__link--active']}`: ''}
+          ${style[`link`]}
+          ${active ? `${style['link--active']}`: ''}
         `}
       >
-        <div>
+        <div className={style['link__content-wrapper']}>
+          <Icon fill={iconFill} />
           <span>{ children }</span>
         </div>
-      </a>
+      </Link>
     </li>
   )
 }
@@ -44,27 +55,55 @@ export default function Sidebar({ userClasses }: { userClasses: Class[] }) {
 
   return (
     <nav className={style['sidebar-wrapper']}>
-      <div className={style['sidebar-wrapper__new-button-wrapper']}>
-        <CreateAssignmentModal classes={userClasses} openMessage="New"/>
-      </div>
-      <ul className={style['sidebar-wrapper__nav-list']}>
-        {Object.values(APP_NAVIGATION_ROUTES.dashboard).map((v, i) => {
-          const activePath = Object.values(APP_NAVIGATION_ROUTES.dashboard)
-            .map(v => v.path)
-            .filter(p => isActive(p))
-            .sort((a, b) => b.length - a.length)[0];
+      <div className={style['sidebar-wrapper__head']}>
+        <Link href={ROUTES.dashboard.base}>
+          <Image 
+            src='/images/brand/Selene.svg'
+            alt='Selene Word Logo'
+            
+            width={0}
+            height={0}
 
-          return (
-            <Item
-              key={`${v.name}-${i}`} 
-              link={v.path}
-              active={v.path === activePath}
-            >
-              { v.name }
-            </Item>
-          )
-        })}
-      </ul>
+            className={style['sidebar-wrapper__head__logo']}
+          />
+        </Link>
+      </div>
+      <div className={style['sidebar-wrapper__body']}>
+        <div className={style['sidebar-wrapper__body__main']}>
+          <div className={style['sidebar-wrapper__body__main__new-item']}>
+            <CreateAssignmentModal classes={userClasses} openMessage="New"/>
+          </div>
+          <ul className={style['sidebar-wrapper__body__main__nav-list']}>
+            {Object.values(APP_NAVIGATION_ROUTES.dashboard).map((v, i) => {
+              const activePath = Object.values(APP_NAVIGATION_ROUTES.dashboard)
+                .map(v => v.path)
+                .filter(p => isActive(p))
+                .sort((a, b) => b.length - a.length)[0];
+
+              return (
+                <Item
+                  key={`${v.name}-${i}`} 
+                  link={v.path}
+                  active={v.path === activePath}
+                  icon={v.icon}
+                >
+                  { v.name }
+                </Item>
+              )
+            })}
+          </ul>
+        </div>
+        <div className={style['sidebar-wrapper__body__foot']}>
+          <div className={style['sidebar-wrapper__body__foot__account']}>
+            
+          </div>
+          <div className={style['sidebar-wrapper__body__foot__settings']}>
+            <BlankButton>
+              <EllipsisVertical className={style['sidebar-wrapper__body__foot__settings__icon']} />
+            </BlankButton>
+          </div>
+        </div>
+      </div>
     </nav>
   )
 }

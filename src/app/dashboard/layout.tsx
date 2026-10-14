@@ -1,7 +1,6 @@
 import { getCurrentUserFromServer, getUserClasses } from '@/data/user';
 import { redirect } from 'next/navigation';
 
-import Headbar from './components/layout/headbar/Headbar';
 import Sidebar from './components/layout/sidebar/Sidebar';
 import MainContents from './components/layout/mainContent/MainContents';
 
@@ -14,14 +13,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!classes) redirect('/classes');
 
   return (
-    <div className={style['dashboard-wrapper']}>
-      <Headbar />
-      <section className={style['main-dashboard-contents-wrapper']} >
-        <Sidebar userClasses={classes}/>
-        <MainContents>
-          { children }
-        </MainContents>
-      </section>
-    </div>
+    <section className={style['dashboard-wrapper']} >
+      <Sidebar userClasses={classes}/>
+      <MainContents>
+        { children }
+      </MainContents>
+    </section>
   )
 }

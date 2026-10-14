@@ -3,76 +3,93 @@
 .sidebar-wrapper {
   @include flex-column(var(--unit-24px));
 
+  --size-logo: 84px;
+
   * {
     @include transition;
   }
 
-  background-color: var(--color-background);
-  padding-top: var(--unit-64px);
+  background-color: var(--color-background-container);
 
   min-width: 200px;
   height: 100%;
-  border-right: var(--border-size-container) solid var(--color-border);
 
-  &__new-button-wrapper {
-    @include horizontal-padding(var(--unit-16px), 0);
+  border: var(--border-size-container) solid var(--color-border);
+  border-radius: 12px;
+
+  &__head {
+    padding: var(--unit-16px);
+    border-bottom: var(--border-size-container) solid var(--color-border);
+
+    &__logo {
+      width: var(--size-logo);
+      height: auto;
+    }
   }
-  
-  &__nav-list {
-    @include full-size;
+
+  &__body {
     @include flex-column();
+    height: 100%;
 
-    background-color: inherit;
+    &__main {
+      @include flex-column(var(--unit-64px));
+      flex-grow: 1;
 
-    &__link {
-      @include full-size;
-      @include dynamic-hover-press;
-      
-      background-color: inherit;
-      
-      &--active {
-        background-color: var(--color-primary);
-        color: var(--color-foreground-inverse);
-        font-weight: var(--font-weight-semi-bold);
+      padding: var(--unit-16px);
 
-        &:hover {
-          background-color: var(--color-primary) !important;
-        }
-        &:active {
-          background-color: var(--color-primary) !important;
-        }        
+      &__nav-list {
+        @include flex-column(var(--unit-8px));
+      }      
+    }
+
+    &__foot {
+      @include vertical-padding(var(--unit-8px));
+      @include horizontal-padding(var(--unit-16px));
+
+      display: flex;
+
+      border-top: var(--border-size-container) solid var(--color-border);
+      height: 56px;
+
+      &__account {
+        flex-grow: 1;
       }
 
-      padding: var(--unit-16px);    
-
-      display: block;
+      &__settings {
+        @include full-center;
+      }
     }
   }
 }
 
-.head {
-  display: flex;
+.link {
+  @include full-size;
+  @include dynamic-hover-press;
+  
+  --opacity-active: 0.2;
+  --color-active: rgb(from var(--color-primary) r g b / var(--opacity-active));
 
-  width: 100%;
-  max-height: 50px;
+  padding: var(--unit-12px);
+  display: block;
 
-  padding: var(--unit-8px);
+  border-radius: 8px;
+  
+  &--active {
+    background-color: var(--color-active);
+    font-weight: var(--font-weight-semi-bold);
 
-  border-bottom: var(--border-size-container) solid var(--color-border);
-
-  &>* {
-    flex: 1;
+    &:hover {
+      background-color: rgb(from var(--color-active) r g b / calc(var(--opacity-active) + .1));
+    }
+    &:active {
+      background-color: rgb(from var(--color-active) r g b / calc(var(--opacity-active) + .2))
+    }
   }
 
-  &__left {
-    display: flex;
-  }
-
-  &__right {
+  &__content-wrapper {
     display: flex;
     align-items: center;
-    justify-content: end;
 
-    padding-right: var(--unit-32px);
+    gap: var(--unit-12px);
   }
 }

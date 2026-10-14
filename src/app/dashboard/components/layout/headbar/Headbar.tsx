@@ -6,7 +6,6 @@ export default function Headbar() {
   return (
     <header className={style['head']}>
       <div className={style['head__left']}>
-
       </div>
       <div className={style['head__right']}>
         <TimeCounter includeDate/>

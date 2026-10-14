@@ -30,8 +30,6 @@ export default function DashboardPageClient({ assignments }: { assignments: Assi
   }
 
   return (
-    <div>
-      <Tab data={DashboardTabs} />
-    </div>
+    <Tab data={DashboardTabs} />
   )
 }

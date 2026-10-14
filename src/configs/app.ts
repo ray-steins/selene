@@ -1,3 +1,11 @@
+import { Folder, LayoutDashboard, LucideIcon, Shapes } from "lucide-react";
+
+interface AppNavigationItem {
+  readonly name: string,
+  readonly path: string,
+  readonly icon: LucideIcon
+}
+
 const APP_DATA = {
   name: 'Selene',
   version: '1.0'
@@ -15,19 +23,22 @@ export const ROUTES = {
   }
 } as const
 
-export const APP_NAVIGATION_ROUTES = {
+export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationItem>> = {
   dashboard: {
     base: {
       name: 'Dashboard',
       path: ROUTES.dashboard.base,
+      icon: LayoutDashboard
     },
     assignments: {
       name: 'Assignments',
-      path: ROUTES.dashboard.assignments
+      path: ROUTES.dashboard.assignments,
+      icon: Folder
     },
     classes: {
       name: 'Classes',
-      path: ROUTES.dashboard.classes
+      path: ROUTES.dashboard.classes,
+      icon: Shapes
     }
   }
-} as const;
+}

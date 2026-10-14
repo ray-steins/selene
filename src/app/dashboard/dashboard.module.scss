@@ -2,14 +2,9 @@
 
 // Dashboard wrapper
 .dashboard-wrapper {
-  @include full-size;
-  @include flex-column();
+  @include vertical-padding(var(--unit-24px));
+  @include horizontal-padding(var(--unit-32px));
 
-  overflow: hidden;
-}
-
-// Main dashboard contents (nav bar + main contents) wrapper
-.main-dashboard-contents-wrapper {
   min-height: 0;
   min-width: 0;
 

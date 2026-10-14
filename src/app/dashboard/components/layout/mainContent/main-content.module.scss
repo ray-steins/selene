@@ -3,15 +3,13 @@
 .main-contents-container {
   @include flex-column();
 
-  padding: var(--unit-32px);
-
   width: 100%;
   height: 100%;
+
   justify-content: flex-start;
   align-items: center;
-  overflow-y: auto;
 
-  background-color: var(--color-background-deep);
+  padding-left: var(--unit-32px);
 }
 
 .main-contents-wrapper {

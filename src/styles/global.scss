@@ -97,6 +97,8 @@ body {
 
   list-style: none;
 
+  letter-spacing: -4%;
+
   &::selection {
     background-color: rgb(from var(--color-primary) r g b / 0.75);
     color: var(--color-foreground-inverse);
