@@ -1,6 +1,11 @@
 @use '../../../../../styles/abstracts/index' as *;
 
 .sidebar-wrapper {
+  padding: var(--unit-16px);
+  padding-right: 0;
+}
+
+.sidebar {
   @include flex-column(var(--unit-24px));
 
   --size-logo: 84px;
@@ -15,7 +20,7 @@
   height: 100%;
 
   border: var(--border-size-container) solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 16px;
 
   &__head {
     padding: var(--unit-16px);

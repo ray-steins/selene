@@ -2,9 +2,6 @@
 
 // Dashboard wrapper
 .dashboard-wrapper {
-  @include vertical-padding(var(--unit-24px));
-  @include horizontal-padding(var(--unit-32px));
-
   min-height: 0;
   min-width: 0;
 

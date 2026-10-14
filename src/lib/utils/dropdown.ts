@@ -47,13 +47,21 @@ export function extreactRadioGroups(
   return radioGroups
 }
 
+
 export function countTypes(
   obj: unknown,
-  targetType: string
+  targetType: string,
+  visited = new WeakSet<object>()
 ): number {
   if (obj === null || typeof obj !== 'object') {
     return 0;
   }
+
+  if (visited.has(obj)) {
+    return 0;
+  }
+
+  visited.add(obj);
 
   let count = 0;
 
@@ -62,7 +70,7 @@ export function countTypes(
   }
 
   for (const value of Object.values(obj)) {
-    count += countTypes(value, targetType);
+    count += countTypes(value, targetType, visited);
   }
 
   return count;

@@ -55,52 +55,54 @@ export default function Sidebar({ userClasses }: { userClasses: Class[] }) {
 
   return (
     <nav className={style['sidebar-wrapper']}>
-      <div className={style['sidebar-wrapper__head']}>
-        <Link href={ROUTES.dashboard.base}>
-          <Image 
-            src='/images/brand/Selene.svg'
-            alt='Selene Word Logo'
-            
-            width={0}
-            height={0}
+      <div className={style['sidebar']}>
+        <div className={style['sidebar__head']}>
+          <Link href={ROUTES.dashboard.base}>
+            <Image 
+              src='/images/brand/Selene.svg'
+              alt='Selene Word Logo'
+              
+              width={0}
+              height={0}
 
-            className={style['sidebar-wrapper__head__logo']}
-          />
-        </Link>
-      </div>
-      <div className={style['sidebar-wrapper__body']}>
-        <div className={style['sidebar-wrapper__body__main']}>
-          <div className={style['sidebar-wrapper__body__main__new-item']}>
-            <CreateAssignmentModal classes={userClasses} openMessage="New"/>
-          </div>
-          <ul className={style['sidebar-wrapper__body__main__nav-list']}>
-            {Object.values(APP_NAVIGATION_ROUTES.dashboard).map((v, i) => {
-              const activePath = Object.values(APP_NAVIGATION_ROUTES.dashboard)
-                .map(v => v.path)
-                .filter(p => isActive(p))
-                .sort((a, b) => b.length - a.length)[0];
-
-              return (
-                <Item
-                  key={`${v.name}-${i}`} 
-                  link={v.path}
-                  active={v.path === activePath}
-                  icon={v.icon}
-                >
-                  { v.name }
-                </Item>
-              )
-            })}
-          </ul>
+              className={style['sidebar__head__logo']}
+            />
+          </Link>
         </div>
-        <div className={style['sidebar-wrapper__body__foot']}>
-          <div className={style['sidebar-wrapper__body__foot__account']}>
-            
+        <div className={style['sidebar__body']}>
+          <div className={style['sidebar__body__main']}>
+            <div className={style['sidebar__body__main__new-item']}>
+              <CreateAssignmentModal classes={userClasses} openMessage="New"/>
+            </div>
+            <ul className={style['sidebar__body__main__nav-list']}>
+              {Object.values(APP_NAVIGATION_ROUTES.dashboard).map((v, i) => {
+                const activePath = Object.values(APP_NAVIGATION_ROUTES.dashboard)
+                  .map(v => v.path)
+                  .filter(p => isActive(p))
+                  .sort((a, b) => b.length - a.length)[0];
+
+                return (
+                  <Item
+                    key={`${v.name}-${i}`} 
+                    link={v.path}
+                    active={v.path === activePath}
+                    icon={v.icon}
+                  >
+                    { v.name }
+                  </Item>
+                )
+              })}
+            </ul>
           </div>
-          <div className={style['sidebar-wrapper__body__foot__settings']}>
-            <BlankButton>
-              <EllipsisVertical className={style['sidebar-wrapper__body__foot__settings__icon']} />
-            </BlankButton>
+          <div className={style['sidebar__body__foot']}>
+            <div className={style['sidebar__body__foot__account']}>
+              
+            </div>
+            <div className={style['sidebar__body__foot__settings']}>
+              <BlankButton>
+                <EllipsisVertical className={style['sidebar__body__foot__settings__icon']} />
+              </BlankButton>
+            </div>
           </div>
         </div>
       </div>

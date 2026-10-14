@@ -6,7 +6,6 @@ import { neutralizeString } from "@/lib/utils/stringUtils";
 
 import { CSSProperties, Fragment, useState } from "react";
 import { Tabs } from 'radix-ui';
-import { TabsList } from "radix-ui/tabs";
 
 import style from './tab.module.scss';
 
@@ -23,7 +22,9 @@ export function Tab({ data }: { data: TabProps }) {
 
   const styleTypes: Record<keyof TabStyles, TabStyleTypesSlugs> = {
     root: getStyleType(data.styles?.root),
-    list: getStyleType(data.styles?.list)
+    list: getStyleType(data.styles?.list),
+    trigger: getStyleType(data.styles?.trigger),
+    contents: getStyleType(data.styles?.contents),
   }
 
   return (
@@ -40,7 +41,7 @@ export function Tab({ data }: { data: TabProps }) {
         }}
       >
         <Fragment>
-          <TabsList
+          <Tabs.List
             aria-label={data.label}
 
             className={`
@@ -50,34 +51,51 @@ export function Tab({ data }: { data: TabProps }) {
 
             style={styleTypes.list === 'css' ? data.styles?.list as CSSProperties : undefined}
           >
-            {tabs.map((data, i) => {
+            {tabs.map((item, i) => {
               return (
                 <Tabs.Trigger 
-                  key={`${data.name}-${i}`}
+                  key={`${item.name}-${i}`}
 
-                  value={neutralizeString(data.name)}
-                  className={style['tab-trigger']}
+                  value={neutralizeString(item.name)}
+                  className={`
+                    ${style['tab-trigger']}
+                    ${styleTypes.trigger === 'class' ? data.styles?.trigger : ''}  
+                  `}
+
+                  style={styleTypes.trigger === 'css' ? data.styles?.trigger as CSSProperties : undefined}
                 >
-                  { data.name }
+                  { item.name }
                 </Tabs.Trigger>
               )
             })}            
-          </TabsList>
-          {tabs.map((data, i) => {
-            const neutralizedValue = neutralizeString(data.name);
+          </Tabs.List>
+          {tabs.map((item, i) => {
+            const neutralizedValue = neutralizeString(item.name);
+
+            const styles = {
+              ...(styleTypes.root === 'css' ? data.styles?.root as CSSProperties : undefined)
+            }
 
             return (
               <Tabs.Content 
-                key={`${data.name}-${i}`} 
+                key={`${item.name}-${i}`} 
                 value={neutralizedValue}
 
-                className={style['tab-content']}
-                {...(data.force && { 
+                className={`
+                  ${style['tab-content']}
+                  ${styleTypes.contents === 'class' ? data.styles?.contents : ''}  
+                `}
+
+                style={styles}
+                {...(item.force && { 
                   forceMount: true,
-                  style: {display: `${active === neutralizedValue ? 'block' : 'none'}`}
+                  style: {
+                    ...styles,
+                    display: `${active === neutralizedValue ? 'block' : 'none'}`,
+                  }
                 })}
               >
-                { data.component }
+                { item.component }
               </Tabs.Content>
             )
           })}          

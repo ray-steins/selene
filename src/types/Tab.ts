@@ -13,6 +13,8 @@ export type TabProps = {
 export type TabStyles = {
   root?: TabStyleTypes,
   list?: TabStyleTypes,
+  trigger?: TabStyleTypes,
+  contents?: TabStyleTypes
 }
 export type TabStyleTypes = React.CSSProperties | string | undefined;
 export type TabStyleTypesSlugs = 'css' | 'class' | undefined; 

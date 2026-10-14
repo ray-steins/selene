@@ -12,8 +12,8 @@ export default function DashboardContainer({
 }: DashboardContainerProps) {
   return (
     <div
-      className={`${style['dashboard-container']} ${className}`}
       {...props}
+      className={`${style['dashboard-container']} ${className}`}
     >
       {title && (
         <div>
