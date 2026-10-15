@@ -7,9 +7,9 @@
 	position: fixed;
 	inset: 0;
 
-  overflow: auto;
+  padding: var(--unit-32px);
 
-  margin: auto;
+  overflow: auto;
 
   width: 100%;
   height: 100%;
@@ -27,6 +27,8 @@
     width: 90vw;
     max-width: 500px;
     max-height: 85vh;
+
+    margin: auto;
 
     &__contents {
       @include flex-column(var(--unit-24px));

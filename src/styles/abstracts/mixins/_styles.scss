@@ -41,12 +41,16 @@
     color: var(--color-foreground);
     pointer-events: none;
   }
+
+  &:active {
+    background-color: rgb(from $highlight-color r g b / 0.05);
+  }
   
   &[data-highlighted]:not([data-state='checked']) {
     outline: none;
 
-    background-color: rgb(from $highlight-color r g b / 0.45);
-    color: var(--color-red);
+    background-color: rgb(from $highlight-color r g b / 0.05);
+    color: var(--color-foreground);
   }
 }
 

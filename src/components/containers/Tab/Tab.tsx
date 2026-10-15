@@ -73,7 +73,7 @@ export function Tab({ data }: { data: TabProps }) {
             const neutralizedValue = neutralizeString(item.name);
 
             const styles = {
-              ...(styleTypes.root === 'css' ? data.styles?.root as CSSProperties : undefined)
+              ...(styleTypes.contents === 'css' ? data.styles?.contents as CSSProperties : undefined)
             }
 
             return (

@@ -184,7 +184,7 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
                     remainingDays > 0 ? `${remainingDays} until due date`
                     : remainingDays === 0 ? 'Due tomorrow'
                     : remainingDays === 1 ? 'Due today'
-                    : remainingDays < 0 ? `Overdue for ${Math.abs(remainingDays)} days`
+                    : remainingDays < 0 ? `Due ${Math.abs(remainingDays)} days ago`
                     : ''
                   }
                 </span>

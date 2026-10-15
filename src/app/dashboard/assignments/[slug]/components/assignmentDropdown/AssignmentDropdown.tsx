@@ -2,22 +2,25 @@
 
 import Dropdown from "@/components/ui/dropdown/dropdown";
 import { BlankButton } from "@/components/ui/button";
-import { Pencil, Trash, Ellipsis } from 'lucide-react';
+import { Pencil, Trash, Ellipsis, LucideIcon } from 'lucide-react';
 
 import { DropdownConfig } from "@/types/Dropdown";
 
 import style from './assignmentDropdown.module.scss';
+import Tooltip from "@/components/ui/tooltip/tooltip";
 
 function AssignmentEditOption({
   icon,
   label
 }: {
-  icon: React.ReactNode,
+  icon: LucideIcon,
   label: string
 }) {
+  const Icon = icon;
+
   return (
     <div className={style['assignment-edit-option']}>
-      { icon }
+      <Icon />
       <span>{ label }</span>
     </div>
   )
@@ -25,16 +28,14 @@ function AssignmentEditOption({
 
 const AssignmentOptions: DropdownConfig = {
   edit: {
-    label: <AssignmentEditOption icon={<Pencil />} label='Edit'/>,
+    label: <AssignmentEditOption icon={Pencil} label='Edit'/>,
     action: () => console.log('Assignment Edit'),
   },
   delete: {
-    label: <AssignmentEditOption icon={<Trash />} label='Delete'/>,
+    label: <AssignmentEditOption icon={Trash} label='Delete'/>,
     action: () => console.log('Assignment Deleted'),
     props: {
-      style: {
-        color: 'red'
-      }
+      style: { color: 'red' }
     }
   }
 }
@@ -43,13 +44,15 @@ export default function AssignmentEditDropdown() {
   return (
     <>
       <Dropdown config={AssignmentOptions}>
-        <Dropdown.Trigger>
-          <BlankButton 
-            className={style['edit-button']}
-          >
-            <Ellipsis />
-          </BlankButton>
-        </Dropdown.Trigger>
+        <Tooltip text='Options'>
+          <Dropdown.Trigger>
+            <BlankButton 
+              className={style['edit-button']}
+            >
+              <Ellipsis />
+            </BlankButton>
+          </Dropdown.Trigger>
+        </Tooltip>
       </Dropdown>
     </>
   )

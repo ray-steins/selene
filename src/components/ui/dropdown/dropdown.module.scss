@@ -36,7 +36,7 @@
 }
 
 .item {
-  @include option-item;
+  @include option-item(var(--color-foreground));
 }
 
 .sub-trigger {
@@ -52,10 +52,10 @@
 
     right: var(--unit-4px);
 
-    [data-highlighted] > & {
+    &[data-highlighted] > & {
       color: var(--color-foreground);
     }
-    [data-disabled] & {
+    &[data-disabled] & {
       color: var(--color-mute);
     }
   }

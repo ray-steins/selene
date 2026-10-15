@@ -88,6 +88,8 @@
       border-top-left-radius: var(--borde-radius);
       border-top-right-radius: var(--borde-radius);
 
+      z-index: 2;
+
       &[aria-selected='true'] {
         background-color: var(--color-background);
 
