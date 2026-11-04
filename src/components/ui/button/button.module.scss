@@ -1,17 +1,19 @@
-@use '../../../styles/abstracts/index' as *;
+@use '../../../styles/abstracts' as *;
 
-.btn {
-  @include button;
+@layer components {
+  .btn {
+    @include button;
 
-  &--primary {
-    @include primary-button;
-  }
+    &--primary {
+      @include primary-button;
+    }
 
-  &--ghost {
-    @include ghost-button;
-  }
+    &--ghost {
+      @include ghost-button;
+    }
 
-  &--blank {
-    @include blank-button;
+    &--blank {
+      @include blank-button;
+    }
   }
 }

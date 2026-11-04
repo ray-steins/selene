@@ -1,0 +1,13 @@
+:root {
+  --unit-scale: 16;
+
+  --unit-2px: calc(2rem / var(--unit-scale));
+  --unit-4px: calc(4rem / var(--unit-scale));
+  --unit-8px: calc(8rem / var(--unit-scale));
+  --unit-12px: calc(12rem / var(--unit-scale));
+  --unit-16px: calc(16rem / var(--unit-scale));
+  --unit-20px: calc(20rem / var(--unit-scale));
+  --unit-24px: calc(24rem / var(--unit-scale));
+  --unit-28px: calc(28rem / var(--unit-scale));
+  --unit-32px: calc(32rem / var(--unit-scale));
+}

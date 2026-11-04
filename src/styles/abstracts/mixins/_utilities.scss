@@ -35,14 +35,6 @@
   height: 100%;
 }
 
-@mixin darken-background($ref, $int) {
-  background-color: oklch(from $ref calc(l - $int) c h)
-}
-
-@mixin container-drop-shadow {
-  box-shadow: 0 2.5px 4px 0 rgba(0, 0, 0, 0.15);
-}
-
 @mixin vertical-padding($top, $bottom: $top) {
   padding-top: $top;
   padding-bottom: $bottom;
@@ -53,8 +45,12 @@
   padding-right: $right;
 }
 
-@mixin transition($speed: var(--transition-speed-quick), $timing: var(--transition-timing)) {
-  transition: $speed $timing;
+@mixin transition(
+  $property: all,
+  $speed: var(--transition-speed-quick), 
+  $timing: var(--transition-timing)
+) {
+  transition: #{$property} #{$speed} #{$timing};
 }
 
 @mixin animate(
@@ -68,16 +64,53 @@
   animation: #{$animation-name} #{$speed} #{$timing};
 }
 
-@mixin dynamic-hover-press($color: var(--color-background), $hover-i: 0.05, $press-i: 0.1) {
-  &:hover {
-    background-color: oklch(from $color calc(l - $hover-i) c h);
+@mixin dark-background($blur: false) {
+  background-color: rgba(0, 0, 0, 0.6);
+
+  @if $blur {
+    backdrop-filter: blur(0.5px);
   }
-  &:active {
-    background-color: oklch(from $color calc(l - $press-i) c h);
-  } 
 }
 
-@mixin dark-background-blur {
-  background-color: #02020241;
-  backdrop-filter: blur(4px);  
+@mixin darken-overlay($opacity: var(--opacity-hover)) {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    @include transition(opacity);
+
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: #000;
+    pointer-events: none;
+    
+    opacity: 0; 
+  }
+}
+
+@mixin darken-colormix(
+  $property: color, 
+  $color, 
+  $value: var(--opacity-hover)
+) {
+  #{$property}: color-mix(in srgb, #{$color}, black calc(
+      calc(#{$value} + .2) * 100%
+  ));
+}
+
+@mixin overlay-hover-press {
+  @include darken-overlay;
+
+  &:hover {
+    &::before {
+      opacity: var(--opacity-hover, 0.08); 
+    }
+  }
+
+  &:active {
+    &::before {
+      opacity: var(--opacity-pressed, 0.16);
+    }
+  }
 }

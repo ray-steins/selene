@@ -1,51 +1,60 @@
-@use '../../../styles/abstracts/index' as *;
+@use '../../../styles/abstracts' as *;
 
-.popover-content {
-	@include floating-overlay;
-	@include transition;
+:global(:root) {
+	--popover-width: max-content;		
+	--popover-max-width: 360px;
+	--popover-min-width: 240px;
+	--popover-max-height: 400px;
+}
 
-	position: relative;
+@layer components {
+	.popover-content {
+		@include floating-overlay;
+		box-shadow: none;
 
-  max-width: 360px;
-	width: max-content;
-	min-width: 240px;
+		position: relative;
 
-  max-height: 400px;
+		max-width: var(--popover-max-width);
+		width: var(--popover-width);
+		min-width: var(--popover-min-width);
 
-	&[data-state="open"][data-side="top"] {
-		animation-name: slideDownAndFade;
-	}
-	&[data-state="open"][data-side="right"] {
-		animation-name: slideLeftAndFade;
-	}
-	&[data-state="open"][data-side="bottom"] {
-		animation-name: slideUpAndFade;
-	}
-	&[data-state="open"][data-side="left"] {
-		animation-name: slideRightAndFade;
-	}
+		max-height: var(--popover-max-height);
 
-	&:focus {
-		@include container-drop-shadow;
+		&[data-state="open"][data-side="top"] {
+			animation-name: slideDownAndFade;
+		}
+		&[data-state="open"][data-side="right"] {
+			animation-name: slideLeftAndFade;
+		}
+		&[data-state="open"][data-side="bottom"] {
+			animation-name: slideUpAndFade;
+		}
+		&[data-state="open"][data-side="left"] {
+			animation-name: slideRightAndFade;
+		}
 
-		border-color: var(--color-primary);
+		&:focus {
+			box-shadow: var(--shape-ui-dropshadow-medium);
 
-		.popover-content__arrow {
-			fill: var(--color-primary);
+			border-color: var(--color-primary);
+
+			.popover-content__arrow {
+				fill: var(--color-primary);
+			}
+		}
+
+		&__contents {
+			@include full-size;
+
+			overflow-y: auto;
+		}
+
+		&__arrow {
+			fill: var(--color-border);
+		}
+
+		&__close {
+			@include close-button;
 		}
 	}
-
-	&__contents {
-		@include full-size;
-
-		overflow-y: auto;
-	}
-
-	&__arrow {
-		fill: var(--color-border);
-	}
-
-  &__close {
-		@include close-button;
-  }
 }

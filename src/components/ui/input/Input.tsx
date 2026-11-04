@@ -92,6 +92,7 @@ export function Input({
       <Wrapper>
         <input 
           {...props}
+          type={type}
 
           name={name}
 
@@ -101,7 +102,7 @@ export function Input({
           suppressHydrationWarning
           className={inputClassnames}
           style={{
-            borderColor: state === 'invalid' ? 'var(--color-semantic-warning) !important' : undefined
+            borderColor: state === 'invalid' ? 'var(--color-semantic-danger) !important' : undefined
           }}
         />
       </Wrapper>
@@ -115,7 +116,7 @@ export function Input({
             <div>
               {Object.entries(errorMessages).map((v, i) => {
                 const hasError = state === 'unchecked' ? true : errors!.includes(v[1].error.toString());
-                const color = hasError && state !== 'unchecked' ? 'var(--color-semantic-warning)' : 'var(--color-foreground)'
+                const color = hasError && state !== 'unchecked' ? 'var(--color-semantic-danger)' : 'var(--color-foreground)'
 
                 return (
                   <div key={`${v}-${i}`}>

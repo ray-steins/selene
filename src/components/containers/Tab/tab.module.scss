@@ -1,40 +1,56 @@
-@use '../../../styles/abstracts/index' as *;
+@use '../../../styles/abstracts' as *;
+
+:global(:root) {
+  --tab-trigger-list-gap: 0;
+  --tab-trigger-font-size: var(--fixed-font-size-semi-sm);
+
+  --tab-trigger-color: var(--color-mute-half);
+  --tab-trigger-padding-bottom: var(--unit-4px);
+  --tab-trigger-font-size: var(--fixed-font-size-semi-sm);
+  --tab-trigger-border-radius: 0;
+
+  --tab-trigger-active-color: var(--color-primary);
+}
 
 @layer components {
-  .tab-trigger-list {
-    display: flex;
-    gap: var(--unit-16px);
+  .tab-root {
+    .tab-trigger-list {
+      display: flex;
+      gap: var(--tab-trigger-list-gap);
 
-    flex-shrink: 0;
-    border-bottom: 1px solid var(--mauve-6);
-  }
-
-  .tab-trigger {
-    @include button;
-    @include blank-button;
-
-    padding-bottom: var(--unit-4px);
-
-    color: var(--color-mute-half);
-    border-radius: 0;
-
-    transition: var(--transition-speed-quick) var(--transition-timing);
-    border-bottom: var(--border-size-container) solid transparent;
-
-    font-size: var(--font-size-sm);
-
-    &:hover {
-      color: var(--color-foreground);
+      flex-shrink: 0;
     }
 
-    &[aria-selected='true'] {
-      color: var(--color-primary);
-      border-color: var(--color-primary);
-    }
-  }
+    .tab-trigger {
+      @include button;
+      @include blank-button;
 
-  .tab-content {
-    height: 100%;
-    overflow: scroll;
+      padding-bottom: var(--tab-trigger-padding-bottom);
+
+      color: var(--tab-trigger-color);
+      border-radius: 0;
+
+      transition: var(--transition-speed-quick) var(--transition-timing);
+      border-bottom: var(--shape-border-size) solid transparent;
+
+      font-size: var(--tab-trigger-font-size);
+
+      &:hover {
+        @include darken-colormix(
+          $property: color,
+          $color: var(--tab-trigger-color)
+        );
+      }
+
+      &[aria-selected='true'] {
+        color: var(--tab-trigger-active-color);
+        border-color: var(--tab-trigger-active-color);
+      }
+    }
+
+    .tab-content {
+      height: 100%;
+      overflow: scroll;
+    }
   }
 }

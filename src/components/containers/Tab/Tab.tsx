@@ -16,6 +16,8 @@ function getStyleType(value: TabStyleTypes): TabStyleTypesSlugs {
 
 export function Tab({ data }: { data: TabProps }) {
   const tabs = data.tabs;
+  if (!tabs[0]) return;
+
   const firstTab = neutralizeString(tabs[0].name);
 
   const [active, setActive] = useState(firstTab);
@@ -33,7 +35,7 @@ export function Tab({ data }: { data: TabProps }) {
         value={active} 
         onValueChange={setActive}
 
-        className={`${styleTypes.root === 'class' ? data.styles?.root : ''}`}
+        className={`${style['tab-root']} ${styleTypes.root === 'class' ? data.styles?.root : ''}`}
         style={{
           height: '100%',
           overflow: 'hidden',

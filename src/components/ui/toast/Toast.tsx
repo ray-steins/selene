@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import { Toast as RadixToast } from "radix-ui";
-import { X } from 'lucide-react';
+import { X } from "lucide-react";
 
 import style from './toast.module.scss';
 interface ToastAction {
@@ -126,7 +126,7 @@ export default function Toast({
   const { toasts, removeToast } = useToastContext();
 
   return (
-    <>
+    <RadixToast.Provider>
       { children }
 
       {toasts.map((entry) => (
@@ -138,6 +138,6 @@ export default function Toast({
       ))}
 
       <RadixToast.Viewport className={style['toast-viewport']} />
-    </>
+    </RadixToast.Provider>
   );
 }

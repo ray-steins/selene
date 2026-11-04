@@ -1,71 +1,5 @@
 @layer reset, components, overrides;
 
-:root {
-  --color-primary: #6421FF;
-  --color-background: #FFFBFF;
-  --color-background-deep: #fbf9ff;
-  --color-background-container: #fff;
-  --color-foreground: #090909;
-  --color-foreground-inverse: #fbfafa;
-  --color-border: #D9D9D9;
-
-  --color-semantic-warning: #ff2929;
-  --color-semantic-ok: #16ff7f;
-
-  --color-mute-full: #eeeeee;
-  --color-mute: #b9b9b9;
-  --color-mute-half: #7e7e7e;
-  --color-mute-partial: #4b4b4b;
-
-  --color-hyperlink: #3399CC;
-
-  --opacity-mute: .1;
-  --opacity-mute-partial: .75;
-
-  --opacity-disabled: 0.4;
-
-  --font-weight-regular: 350;
-
-  --font-weight-extra-light: calc(var(--font-weight-regular) - 200);
-  --font-weight-light: calc(var(--font-weight-regular) - 100);
-  --font-weight-semi-light: calc(var(--font-weight-regular) - 50);
-  --font-weight-medium: calc(var(--font-weight-regular) + 100);
-  --font-weight-semi-bold: calc(var(--font-weight-regular) + 200);
-  --font-weight-bold: calc(var(--font-weight-regular) + 300);
-  --font-weight-semi-black: calc(var(--font-weight-regular) + 400);
-
-  --icon-weight-regular: 1.3px;
-
-  --font-size-xxsm: .5rem;
-  --font-size-xsm: .75rem;
-  --font-size-semi-xsm: .85rem;
-  --font-size-sm: .9rem;
-  --font-size-semi-m: 1rem;
-  --font-size-m: 1.15rem;
-  --font-size-semi-l: 1.30rem;
-  --font-size-l: 1.40rem;
-  --font-size-xl: 1.65rem;
-  --font-size-xxl: 1.90rem;
-  --font-size-xxxl: 2.65rem;
-
-  --border-size-container: 1px;
-  --border-radius-container: 8px;
-
-  --gap-dashboard-containers: var(--unit-32px);
-
-  --font-global: var(--font-inter);
-
-  --transition-speed-quick: .3s;
-  --transition-speed-normal: 1s;
-
-  --transition-timing: cubic-bezier(0.165, 0.84, 0.44, 1);
-
-  --animation-distance-medium: 24px;
-
-  --height-button-base: 36px;
-  --height-button-emphasis: 42px;
-}
-
 html,
 body {
   width: 100%;
@@ -81,8 +15,6 @@ body {
   
   padding: var(--unit-xsm);
   background: var(--color-background);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 
   color: var(--color-foreground);
   letter-spacing: .3px;

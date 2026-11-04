@@ -1,21 +1,28 @@
 @use 'utilities' as *;
 
 @mixin button {
-  @include transition;
-  @include horizontal-padding(var(--unit-12px));
+  --button-padding-ratio: 2;
+  --button-vertical-padding: var(--unit-8px);
+  --button-horiztonal-padding: calc(var(--button-vertical-padding) * var(--button-padding-ratio));
 
-  height: var(--height-button-base);
+  --button-border-radius: 4px;
+
+  --button-font-size: var(--fixed-font-size-semi-sm);
+  --button-font-weight: var(--font-weight-medium);
+
+  @include transition;
+  
+  @include vertical-padding(var(--button-vertical-padding));
+  @include horizontal-padding(var(--button-horiztonal-padding));
 
   cursor: pointer;
   user-select: none;
 
-  border-radius: 4px;
-
   border: none;
-  font-family: var(--font-global);
+  border-radius: var(--button-border-radius);
 
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
 
   &:disabled {
     opacity: var(--opacity-disabled);
@@ -29,14 +36,14 @@
 
   &--interactive {
     &:enabled {
-      @include dynamic-hover-press(var(--color-primary));
+      @include overlay-hover-press;
     }
   }
 }
 
 @mixin ghost-button {
   background-color: transparent;
-  border: calc(var(--border-size-container) + .2px) solid var(--color-primary);
+  border: calc(var(--shape-border-size) + .2px) solid var(--color-primary);
   color: var(--color-primary);
 
   &--interactive {
@@ -47,7 +54,6 @@
       }
 
       &:active {
-        @include darken-background(var(--color-primary), .05);
         color: var(--color-foreground-inverse);
       }
     }
@@ -55,9 +61,6 @@
 }
 
 @mixin blank-button {
-  padding: 0;
-  height: fit-content;
-
   background-color: transparent;
   outline: none;
   color: var(--color-foreground);  
@@ -65,6 +68,8 @@
 
 @mixin close-button($padding: var(--unit-16px)) {
   all: unset;
+  @include transition;
+
   cursor: pointer;
 
   display: inline-flex;
@@ -76,13 +81,17 @@
   right: $padding;
   left:auto;
 
+  padding: var(--unit-4px);
+
+  border-radius: 50%;
+
   color: var(--color-mute-half);
 
   &:hover {
-    color: var(--color-primary);
+    background-color: rgba(from var(--color-primary) r g b / var(--opacity-hover));
   }
 
   &:active {
-    color: var(--color-mute);
+    background-color: rgba(from var(--color-primary) r g b / var(--opacity-pressed));
   }
 }

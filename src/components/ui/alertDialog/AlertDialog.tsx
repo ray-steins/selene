@@ -3,7 +3,7 @@
 import { AlertDialog as RadixAlertDialog } from "radix-ui";
 import { BlankButton, PrimaryButton } from "../button";
 import { createContext, useContext, useState } from "react";
-import { AlertDialogData, AlertDialogContextType } from "@/types/Dialog"
+import { AlertDialogData, AlertDialogContextType } from "@/types/Dialog";
 
 import style from './dialog.module.scss';
 
@@ -59,22 +59,23 @@ export default function AlertDialog({
       <RadixAlertDialog.Root open={isOpen} onOpenChange={setIsOpen}>
         <RadixAlertDialog.Portal>
           <RadixAlertDialog.Overlay className={style['overlay']}>
-            <RadixAlertDialog.Content className={style['overlay__content']}>
+            <RadixAlertDialog.Content className={style['overlay__container']}>
               {data && (
-                <div className={style['overlay__content__contents']}>
-                  <div className={style['overlay__content__contents__details']}>
+                <div className={style['overlay__container__contents']}>
+                  <div className={style['overlay__container__contents__details']}>
                     <RadixAlertDialog.Title 
-                      className={style['overlay__content__contents__details__title']}
+                      className={style['overlay__container__contents__details__title']}
                     >
                       { data.title }
                     </RadixAlertDialog.Title>
                     <RadixAlertDialog.Description 
-                      className={style['overlay__content__contents__details__description']}
+                      className={style['overlay__container__contents__details__description']}
                     >
                         { data.description }
                     </RadixAlertDialog.Description>
                   </div>
-                  <div className={style['overlay__content__contents__buttons']}>
+                  <div className={style['overlay__container__contents__main']}/>
+                  <div className={style['overlay__container__contents__buttons']}>
                     <RadixAlertDialog.Cancel asChild>
                       <BlankButton>{ data.cancelText || 'Cancel' } </BlankButton>
                     </RadixAlertDialog.Cancel>

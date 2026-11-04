@@ -1,67 +1,72 @@
-@use '../../../styles/abstracts/index' as *;
+@use '../../../styles/abstracts' as *;
 
-.content {
-  @include container;
-  @include container-drop-shadow;
-
-  @include flex-column(var(--unit-8px));
-
-  border: none;
-
-  padding: var(--unit-8px);
-
-	&[data-side="top"] {
-		animation-name: slideDownAndFade;
-	}
-	&[data-side="right"] {
-		animation-name: slideLeftAndFade;
-	}
-	&[data-side="bottom"] {
-		animation-name: slideUpAndFade;
-	}
-	&[data-side="left"] {
-		animation-name: slideRightAndFade;
-	}
+:global(:root) {
+  --dropdown-group-label-color: var(--color-mute-half);
+  --dropdown-group-label-font-size: var(--fixed-font-size-xsm);
+  --dropdown-group-label-font-weight: var(--font-weight-medium);
 }
 
-.group {
-  @include flex-column(var(--unit-2px));
+@layer components {
+  .content {
+    @include floating-overlay(true);
+    @include flex-column(var(--unit-8px));
 
-  &__label {
-    color: var(--color-mute-half);
+    border: none;
+    border-radius: var(--shape-ui-border-radius);
 
-    font-size: var(--font-size-xsm);
-    font-weight: var(--font-weight-medium); 
-  }
-}
-
-.item {
-  @include option-item(var(--color-foreground));
-}
-
-.sub-trigger {
-  @include option-item;
-
-  display: flex;
-  justify-content: space-between;
-
-  width: 100%;
-
-  &__right-slot {
-    position: absolute;
-
-    right: var(--unit-4px);
-
-    &[data-highlighted] > & {
-      color: var(--color-foreground);
+    &[data-side="top"] {
+      animation-name: slideDownAndFade;
     }
-    &[data-disabled] & {
-      color: var(--color-mute);
+    &[data-side="right"] {
+      animation-name: slideLeftAndFade;
+    }
+    &[data-side="bottom"] {
+      animation-name: slideUpAndFade;
+    }
+    &[data-side="left"] {
+      animation-name: slideRightAndFade;
     }
   }
-}
 
-.arrow {
-  fill: var(--color-background-container);
-  color: var(--color-background-container);
+  .group {
+    @include flex-column(var(--unit-2px));
+
+    &__label {
+      color: var(--dropdown-group-label-color);
+
+      font-size: var(--dropdown-group-label-font-size);
+      font-weight: var(--dropdown-group-label-font-weight); 
+    }
+  }
+
+  .item {
+    @include option-item;
+  }
+
+  .sub-trigger {
+    @include option-item;
+
+    display: flex;
+    justify-content: space-between;
+
+    width: 100%;
+
+    &__right-slot {
+      position: absolute;
+
+      right: var(--unit-4px);
+
+      [data-highlighted] > & {
+        color: var(--color-foreground);
+      }
+      [data-disabled] & {
+        color: var(--color-mute);
+      }
+    }
+  }
+
+  .arrow {
+    fill: var(--color-background-container);
+    color: var(--color-background-container);
+  }
 }

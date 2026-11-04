@@ -1,32 +1,39 @@
-@use '../../../styles/abstracts/index' as *;
+@use '../../../styles/abstracts' as *;
 
-.tooltip-content {
-  @include floating-overlay;
-  @include transition;
-  @include container-drop-shadow;
+:global(:root) {
+	--tooltip-font-size: var(--fixed-font-size-sm);
+	--tooltip-vertical-padding: var(--unit-12px);
+	--tooltip-horizontal-padding: calc(var(--tooltip-vertical-padding) * 1.25);	
+}
 
-	padding: var(--unit-12px);
+@layer components {
+	.tooltip-content {
+		@include floating-overlay;
+		
+		@include vertical-padding(var(--tooltip-vertical-padding));
+		@include horizontal-padding(var(--tooltip-horizontal-padding));
 
-	border: none;
+		border: none;
+		
+		color: var(--color-foreground);
+		font-size: var(--tooltip-font-size);
 
-	color: var(--color-mute-partial);
-	font-size: var(--font-size-sm);	
+		will-change: transform, opacity;
+		&[data-state="delayed-open"][data-side="top"] {
+			animation-name: slideDownAndFade;
+		}
+		&[data-state="delayed-open"][data-side="right"] {
+			animation-name: slideLeftAndFade;
+		}
+		&[data-state="delayed-open"][data-side="bottom"] {
+			animation-name: slideUpAndFade;
+		}
+		&[data-state="delayed-open"][data-side="left"] {
+			animation-name: slideRightAndFade;
+		}
 
-	will-change: transform, opacity;
-	&[data-state="delayed-open"][data-side="top"] {
-		animation-name: slideDownAndFade;
+		&__arrow {
+			fill: var(--color-background-container);
+		}
 	}
-	&[data-state="delayed-open"][data-side="right"] {
-		animation-name: slideLeftAndFade;
-	}
-	&[data-state="delayed-open"][data-side="bottom"] {
-		animation-name: slideUpAndFade;
-	}
-	&[data-state="delayed-open"][data-side="left"] {
-		animation-name: slideRightAndFade;
-	}
-
-  &__arrow {
-    fill: var(--color-background-container);
-  }
 }

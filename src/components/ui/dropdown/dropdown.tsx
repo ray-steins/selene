@@ -3,7 +3,7 @@
 import { DropdownMenu as RadixDropdown } from "radix-ui";
 
 import style from './dropdown.module.scss';
-import { Check, ChevronRight, Circle } from 'lucide-react';
+import { Check, ChevronRight, Dot } from "lucide-react";
 import { useState } from "react";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { extreactRadioGroups, extractCheckboxes, countTypes } from "@/lib/utils/dropdown";
@@ -46,8 +46,6 @@ function DropdownItem({
 
   switch (data.type) {
     case 'group': {
-      console.log(data.label, index, groupCount);
-
       return (
         <>
           {
@@ -122,7 +120,7 @@ function DropdownItem({
                   className={style['item']}
                 >
                   <RadixDropdown.ItemIndicator>
-                    <Circle fill='var(--color-foreground)' />
+                    <Dot />
                   </RadixDropdown.ItemIndicator>
                   { item.label }
                 </RadixDropdown.RadioItem>

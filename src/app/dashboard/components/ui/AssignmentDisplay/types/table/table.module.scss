@@ -1,4 +1,4 @@
-@use '../../../../../../../styles/abstracts/index.scss' as *;
+@use '../../../../../../../styles/abstracts' as *;
 
 .assignment-table {
   width: 100%;
@@ -54,7 +54,7 @@
 
   tbody {
     tr {
-      @include dynamic-hover-press;
+      @include overlay-hover-press;
 
       border-radius: 8px;
       text-overflow: ellipsis;

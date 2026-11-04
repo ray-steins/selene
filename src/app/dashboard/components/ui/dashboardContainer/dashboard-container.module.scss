@@ -1,4 +1,4 @@
-@use '../../../../../styles/abstracts/index.scss' as *;
+@use '../../../../../styles/abstracts' as *;
 
 @layer components {
   .item-container {
@@ -10,7 +10,7 @@
     cursor: default;
 
     &--line {
-      @include dynamic-hover-press;
+      @include overlay-hover-press;
 
       display: flex;
       flex-direction: row;

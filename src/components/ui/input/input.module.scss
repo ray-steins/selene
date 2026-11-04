@@ -1,67 +1,78 @@
-@use '../../../styles/abstracts/index.scss' as *;
+@use '../../../styles/abstracts' as *;
 
-.wrapper {
-  @include flex-column(var(--unit-4px));
-  
-  * {
-    @include transition;
-  }
+:global(:root) {
+  --input-item-gap: var(--unit-4px);
 
-  &__label {
-    font-size: var(--font-size-sm);
-    color: var(--color-mute-half);
-  }
-
-  &:has(.wrapper__input:focus) &__label {
-    color: var(--color-primary);
-  }
-  &:has(.wrapper__p-root__input:focus) &__label {
-    color: var(--color-primary);
-  }
-  &:has(.wrapper__p-root__input:focus) &__p-root {
-    outline-color: var(--color-primary);
-  }  
-
-  &__input {
-    @include input-style;
-
-    &:focus {
-      outline-color: var(--color-primary);
-    }
-  }
-
-  &__p-root {
-    @include input-style;
-    @include full-center;
-
-    flex-wrap: nowrap;
-
-    &__input {
-      all: unset;
-
-      flex: 1;
-    }
-
-    &__toggle {
-      all: unset;
-      color: inherit;
-
-      height: 15px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 1;
-      border-radius: 0.5px;
-
-      &:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
-      }
-    }    
-  }
+  --input-label-font-size: var(--fixed-font-size-semi-sm);
+  --input-label-font-weight: var(--font-weight-light);
+  --input-label-color: var(--color-mute-half);
 }
 
-.checklist-container {
-  @include flex-column();
+@layer components {
+  .wrapper {
+    @include flex-column(var(--input-item-gap));
+    
+    * {
+      @include transition;
+    }
+
+    &__label {
+      font-size: var(--input-label-font-size);
+      font-weight: var(--input-label-font-weight);
+      color: var(--input-label-color);
+    }
+
+    &:has(.wrapper__input:focus) &__label {
+      color: var(--color-primary);
+    }
+    &:has(.wrapper__p-root__input:focus) &__label {
+      color: var(--color-primary);
+    }
+    &:has(.wrapper__p-root__input:focus) &__p-root {
+      border: var(--shape-border-size) solid var(--color-primary);
+    }
+
+    &__input {
+      @include input-style;
+
+      &:focus {
+        border: var(--shape-border-size) solid var(--color-primary);
+      }
+    }
+
+    &__p-root {
+      @include input-style;
+      @include full-center;
+
+      flex-wrap: nowrap;
+
+      &__input {
+        all: unset;
+
+        flex: 1;
+      }
+
+      &__toggle {
+        all: unset;
+        color: inherit;
+
+        height: 15px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 1;
+        border-radius: 0.5px;
+
+        &:focus-visible {
+          outline: 2px solid var(--color-primary);
+          outline-offset: 2px;
+        }
+      }    
+    }
+  }
+
+  .checklist-container {
+    @include flex-column();
+  }
 }

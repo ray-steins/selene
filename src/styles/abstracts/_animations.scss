@@ -1,7 +1,7 @@
 @keyframes slideUpAndFade {
   from {
     opacity: 0;
-    transform: translateY(var(--slide-distance, 2px));
+    transform: translateY(2px);
   }
   to {
     opacity: 1;

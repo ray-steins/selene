@@ -1,56 +1,93 @@
-@use '../../../styles/abstracts/index.scss' as *;
+@use '../../../styles/abstracts' as *;
 
-.overlay {
-  @include dark-background-blur;
-  @include full-center;
+:global(:root) {
+  --dialog-overlay-padding: var(--unit-32px);
 
-	position: fixed;
-	inset: 0;
+  --dialog-container-padding: var(--unit-24px);
+  --dialog-container-width: calc(35vw + 100px);
+  --dialog-container-min-height: 30vh;
+  --dialog-container-max-width: 800px;
+  --dialog-container-max-height: 600px;
 
-  padding: var(--unit-32px);
+  --dialog-contents-gap: var(--unit-24px);
+  
+  --dialog-details-container-gap: var(--unit-8px);
 
-  overflow: auto;
+  --dialog-title-font-size: var(--fixed-font-size-semi-l);
+  --dialog-description-font-size: var(--font-size-semi-sm);
 
-  width: 100%;
-  height: 100%;
-
-  z-index: 99;
-
-  &__content {
-    @include container;
-    @include container-drop-shadow;
-
-    padding: var(--unit-24px);
-
-    position: relative;
-
-    width: 90vw;
-    max-width: 500px;
-    max-height: 85vh;
-
-    margin: auto;
-
-    &__contents {
-      @include flex-column(var(--unit-24px));
-      
-      &__details {
-        @include flex-column(var(--unit-8px));
-
-        &__title {
-          font-size: var(--font-size-semi-l);
-        }
-      }
-
-      &__buttons {
-        display: flex;
-        gap: var(--unit-16px);
-
-        justify-content: flex-end;
-      }   
-    }
-  }
+  --dialog-buttons-gap: var(--unit-16px);
 }
 
-.close-button {
-  @include close-button;
+@layer components {
+  .overlay {
+    @include dark-background;
+    @include full-center;
+
+    position: fixed;
+    inset: 0;
+
+    padding: var(--dialog-overlay-padding);
+
+    overflow: auto;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 99;
+
+    &__container {
+      @include container;
+      @include flex-column;
+
+      padding: var(--dialog-container-padding);
+
+      position: relative;
+      margin: auto;
+
+      width: var(--dialog-container-width);
+      max-width: var(--dialog-container-max-width);
+
+      min-height: var(--dialog-container-min-height);
+      max-height: var(--dialog-container-max-height);
+
+      &__contents {
+        @include flex-column(var(--dialog-contents-gap));
+        flex: 1;
+        min-height: 0;
+        
+        &__details {
+          @include flex-column(var(--dialog-details-container-gap));
+
+          &__title {
+            font-size: var(--dialog-title-font-size);
+          }
+
+          &__description {
+            font-size: var(--dialog-description-font-size)
+          }
+        }
+
+        &__main {
+          display: flex;
+
+          flex: 1;
+          min-height: 0;
+          width: 100%;
+          overflow-y: auto;
+        }
+
+        &__buttons {
+          display: flex;
+          gap: var(--dialog-buttons-gap);
+
+          justify-content: flex-end;
+        }   
+      }
+    }
+  }
+
+  .close-button {
+    @include close-button;
+  }
 }

@@ -1,4 +1,4 @@
-@use '../../../../../styles/abstracts/index' as *;
+@use '../../../../../styles/abstracts' as *;
 
 .sidebar-wrapper {
   padding: var(--unit-16px);
@@ -69,7 +69,7 @@
 
 .link {
   @include full-size;
-  @include dynamic-hover-press;
+  @include overlay-hover-press;
   
   --opacity-active: 0.2;
   --color-active: rgb(from var(--color-primary) r g b / var(--opacity-active));

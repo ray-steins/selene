@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 
-import { Check, ChevronDown, ChevronUp } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { Select as RadixSelect } from "radix-ui";
 import { ComponentPropsWithoutRef } from "react";
 
@@ -61,7 +61,7 @@ export default function Select({
               {Object.entries(data).map(([group, options], i) => {
                 return (
                   <Fragment key={`${group}-${i}`}>
-                    {options.length >= 2 && i !== 1 ? <RadixSelect.Separator /> : <></>}
+                    {options.length >= 2 && i !== 1 ? <RadixSelect.Separator /> : null}
                     <RadixSelect.Group className={style['select-group']}>
                       <RadixSelect.Label className={style['select-group__label']}>{ group }</RadixSelect.Label>
                       {options.map((v, i) => {

@@ -1,0 +1,47 @@
+:root {
+  --font-global: var(--font-inter);
+
+  --font-letter-spacing: 0%;
+
+  // Weights
+  --font-weight-regular: 350;
+  --font-weight-step: 100;
+
+  --font-weight-extra-light: calc(var(--font-weight-regular) - 200);
+  --font-weight-light: calc(var(--font-weight-regular) - 100);
+  --font-weight-semi-light: calc(var(--font-weight-regular) - 50);
+  --font-weight-medium: calc(var(--font-weight-regular) + 100);
+  --font-weight-semi-bold: calc(var(--font-weight-regular) + 200);
+  --font-weight-bold: calc(var(--font-weight-regular) + 300);
+  --font-weight-black: calc(var(--font-weight-regular) + 400);
+
+  // Sizes
+  --font-size-regular: 1rem;
+  --font-size-step: 0.1rem;
+
+  --font-size-xxsm: calc(var(--font-size-regular) - 0.5rem);;
+  --font-size-xsm: calc(var(--font-size-regular) - 0.25rem);
+  --font-size-sm: calc(var(--font-size-regular) - 0.15rem);
+  --font-size-semi-sm: calc(var(--font-size-regular) - 0.1rem);
+  --font-size-m: calc(var(--font-size-regular) + 0.1rem);
+  --font-size-semi-l: calc(var(--font-size-regular) + 0.2rem);
+  --font-size-l: calc(var(--font-size-regular) + 0.4rem);
+  --font-size-xl: calc(var(--font-size-regular) + 0.6rem);
+  --font-size-xxl: calc(var(--font-size-regular) + 0.8rem);
+  --font-size-xxxl: calc(var(--font-size-regular) + 1rem);
+
+  // Fixed Sizes
+  --fixed-font-size-regular: 1rem;
+  --fixed-font-size-step: 0.1rem;
+
+  --fixed-font-size-xxsm: calc(var(--fixed-font-size-regular) - 0.5rem);;
+  --fixed-font-size-xsm: calc(var(--fixed-font-size-regular) - 0.25rem);
+  --fixed-font-size-sm: calc(var(--fixed-font-size-regular) - 0.15rem);
+  --fixed-font-size-semi-sm: calc(var(--fixed-font-size-regular) - 0.1rem);
+  --fixed-font-size-m: calc(var(--fixed-font-size-regular) + 0.1rem);
+  --fixed-font-size-semi-l: calc(var(--fixed-font-size-regular) + 0.2rem);
+  --fixed-font-size-l: calc(var(--fixed-font-size-regular) + 0.4rem);
+  --fixed-font-size-xl: calc(var(--fixed-font-size-regular) + 0.6rem);
+  --fixed-font-size-xxl: calc(var(--fixed-font-size-regular) + 0.8rem);
+  --fixed-font-size-xxxl: calc(var(--fixed-font-size-regular) + 1rem);  
+}

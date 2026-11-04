@@ -1,29 +1,46 @@
 @use './utilities' as *;
 
 @mixin container {
-  background-color: var(--color-background-container);
-  border: var(--border-size-container) solid var(--color-border);
-  border-radius: var(--border-radius-container);
+  --container-padding: var(--unit-16px);
 
-  padding: var(--unit-16px);
+  background-color: var(--color-background-container);
+  border: var(--shape-border-container);
+  border-radius: var(--shape-container-border-radius);
+
+  padding: var(--container-padding);
 }
 
 @mixin input-style {
-  border: none;
-  outline: 1.5px solid var(--color-border);
+  --input-padding: var(--unit-8px);
+  --input-border-radius: 4px;
 
-  padding: var(--unit-8px);
-  font-size: var(--font-size-sm);
-  font-family: var(--font-inter);
+  outline: none;
+  border: var(--shape-border-container);
 
-  border-radius: 4px;  
+  padding: var(--input-padding);
+
+  border-radius: var(--input-border-radius);  
 }
 
 @mixin option-item($highlight-color: var(--color-primary)) {
+  --option-item-padding-left: var(--unit-20px);
+  --option-item-padding-right: var(--unit-32px);
+  --option-item-vertical-padding: var(--unit-4px);
+
+  --option-item-color: var(--color-mute-half);
+  --option-item-highlight-color: var(--color-foreground);
+
+  --option-item-border-radius: 6px;
+
+  --option-item-font-size: var(--fixed-font-size-semi-sm);
+
   @include transition;
 
-  @include horizontal-padding(var(--unit-20px), var(--unit-32px));
-  @include vertical-padding(var(--unit-4px));
+  @include horizontal-padding(
+    var(--option-item-padding-left), 
+    var(--option-item-padding-right)
+  );
+  @include vertical-padding(var(--option-item-vertical-padding));
 
   display: flex;
   align-items: center;
@@ -32,45 +49,40 @@
 
   user-select: none;
 
-  color: var(--color-mute-half);
-  border-radius: calc(var(--border-radius-container) - 2px);
+  color: var(--option-item-color);
+  border-radius: var(--option-item-border-radius);
 
-  font-size: var(--font-size-sm);
+  font-size: var(--option-item-font-size);
 
   &[data-disabled] {
-    color: var(--color-foreground);
+    color: var(--option-item-color);
     pointer-events: none;
-  }
-
-  &:active {
-    background-color: rgb(from $highlight-color r g b / 0.05);
   }
   
   &[data-highlighted]:not([data-state='checked']) {
     outline: none;
 
-    background-color: rgb(from $highlight-color r g b / 0.05);
-    color: var(--color-foreground);
+    color: var(--option-item-highlight-color);
+    background-color: rgb(from $highlight-color r g b / var(--opacity-darker-hover));
   }
 }
 
-@mixin hyperlink {
-  @include transition;
+@mixin floating-overlay($menu: false) {
+	@include transition;
 
-  color: var(--color-hyperlink);
-
-  &:hover {
-    text-decoration: underline;
+  @if $menu {
+    --floating-overlay-padding: var(--unit-8px);
+  } @else {
+    --floating-overlay-padding: var(--unit-16px);
   }
-}
 
-@mixin floating-overlay {
   background-color: var(--color-background-container);
+  box-shadow: var(--shape-ui-drop-shadow-medium);
   
-  border: var(--border-size-container) solid var(--color-border);
-  border-radius: var(--border-radius-container);
+  // border: var(--shape-border-container);
+  border-radius: var(--shape-ui-border-radius);
 
-  padding: var(--unit-16px);
+  padding: var(--floating-overlay-padding);
 
   animation-duration: var(--transition-speed-quick);
 	animation-timing-function: var(--transition-timing);
