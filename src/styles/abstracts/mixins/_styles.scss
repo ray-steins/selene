@@ -33,7 +33,7 @@
 
   --option-item-border-radius: 6px;
 
-  --option-item-font-size: var(--fixed-font-size-semi-sm);
+  --option-item-font-size: var(--font-size-semi-sm);
 
   @include transition;
 
@@ -81,7 +81,7 @@
   box-shadow: var(--shape-ui-drop-shadow-medium);
   
   // border: var(--shape-border-container);
-  border-radius: var(--shape-ui-border-radius);
+  border-radius: var(--shape-ui-border-radius-small);
 
   padding: var(--floating-overlay-padding);
 

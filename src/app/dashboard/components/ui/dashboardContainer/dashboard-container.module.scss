@@ -25,16 +25,34 @@
   .dashboard-container {
     @include flex-column(var(--unit-8px));
     @include container;
+    
+    border: none;
 
     &__title {
-      font-size: var(--font-size-xl);
-      font-weight: var(--font-weight-semi-bold);
-
-      &--minor {
-        font-size: var(--font-size-m);
-        font-weight: var(--font-weight-medium);
-      }
+      font-size: var(--font-size-m);
+      font-weight: var(--font-weight-medium);
     }
+
+    &--minor {
+      @include flex-column(var(--unit-28px));
+      @include container;
+
+      border: none;
+
+      &__title {
+        &__text {
+          font-size: var(--font-size-semi-sm);
+          font-weight: var(--font-weight-medium);
+        }
+
+        &__icon {
+          stroke-width: var(--icon-weight-medium);
+
+          width: auto;
+          height: 2rem;
+        }        
+      }
+    }    
   }
 
   .dashboard-percentage-container-wrapper {

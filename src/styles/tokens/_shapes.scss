@@ -3,7 +3,7 @@
   --shape-border-container: var(--shape-border-size) solid var(--color-border);
 
   --shape-container-drop-shadow: var(--shape-ui-drop-shadow-high);
-  --shape-container-border-radius: 8px;
+  --shape-container-border-radius: var(--shape-ui-border-radius-medium);
 
   --shape-ui-drop-shadow-low:
     0 1px 2px rgba(0, 0, 0, 0.05), 
@@ -15,9 +15,13 @@
     0 15px 35px -5px rgba(0, 0, 0, 0.1), 
     0 5px 15px 0 rgba(0, 0, 0, 0.05);
 
-  --shape-ui-border-radius: 8px;
+  --shape-ui-border-radius-small: 8px;
+  --shape-ui-border-radius-medium: 16px;
+  --shape-ui-border-radius-large: 32px;
 
   --icon-weight-regular: 1.3px;
+  --icon-weight-medium: 1.5px;
+  --icon-weight-bold: 2px;
 
   --gap-dashboard-containers: var(--unit-32px);
 }

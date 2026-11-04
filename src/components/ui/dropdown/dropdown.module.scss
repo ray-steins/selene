@@ -2,7 +2,7 @@
 
 :global(:root) {
   --dropdown-group-label-color: var(--color-mute-half);
-  --dropdown-group-label-font-size: var(--fixed-font-size-xsm);
+  --dropdown-group-label-font-size: var(--font-size-xsm);
   --dropdown-group-label-font-weight: var(--font-weight-medium);
 }
 
@@ -12,7 +12,7 @@
     @include flex-column(var(--unit-8px));
 
     border: none;
-    border-radius: var(--shape-ui-border-radius);
+    border-radius: var(--shape-ui-border-radius-small);
 
     &[data-side="top"] {
       animation-name: slideDownAndFade;

@@ -1,11 +1,47 @@
 'use client';
 
-import { AssignmentDisplay, AssignmentTabData } from "../../ui/AssignmentDisplay/AssignmentDisplay";
-import { DashboardPercentageContainer } from "../../ui/dashboardContainer/DashboardContainer";
+import { DashboardMinorContainer } from "../../ui/dashboardContainer/DashboardContainer";
 
 import { AssignmentWithClass, filterAssignmentOnDue, filterAssignmentOnStatus } from "@/lib/assignments";
 
 import style from './assignment.module.scss';
+import { AssignmentStatus } from "@/generated/prisma";
+import { AssignmentStatusMap } from "@/constants/assignments";
+
+function AssignmentStatusCount({
+  assignments,
+  status
+}: {
+  assignments: AssignmentWithClass[],
+  status: AssignmentStatus
+}) {
+  const statusData = AssignmentStatusMap[status];
+  const filtered = assignments.filter(v => v.status === status);
+
+  return (
+    <DashboardMinorContainer
+      title={statusData.label}
+      icon={statusData.icon}
+    >
+      <div className={style['data']}>
+        { !filtered || filtered.length !== 0 ?
+          (
+            <>
+              <span className={style['data__main']}>{ filtered.length }</span>/                
+              <span>{ assignments.length }</span>
+            </>
+          )
+            :
+          (
+            <>
+              <span className={style['data__main']}>None</span>                  
+            </>
+          )
+        }              
+      </div>
+    </DashboardMinorContainer>
+  )
+}
 
 export default function DashboardAssignments({
   assignments,
@@ -27,52 +63,20 @@ export default function DashboardAssignments({
     month: filterAssignmentOnDue(sortedAssignments, 'month'),
   }
 
-  const AssignmentGeneralTabs: AssignmentTabData[] = [
-    {
-      name: 'Recent',
-      assignments: filteredAssignmentsOnStatus.recent
-    },
-    {
-      name: 'Past Due',
-      assignments: filteredAssignmentsOnStatus.pastdue
-    },
-    {
-      name: 'Completed',
-      assignments: filteredAssignmentsOnStatus.completed
-    }
-  ]
-
-  const AssignmentsSubmissionTabs: AssignmentTabData[] = [
-    {
-      name: 'Tomorrow',
-      assignments: filteredAssignmentsOnDate.tomorrow
-    },
-    {
-      name: 'This day',
-      assignments: filteredAssignmentsOnDate.today
-    },
-    {
-      name: 'This week',
-      assignments: filteredAssignmentsOnDate.week
-    },
-    {
-      name: 'This month',
-      assignments: filteredAssignmentsOnDate.month
-    }
-  ]
-
   return (
     <div className={style['assignment-lists-wrapper']}>
       <div className={`${style['assignment-lists-wrapper__main']} ${style['section']}`}>
         <section className={style['assignment-lists-wrapper__main__upper']}>
-          <DashboardPercentageContainer title='Completed assignments' 
-            max={assignments.length}
-            value={assignments.filter(v => v.status === 'COMPLETED').length}
-          />
-          <DashboardPercentageContainer title='Completed assignments this week' 
-            max={filteredAssignmentsOnDate.week.length}
-            value={filteredAssignmentsOnDate.week.filter(v => v.status === 'COMPLETED').length}
-          />
+          {(Object.keys(AssignmentStatusMap) as AssignmentStatus[]).map((v, i) => {
+            return (
+              <AssignmentStatusCount
+                key={`${v}-${i}`}
+
+                assignments={sortedAssignments} 
+                status={v}
+              />
+            )
+          })}                   
         </section>
       </div>
     </div>

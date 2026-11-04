@@ -1,7 +1,7 @@
 @use '../../../styles/abstracts' as *;
 
 :global(:root) {
-	--tooltip-font-size: var(--fixed-font-size-sm);
+	--tooltip-font-size: var(--font-size-sm);
 	--tooltip-vertical-padding: var(--unit-12px);
 	--tooltip-horizontal-padding: calc(var(--tooltip-vertical-padding) * 1.25);	
 }

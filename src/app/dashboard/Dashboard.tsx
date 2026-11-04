@@ -25,7 +25,8 @@ export default function DashboardPageClient({ assignments }: { assignments: Assi
     ],
     styles: {
       list: style['dashboard-tab-list'],
-      root: style['dashboard-tab-container']
+      root: style['dashboard-tab-container'],
+      trigger: style['dashboard-tab-trigger']
     }
   }
 

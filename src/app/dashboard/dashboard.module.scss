@@ -1,20 +1,36 @@
 @use '../../styles/abstracts' as *;
 
 // Dashboard wrapper
-.dashboard-wrapper {
-  min-height: 0;
-  min-width: 0;
+@layer overrides {
+  .dashboard-wrapper {
+    min-height: 0;
+    min-width: 0;
 
-  height: 100%;
+    height: 100%;
 
-  display: flex;
-  flex-direction: row;
-}
+    display: flex;
+    flex-direction: row;
+  }
 
-.dashboard-tab-list {
-  justify-content: center;
-}
+  .dashboard-tab-list {
+    gap: var(--unit-8px);
+  }
 
-.dashboard-tab-container {
-  @include flex-column(var(--unit-32px));
+  .dashboard-tab-container {
+    @include flex-column(var(--unit-32px));
+  }
+
+  .dashboard-tab-trigger {
+    border-radius: 999px;
+    
+    background-color: var(--color-mute-full);
+    color: var(--color-foreground);
+
+    &[aria-selected='true'] {
+      background-color: var(--color-primary);
+      color: var(--color-foreground-inverse);
+
+      border-color: transparent;
+    }
+  }
 }

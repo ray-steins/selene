@@ -1,3 +1,4 @@
+import { LucideIcon } from 'lucide-react';
 import style from './dashboard-container.module.scss';
 
 type DashboardContainerProps = {
@@ -29,15 +30,21 @@ export function DashboardMinorContainer({
   children,
   className,
   title,
+  icon,
   ...props
-}: DashboardContainerProps) {
+}: { icon?: LucideIcon } & DashboardContainerProps) {
+  const Icon = icon;
+
   return (
     <div
-      className={`${style['dashboard-container']} ${className}`}
+      className={`${style['dashboard-container--minor']} ${className}`}
       {...props}
     >
-      <div>
-        <h1 className={style['dashboard-container__title--minor']}>{ title }</h1>
+      <div className={style['dashboard-container--minor__title']}>
+        {Icon && (
+          <Icon className={style['dashboard-container--minor__title__icon']}/>
+        )}
+        <h1 className={style['dashboard-container--minor__title__text']}>{ title }</h1>
       </div>
       { children }
     </div>

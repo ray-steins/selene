@@ -1,8 +1,8 @@
 @use '../../../../../styles/abstracts' as *;
 
 .sidebar-wrapper {
+  padding: var(--unit-16px);
   padding-right: 0;
-  border-right: var(--shape-border-container);
 }
 
 .sidebar {
@@ -15,11 +15,10 @@
   }
 
   background-color: var(--color-background-container);
+  border-radius: var(--shape-ui-border-radius-medium);
 
   min-width: 200px;
   height: 100%;
-
-  border-radius: 16px;
 
   &__head {
     padding: var(--unit-16px);
@@ -36,7 +35,7 @@
     height: 100%;
 
     &__main {
-      @include flex-column(var(--unit-64px));
+      @include flex-column(var(--unit-48px));
       flex-grow: 1;
 
       padding: var(--unit-16px);

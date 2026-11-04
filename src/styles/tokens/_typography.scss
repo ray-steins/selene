@@ -1,7 +1,7 @@
 :root {
   --font-global: var(--font-inter);
 
-  --font-letter-spacing: 0%;
+  --font-letter-spacing: -2%;
 
   // Weights
   --font-weight-regular: 350;
@@ -29,19 +29,4 @@
   --font-size-xl: calc(var(--font-size-regular) + 0.6rem);
   --font-size-xxl: calc(var(--font-size-regular) + 0.8rem);
   --font-size-xxxl: calc(var(--font-size-regular) + 1rem);
-
-  // Fixed Sizes
-  --fixed-font-size-regular: 1rem;
-  --fixed-font-size-step: 0.1rem;
-
-  --fixed-font-size-xxsm: calc(var(--fixed-font-size-regular) - 0.5rem);;
-  --fixed-font-size-xsm: calc(var(--fixed-font-size-regular) - 0.25rem);
-  --fixed-font-size-sm: calc(var(--fixed-font-size-regular) - 0.15rem);
-  --fixed-font-size-semi-sm: calc(var(--fixed-font-size-regular) - 0.1rem);
-  --fixed-font-size-m: calc(var(--fixed-font-size-regular) + 0.1rem);
-  --fixed-font-size-semi-l: calc(var(--fixed-font-size-regular) + 0.2rem);
-  --fixed-font-size-l: calc(var(--fixed-font-size-regular) + 0.4rem);
-  --fixed-font-size-xl: calc(var(--fixed-font-size-regular) + 0.6rem);
-  --fixed-font-size-xxl: calc(var(--fixed-font-size-regular) + 0.8rem);
-  --fixed-font-size-xxxl: calc(var(--fixed-font-size-regular) + 1rem);  
 }

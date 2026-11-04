@@ -35,3 +35,14 @@
     }
   }
 }
+
+.data {
+  &__main {
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-semi-bold);
+    color: var(--color-foreground);    
+  }  
+
+  font-size: var(--font-size-regular);
+  color: var(--color-mute-half);
+}
