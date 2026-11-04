@@ -18,16 +18,22 @@ export async function getUserClasses(userId: string) {
           },
         }
       },
+      completedAssignments: {
+        select: { slug: true }
+      }
     },
   } satisfies Prisma.UserFindUniqueArgs;
 
   const result = await prisma.user.findUnique({
     ...args,
   });
+  if (!result) return null;
 
-  return Promise.all(result!.classes.map(async (data) => ({
+  const completedAssignmentSlugs = new Set(result.completedAssignments.map(({ slug }) => slug));
+
+  return Promise.all(result.classes.map(async (data) => ({
     ...data,
-    assignments: await Promise.all(data.assignments.map((assignment) => verifyAssignmentStatus(assignment, userId)))
+    assignments: data.assignments.map((assignment) => verifyAssignmentStatus(assignment, completedAssignmentSlugs))
   })));
 }
 

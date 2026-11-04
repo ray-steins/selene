@@ -6,24 +6,17 @@ import { Assignment } from "@/generated/prisma/client";
 
 export type AssignmentComplete = Awaited<ReturnType<typeof getAssignmentBySlug>>
 
-export async function verifyAssignmentStatus<T extends AssignmentWithClass>(assignment: T, userId: string): Promise<T> {
-  const submissionDate = assignment.submissionDate;
+export function verifyAssignmentStatus<T extends AssignmentWithClass>(
+  assignment: T,
+  completedSlugs: ReadonlySet<string>,
+): T {
+  const status = completedSlugs.has(assignment.slug)
+    ? "COMPLETED"
+    : addDays(assignment.submissionDate, 1) < new Date()
+      ? "PASTDUE"
+      : "PENDING";
 
-  const userCompletedAssignments = (await prisma.user.findUnique({ where: { id: userId } ,
-    select: {
-      completedAssignments: true
-    }
-  }))?.completedAssignments;
-  if (!userCompletedAssignments) return assignment;
-
-  if (userCompletedAssignments.some(v => v.slug === assignment.slug)) {
-    return { ...assignment, status: 'COMPLETED' };
-  }
-  if (addDays(submissionDate, 1) < new Date() && assignment.status !== 'COMPLETED') {
-    return { ...assignment, status: 'PASTDUE' };
-  }
-
-  return assignment;
+  return { ...assignment, status };
 }
 
 const defaultAssignmentSelect = {
@@ -68,18 +61,28 @@ export async function getPaginatedAssignments(
 }
 
 export async function getAssignmentBySlug(slug: string, userId?: string) {
-  const assignment = await prisma.assignment.findUnique({ where: { slug },
+  const assignment = await prisma.assignment.findUnique(
+    { where: { slug },
     include: {
-      classes: true
+      classes: true,
+      usersCompleted: {
+        include: { completedAssignments: {
+          select: { slug: true }
+        } }
+      }
     }
   });
 
-  if (!assignment) {
-    return undefined;
-  }
+  if (!assignment) return null;
 
   if (userId) {
-    return verifyAssignmentStatus(assignment, userId)
+    const user = assignment.usersCompleted.find(v => v.id === userId);
+    if (!user) return;
+
+    const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.slug));
+
+
+    return verifyAssignmentStatus(assignment, completedAssignmentSlugs);
   }
 
   return assignment;

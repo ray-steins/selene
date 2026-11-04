@@ -20,16 +20,26 @@ export async function getClassBySlug(slug: string, userId?: string) {
           classes: true
         }
       },
-      users: true,
+      users: {
+        where: userId ? { id: userId } : undefined,
+        include: {
+          completedAssignments: {
+            select: { slug: true }
+          }
+        }
+      }
     } 
   });
 
-  if (!result) {
-    return null;
-  }
+  if (!result) return null;
 
   if (userId) {
-    const updatedAssignment = await Promise.all((result.assignments ?? []).map(async (v) => verifyAssignmentStatus(v, userId)));
+    const user = result.users.find(v => v.id === userId);
+    if (!user) return;
+
+    const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.slug));
+
+    const updatedAssignment = result.assignments ?? [].map(async (v) => verifyAssignmentStatus(v, completedAssignmentSlugs));
 
     return { ...result, assignments: updatedAssignment };
   }
