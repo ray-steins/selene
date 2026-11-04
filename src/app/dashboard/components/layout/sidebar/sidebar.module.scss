@@ -1,8 +1,8 @@
 @use '../../../../../styles/abstracts' as *;
 
 .sidebar-wrapper {
-  padding: var(--unit-16px);
   padding-right: 0;
+  border-right: var(--shape-border-container);
 }
 
 .sidebar {
@@ -19,7 +19,6 @@
   min-width: 200px;
   height: 100%;
 
-  border: var(--border-size-container) solid var(--color-border);
   border-radius: 16px;
 
   &__head {
@@ -81,7 +80,7 @@
   
   &--active {
     background-color: var(--color-active);
-    font-weight: var(--font-weight-semi-bold);
+    font-weight: var(--font-weight-medium);
 
     &:hover {
       background-color: rgb(from var(--color-active) r g b / calc(var(--opacity-active) + .1));

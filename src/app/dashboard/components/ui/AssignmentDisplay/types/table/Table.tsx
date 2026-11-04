@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { fixDate } from "@/lib/utils/dateUtils";
 import { capitalize } from "@/lib/utils/stringUtils";
-import { ROUTES } from "@/configs/app";
+import { ROUTES } from "@/constants/app";
 import { AssignmentMappedTypes, AssignmentStatusColors } from "@/lib/assignments";
 
 import style from './table.module.scss';

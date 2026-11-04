@@ -12,6 +12,7 @@ import { Toast as RadixToast } from "radix-ui";
 import { X } from "lucide-react";
 
 import style from './toast.module.scss';
+import IconButton from "../button/special/icon";
 interface ToastAction {
   altText: string,
   component: React.ReactNode
@@ -84,8 +85,11 @@ function ToastComponent({
           </RadixToast.Action>
         )}
         {!action && (
-          <RadixToast.Close className={style['toast-root__close']} asChild>
-            <X />
+          <RadixToast.Close asChild>
+            <IconButton 
+              icon={X}
+              tooltip='Close'
+            />
           </RadixToast.Close>
         )}
       </RadixToast.Root>

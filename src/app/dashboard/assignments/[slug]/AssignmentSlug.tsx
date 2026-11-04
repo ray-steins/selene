@@ -13,7 +13,7 @@ import { AssignmentMappedTypes } from "@/lib/assignments";
 import DashboardContainer from "../../components/ui/dashboardContainer/DashboardContainer";
 import AssignmentEditDropdown from "./components/assignmentDropdown/AssignmentDropdown";
 import Link from "next/link";
-import { ROUTES } from "@/configs/app";
+import { ROUTES } from "@/constants/app";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { TabProps } from "@/types/Tab";
 import { Tab } from "@/components/containers/tab/Tab";

@@ -3,7 +3,7 @@
 import { PrimaryButton } from '@/components/ui/button';
 import Image from 'next/image';
 import style from './headbar.module.scss';
-import { ROUTES } from '@/configs/app';
+import { ROUTES } from '@/constants/app';
 import Link from 'next/link';
 
 export default function Headbar() {

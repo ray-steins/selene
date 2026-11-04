@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-import { ROUTES } from "@/configs/app";
+import { ROUTES } from "@/constants/app";
 
 import style from './signin.module.scss';
 

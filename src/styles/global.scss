@@ -1,27 +1,30 @@
-@layer reset, components, overrides;
+@layer html, reset, components, overrides;
 
-html,
-body {
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-}
+@layer html {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
 
-body {
-  gap: var(--unit-xsm);
-  font-family: var(--font-global);
-  font-size: var(--font-size-semi-m);
-  font-weight: var(--font-weight-regular);
-  
-  padding: var(--unit-xsm);
-  background: var(--color-background);
+  body {
+    font-family: var(--font-global);
+    font-size: var(--font-size-semi-sm);
+    font-weight: var(--font-weight-semi-light);    
 
-  color: var(--color-foreground);
-  letter-spacing: .3px;
-}
+    padding: var(--unit-xsm);
+    background: var(--color-background);
 
-.lucide {
-  stroke-width: var(--icon-weight-regular);
+    color: var(--color-foreground);
+  }
+
+  .lucide {
+    stroke-width: 1.5px;
+
+    height: var(--fixed-font-size-m);
+    width: auto;
+  }
 }
 
 @layer reset {
@@ -32,24 +35,25 @@ body {
 
     list-style: none;
 
-    letter-spacing: -4%;
+    letter-spacing: var(--font-letter-spacing);
 
     &::selection {
       background-color: rgb(from var(--color-primary) r g b / 0.75);
       color: var(--color-foreground-inverse);
     }
   }
-}
 
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  button {
+    all: unset;
+    cursor: pointer;
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.starting-animation-fade-in {
-  transition-behavior: allow-discrete;
-  opacity: 1;
+    text-align: center;
+  }
 }
 
 @starting-style {

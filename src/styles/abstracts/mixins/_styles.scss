@@ -14,6 +14,7 @@
   --input-padding: var(--unit-8px);
   --input-border-radius: 4px;
 
+  font-family: var(--font-family-global);
   outline: none;
   border: var(--shape-border-container);
 
@@ -87,4 +88,6 @@
   animation-duration: var(--transition-speed-quick);
 	animation-timing-function: var(--transition-timing);
 	will-change: transform, opacity;
+
+  z-index: 999;
 }

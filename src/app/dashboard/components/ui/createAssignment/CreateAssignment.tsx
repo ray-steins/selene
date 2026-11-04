@@ -14,11 +14,12 @@ import { sortPrefixMapArray } from "@/lib/utils/stringUtils";
 
 import { ToastData, useToastContext } from "@/components/ui/toast/Toast";
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
-import { TOAST_MESSAGES } from "@/configs/toast";
-import { DIALOG_CONFIG } from "@/configs/dialog";
+import { TOAST_MESSAGES } from "@/constants/toast"
+import { DIALOG_CONFIG } from "@/constants/dialog";
 import { DialogData } from "@/types/Dialog";
 
 import style from './create-assignment.module.scss';
+import IconButton from "@/components/ui/button/special/icon";
 
 function ClassSelect({ 
   classes,
@@ -89,13 +90,15 @@ function ClassSelect({
                 onValueChange={(selectedValue) => updateSelectedClasses(index, selectedValue)}
                 contentProps={{ className: `${style['selected-class-container__list__select-wrapper__select']}` }}
               />
-              <BlankButton
+              <IconButton 
+                icon={X}
+                tooltip='Remove'
+
                 onClick={() => removeClass(index)}
                 type='button'
-                style={{ color: 'var(--color-mute-half)' }}
-              >
-                <X />
-              </BlankButton>
+
+                className={style['selected-class-container__list__select-wrapper__remove-button']}
+              />
             </div>
           );
         })}

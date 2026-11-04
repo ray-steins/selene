@@ -12,11 +12,9 @@
   }
 
   .select-content {
-    @include floating-overlay(true);
+    @include floating-overlay();
 
     min-width: 200px;
-
-    border-radius: var(--container-border-radius);
     background-color: var(--color-background-container);
 
     &__viewport {

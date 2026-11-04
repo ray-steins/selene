@@ -10,7 +10,6 @@
 @layer components {
 	.popover-content {
 		@include floating-overlay;
-		box-shadow: none;
 
 		position: relative;
 
@@ -51,10 +50,6 @@
 
 		&__arrow {
 			fill: var(--color-border);
-		}
-
-		&__close {
-			@include close-button;
 		}
 	}
 }

@@ -74,16 +74,6 @@ export default function DashboardAssignments({
             value={filteredAssignmentsOnDate.week.filter(v => v.status === 'COMPLETED').length}
           />
         </section>
-        <section className={style['assignment-lists-wrapper__main__lower']}>
-          <AssignmentDisplay tab 
-            assignmentTabs={AssignmentGeneralTabs}
-            title='Your assignments'
-          />
-          <AssignmentDisplay tab
-            assignmentTabs={AssignmentsSubmissionTabs}
-            title='To be submitted'
-          />
-        </section>
       </div>
     </div>
   )

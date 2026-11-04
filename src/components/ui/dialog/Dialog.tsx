@@ -7,6 +7,7 @@ import { DialogContextType, DialogData } from "@/types/Dialog";
 import { createContext, useContext, useState } from "react";
 
 import style from '../alertDialog/dialog.module.scss';
+import IconButton from "../button/special/icon";
 
 const DialogContext = createContext<DialogContextType | null>(null);
 
@@ -88,10 +89,11 @@ export default function Dialog({ children }: { children: React.ReactNode }) {
                     { data.dialogContents }
                   </div>
                 </div>              
-                <RadixDialog.Close asChild className={style['close-button']}>
-                  <button aria-label="Close">
-                    <X />
-                  </button>
+                <RadixDialog.Close asChild>
+                  <IconButton 
+                    icon={X}
+                    tooltip='Close'
+                  />
                 </RadixDialog.Close>
               </RadixDialog.Content>
             )}            

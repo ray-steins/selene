@@ -8,7 +8,7 @@ import { removeUserFromClass } from "@/actions/user";
 import { UserContext } from "@/contexts/UserContex";
 
 import { ClassType } from "./page";
-import { ROUTES } from "@/configs/app";
+import { ROUTES } from "@/constants/app";
 
 import { PrimaryButton } from "@/components/ui/button";
 import SearchBar from "@/components/misc/searchbar/Searchbar";

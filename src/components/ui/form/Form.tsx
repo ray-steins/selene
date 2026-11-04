@@ -12,6 +12,8 @@ import {
   useContext,
 } from "react";
 
+import style from './form.module.scss';
+
 type FormProps = ComponentPropsWithoutRef<typeof RadixForm.Root> & {
   handleSubmit: (_state: void, formData: FormData) => void,
   persist?: boolean
@@ -33,7 +35,12 @@ function useFormContext() {
   return context;
 }
 
-function SubmitSection({ children }: { children?: React.ReactNode }) {
+function SubmitSection({ 
+  children,
+  ...props
+}: {
+  children?: React.ReactNode
+} & React.ComponentPropsWithRef<'div'>) {
   const { pending } = useFormContext();
 
   if (!isValidElement(children)) {
@@ -42,19 +49,30 @@ function SubmitSection({ children }: { children?: React.ReactNode }) {
 
   const child = children as ReactElement<{ disabled: boolean }>;
 
-  return cloneElement(child, {
-    disabled: pending
-  });
+  return (
+    <div {...props}>
+      {cloneElement(child, {
+        disabled: pending
+      })}   
+    </div>
+  )
 }
 
-function InputSection({ children }: { children?: React.ReactNode }) {
+function InputSection({ 
+  children,
+  ...props
+}: {
+  children?: React.ReactNode
+} & React.ComponentPropsWithRef<'div'>) {
   if (!isValidElement(children)) {
     return <>{ children }</>;
   }
 
-  const child = children as ReactElement<{ name?: string }>;
-
-  return cloneElement(child);
+  return (
+    <div {...props}>
+      { children }      
+    </div>
+  );
 }
 
 export default function Form({ 
@@ -75,7 +93,8 @@ export default function Form({
 
   return (
     <FormContext.Provider value={{ state, action, pending }}>
-      <RadixForm.Root 
+      <RadixForm.Root
+        className={style['form']}
         onSubmit={persist ? submitHandler : undefined }
         action={action}
 

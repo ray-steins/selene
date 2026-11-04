@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { PrimaryButton } from '@/components/ui/button';
 import style from './home.module.scss';
 import Link from 'next/link';
-import { ROUTES } from '@/configs/app';
+import { ROUTES } from '@/constants/app';
 
 import { MoveRight } from 'lucide-react';
 

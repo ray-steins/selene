@@ -1,11 +1,10 @@
 @use '../../../../../styles/abstracts' as *;
 
 .form-wrapper {
-  @include limit-width(500px, 50dvw, 1600px);
-
-  height: 100%;
-
+  @include full-size;
   @include flex-column(var(--unit-16px));
+
+  width: 100vw;
 
   input, textarea {
     width: 100%;
@@ -17,37 +16,45 @@
   }
 }
 
-.selected-class-container {
-  @include flex-column(var(--unit-4px));
-
-  background-color: var(--color-background-container);
-
-  &__list {
+@layer overrides {
+  .selected-class-container {
     @include flex-column(var(--unit-4px));
-    
-    &__select-wrapper {
-      display: flex;
-      gap: var(--unit-4px);
 
-      &__select {
-        flex-grow: 1;
+    background-color: var(--color-background-container);
 
-        option {
-          color: var(--color-mute-partial);
+    &__list {
+      @include flex-column(var(--unit-4px));
+      
+      &__select-wrapper {
+        display: flex;
+        gap: var(--unit-8px);
+
+        &__select {
+          flex-grow: 1;
+
+          option {
+            color: var(--color-mute-partial);
+          }
+        }
+
+        &__remove-button {
+          aspect-ratio: 1;
+          height: 100%;
+          position: relative;
         }
       }
     }
-  }
 
-  &__add-btn {
-    border: var(--border-size-container) dashed var(--color-mute);
-    color: var(--color-mute);
+    &__add-btn {
+      border: var(--shape-border-size) dashed var(--color-mute);
+      color: var(--color-mute);
 
-    &:hover {
-      background: none;
+      &:hover {
+        background: none;
 
-      outline-color: var(--color-primary);
-      color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
     }
   }
 }

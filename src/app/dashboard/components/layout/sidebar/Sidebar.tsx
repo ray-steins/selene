@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { Class } from "@/generated/prisma/client";
 
-import { APP_NAVIGATION_ROUTES, ROUTES } from "@/configs/app";
+import { APP_NAVIGATION_ROUTES, ROUTES } from "@/constants/app";
 
 import CreateAssignmentModal from "../../ui/createAssignment/CreateAssignment";
 

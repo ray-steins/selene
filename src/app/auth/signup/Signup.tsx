@@ -8,7 +8,7 @@ import { SignupSchema } from "@/lib/schemas/auth/SignupSchema";
 
 import style from './signup.module.scss';
 import Link from "next/link";
-import { ROUTES } from "@/configs/app";
+import { ROUTES } from "@/constants/app";
 import { redirect } from 'next/navigation';
 
 function submitSection(pending: boolean) {

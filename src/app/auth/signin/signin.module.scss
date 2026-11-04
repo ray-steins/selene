@@ -18,7 +18,7 @@
       @include flex-column(var(--unit-32px));
 
       @include container;
-      @include container-drop-shadow;
+      box-shadow: var(--shape-ui-drop-shadow-medium);
 
       padding: var(--unit-48px);
 

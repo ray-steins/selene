@@ -85,9 +85,5 @@
 		&[data-swipe="end"] {
 			animation: swipeOut var(--transition-speed-quick) var(--transition-timing);
 		}
-
-		&__close {
-			@include close-button(var(--unit-12px));
-		}	
 	}	
 }

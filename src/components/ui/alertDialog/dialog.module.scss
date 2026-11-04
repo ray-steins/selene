@@ -4,9 +4,9 @@
   --dialog-overlay-padding: var(--unit-32px);
 
   --dialog-container-padding: var(--unit-24px);
-  --dialog-container-width: calc(35vw + 100px);
+  --dialog-container-min-width: calc(20vw + 200px);
+  --dialog-container-max-width: 500px;
   --dialog-container-min-height: 30vh;
-  --dialog-container-max-width: 800px;
   --dialog-container-max-height: 600px;
 
   --dialog-contents-gap: var(--unit-24px);
@@ -45,7 +45,8 @@
       position: relative;
       margin: auto;
 
-      width: var(--dialog-container-width);
+      width: max-content;
+      min-width: var(--dialog-container-min-width);
       max-width: var(--dialog-container-max-width);
 
       min-height: var(--dialog-container-min-height);
@@ -54,7 +55,7 @@
       &__contents {
         @include flex-column(var(--dialog-contents-gap));
         flex: 1;
-        min-height: 0;
+        min-height: 0;   
         
         &__details {
           @include flex-column(var(--dialog-details-container-gap));
@@ -85,9 +86,5 @@
         }   
       }
     }
-  }
-
-  .close-button {
-    @include close-button;
   }
 }

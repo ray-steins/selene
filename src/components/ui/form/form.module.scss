@@ -1,0 +1,21 @@
+@use '../../../styles/abstracts/index' as *;
+
+.form {
+  fieldset {
+    @include flex-column(var(--unit-16px));
+
+    padding: var(--unit-16px);
+
+    border: var(--shape-border-container);
+    border-radius: var(--shape-ui-border-radius);
+  }
+
+  legend {
+    @include horizontal-padding(var(--unit-8px));
+
+    font-size: var(--font-size-semi-sm);
+    font-weight: var(--font-weight-semi-medium);
+
+    color: var(--color-mute);
+  }
+}
