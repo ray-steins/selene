@@ -14,14 +14,14 @@ export async function verifyAssignmentStatus<T extends AssignmentWithClass>(assi
       completedAssignments: true
     }
   }))?.completedAssignments;
+  if (!userCompletedAssignments) return assignment;
 
-  if (userCompletedAssignments?.some(v => v.slug === assignment.slug)) {
+  if (userCompletedAssignments.some(v => v.slug === assignment.slug)) {
     return { ...assignment, status: 'COMPLETED' };
   }
   if (addDays(submissionDate, 1) < new Date() && assignment.status !== 'COMPLETED') {
     return { ...assignment, status: 'PASTDUE' };
   }
-
 
   return assignment;
 }

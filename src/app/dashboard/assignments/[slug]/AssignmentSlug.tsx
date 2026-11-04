@@ -44,7 +44,7 @@ function MarkCompleteButton({
     startTransition(async () => {
       applyOptimisticMark('mark');
       try {
-        markCompleteAssignmentForUser(currentUser?.id!, slug);
+        await markCompleteAssignmentForUser(slug);
 
         setIsCompleted(true);
       } catch (error) {
@@ -56,7 +56,7 @@ function MarkCompleteButton({
     startTransition(async () => {
       applyOptimisticMark('unmark');
       try {
-        unmarkCompleteAssignmentForUser(currentUser?.id!, slug);
+        await unmarkCompleteAssignmentForUser(slug);
 
         setIsCompleted(false);
       } catch (error) {

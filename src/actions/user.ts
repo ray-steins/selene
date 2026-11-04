@@ -1,9 +1,15 @@
 'use server'
 
+import { getCurrentUserFromServer } from "@/data/user";
 import { prisma } from "@/lib/prisma"
 
-export async function markCompleteAssignmentForUser(userId: string, slug: string) {
+export async function markCompleteAssignmentForUser(slug: string) {
   try {
+    const sessionedUser = await getCurrentUserFromServer();
+    if (!sessionedUser) throw new Error('No sessioned user');
+
+    const userId = sessionedUser.id;
+
     await prisma.user.update({ where: { id: userId },
       data: {
         completedAssignments: {
@@ -16,8 +22,13 @@ export async function markCompleteAssignmentForUser(userId: string, slug: string
   }
 }
 
-export async function unmarkCompleteAssignmentForUser(userId: string, slug: string) {
+export async function unmarkCompleteAssignmentForUser(slug: string) {
   try {
+    const sessionedUser = await getCurrentUserFromServer();
+    if (!sessionedUser) throw new Error('No sessioned user');
+
+    const userId = sessionedUser.id;
+
     await prisma.user.update({ where: { id: userId },
       data: {
         completedAssignments: {
