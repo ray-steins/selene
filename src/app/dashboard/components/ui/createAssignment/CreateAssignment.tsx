@@ -5,82 +5,73 @@ import type { Class } from "@/generated/prisma/client";
 import TextArea from "@/components/ui/textarea/Textarea";
 import Form from "@/components/ui/form/Form"
 
-import { BlankButton, GhostButton, PrimaryButton } from "@/components/ui/button";
+import { GhostButton, PrimaryButton } from "@/components/ui/button";
 import { Input } from "@/components/ui/input/Input";
 import Select, { GroupedSelectOption } from "@/components/ui/select/Select";
 
-import { assignmentPrefixGenerator } from "@/lib/prefixes";
-import { sortPrefixMapArray } from "@/lib/utils/stringUtils";
+import { sortPrefixMapArray } from "@/lib/utils/prefix";
 
-import { ToastData, useToastContext } from "@/components/ui/toast/Toast";
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
-import { TOAST_MESSAGES } from "@/constants/toast"
 import { DIALOG_CONFIG } from "@/constants/dialog";
 import { DialogData } from "@/types/Dialog";
 
 import style from './create-assignment.module.scss';
 import IconButton from "@/components/ui/button/special/icon";
+import { PrefixProvider, usePrefix } from "@/contexts/Prefix";
+import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 
 function ClassSelect({ 
   classes,
   selectedClasses,
   setSelectedClasses,
-  prefixes
 }: { 
   classes: Class[],
-  selectedClasses: Record<string, string>
-  setSelectedClasses: React.Dispatch<React.SetStateAction<Record<string, string>>> 
-  prefixes: Record<string, string>
+  selectedClasses: string[],
+  setSelectedClasses: React.Dispatch<React.SetStateAction<string[]>>
 }) {
+  const { fieldNames } = usePrefix();
   const classLimit = classes.length;
 
   const addClass = () => {
     if (Object.keys(selectedClasses).length >= classLimit) return;
-    const currentIndex = Object.keys(selectedClasses).length
 
-    setSelectedClasses(prev => ({ ...prev, [currentIndex]: undefined }));
-
-    console.log(selectedClasses);
+    setSelectedClasses(prev => [...prev, '']);
   }
 
-  const updateSelectedClasses = (key: number, value: string) => {
-    setSelectedClasses(prev => ({...prev, [key]: value}));
+  const updateSelectedClasses = (index: number, value: string) => {
+    setSelectedClasses(prev => prev.with(index, value));
   };
 
-  const removeClass = (key: number) => {
+  const removeClass = (index: number) => {
     if (Object.keys(selectedClasses).length <= 1) return;
 
-    setSelectedClasses(prev => {
-      const { [key]: _, ...rest } = prev;
-      return rest;
-  });
-  }
-
-  const ClassSelectData: GroupedSelectOption = {
-    'Classes': classes.map(v => { return {
-      value: v.id,
-      label: v.name,
-      disabled: Object.values(selectedClasses).includes(v.id)
-    }})
+    setSelectedClasses(prev => prev.toSpliced(index, 1));
   }
 
   return (
     <div className={style['selected-class-container']}>
       <div className={style['selected-class-container__list']}>
-        {Object.entries(selectedClasses).map(([key, value]) => {
-          const index = Number(key);
-          const prefix = prefixes[`classes${index}`];
+        {selectedClasses.map((value, index) => {
+          const classSelectData: GroupedSelectOption = {
+            Classes: classes.map(v => { return {
+              value: v.id,
+              label: v.name,
+              disabled: selectedClasses.some(
+                (selected, selectedIndex) => selectedIndex !== index && selected === v.id
+              )
+            }})
+          }
 
           return (
             <div
-              key={key}
+              key={index}
               className={style['selected-class-container__list__select-wrapper']}
             >
               <Select
-                name={`${prefix}classId`}
+                name={`${fieldNames.classes}${index}.classId`}
                 value={ value }
 
-                data={ ClassSelectData }
+                data={ classSelectData }
                 trigger={{
                   label: 'Class',
                   placeholder: 'Select a class...',
@@ -119,20 +110,11 @@ function CreateAssignmentForm({
 }: {
   classes: Class[],
 }) {
-  const [selectedClasses, setSelectedClasses] = useState<Record<string, string>>({});
-  const prefixes = assignmentPrefixGenerator(Object.keys(selectedClasses).length);
+  const [selectedClasses, setSelectedClasses] = useState<string[]>([]);
+  const { fieldNames } = usePrefix();
 
-  const { addToast } = useToastContext();
+  const { addSnackbar } = useSnackbarContext();
   const { closeDialog } = useDialogContext();
-
-  const toastSucess: ToastData = {
-    title: TOAST_MESSAGES.assignment.create.sucessful.title,
-    content: TOAST_MESSAGES.assignment.create.sucessful.description
-  }
-  const toastFail: ToastData = {
-    title: TOAST_MESSAGES.assignment.create.fail.title,
-    content: TOAST_MESSAGES.assignment.create.fail.description
-  }
 
   async function handleSubmit(_state: void, formData: FormData) {
     const entries = [...formData.entries()];
@@ -147,11 +129,11 @@ function CreateAssignmentForm({
     });
 
     if (res.ok) {
-      addToast(toastSucess);
+      addSnackbar({ text: 'Added assignment', state: 'success' });
 
       closeDialog();
     } else {
-      addToast(toastFail);
+      addSnackbar({ text: "Could not add assignment", state: 'error' });
     }
   }
 
@@ -165,21 +147,21 @@ function CreateAssignmentForm({
             <legend>Main Information</legend>
             <Input
               label='Title'
-              name={`${prefixes.main}title`}
+              name={`${fieldNames.main}title`}
             />
             <Input 
               label='Submission Date'
-              name={`${prefixes.main}submissionDate`}
+              name={`${fieldNames.main}submissionDate`}
               type='date'
             />
             <Input 
               label='Total Score'
-              name={`${prefixes.main}totalScore`}
+              name={`${fieldNames.main}totalScore`}
               type='number'
             />
             <TextArea 
               label='Description'
-              name={`${prefixes.main}description`}
+              name={`${fieldNames.main}description`}
             />
           </fieldset>
           <fieldset>
@@ -189,8 +171,6 @@ function CreateAssignmentForm({
               
               selectedClasses={selectedClasses}
               setSelectedClasses={setSelectedClasses}
-
-              prefixes={prefixes}
             />
           </fieldset>
         </Form.InputSection>
@@ -214,7 +194,11 @@ export default function CreateAssignmentModal({
   const dialogConfig = DIALOG_CONFIG.assignment.create;
   const dialogData: DialogData = {
     ...dialogConfig,
-    dialogContents: <CreateAssignmentForm classes={classes} /> 
+    dialogContents: (
+      <PrefixProvider>
+        <CreateAssignmentForm classes={ classes }/>
+      </PrefixProvider>
+    ) 
   }
 
   return (

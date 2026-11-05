@@ -1,64 +1,11 @@
-export type PrefixMap = {
-  [key: string]: Prefix
-}
-
-export type Prefix = {
-  prefix: string,
-  subprefixes?: PrefixMap
-}
-
-export function generateFieldNames(
-  map: PrefixMap,
-  parentKey = '',
-  parentPrefix = ''
-) {
-  const names: Record<string, string> = {};
-
-  for (const [k, v] of Object.entries(map)) {
-    const key = parentKey ? `${parentKey}${capitalize(k)}` : k;
-    const prefix = parentPrefix ? `${parentPrefix}${v.prefix}:` : `${v.prefix}:`;
-
-    names[key] = prefix;
-
-    if (v.subprefixes) {
-      const nested = generateFieldNames(v.subprefixes, key, prefix);
-      Object.assign(names, nested);
-    }
-  }
-
-  return names;
-}
-
-export function sortPrefixMapArray(array: [string, FormDataEntryValue][]) {
-  const t: Record<string, any> = {}
-
-  for (const v of array) {
-    let current: Record<string, any> = t;
-
-    const key = v[0]
-    const val = v[1]
-
-    const keyTree = key.split(':');
-    for (const k of keyTree) {
-      if (!current[k]) {
-        let value = {};
-        if (keyTree.indexOf(k) === keyTree.length - 1) value = val
-        current[k] = value;
-      }
-      current = current[k];
-    }
-  }
-
-  return t
-}
-
 export function capitalize(str: string) {
-  if (!str) return "";
+  if (!str) return '';
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 export function titleCase(str: string) {
-  if (!str) return "";
+  if (!str) return '';
+
   return str
   .toLowerCase()
   .split(' ')
@@ -67,7 +14,8 @@ export function titleCase(str: string) {
 }
 
 export function neutralizeString(str: string) {
-  if (!str) return "";
+  if (!str) return '';
+
   return str    
     .toLowerCase()
     .trim()
@@ -76,9 +24,18 @@ export function neutralizeString(str: string) {
     .replace(/-+/g, '-');
 }
 
+export function convertCamel(str: string, mode?: 'caps' | 'dash'): string {
+  if (!str) return '';
+  const split = str.replace(/[A-Z]/g, (match) => ` ${match}`);
+
+  if (!mode || mode === 'caps') return titleCase(split);
+  if (mode === 'dash') return neutralizeString(split);
+  return '';
+}
+
 export function intComma(str: string) {
-  if (!str) return "";
-  let arr = str.split("").reverse().filter(a => a !== ',');
+  if (!str) return '';
+  let arr = str.split('').reverse().filter(a => a !== ',');
   let i = -1
 
   for (const c of arr) {
@@ -103,3 +60,27 @@ export function flattenObject(obj: Record<string, any>, prefix?: string): Record
   }, {} as Record<string, any>);
 };
 
+export function calculateString(expression: string): number {
+  const parts = expression.trim().split(/\s+/);
+  if (parts.length !== 3) {
+    throw new Error('Invalid format. Use (x [ operator ] y)');
+  }
+
+  const [left, operator, right] = parts;
+  const a = Number(left);
+  const b = Number(right);
+
+  const operations: Record<string, (x: number, y: number) => number> = {
+    '+': (x, y) => x + y,
+    '-': (x, y) => x - y,
+    '*': (x, y) => x * y,
+    '/': (x, y) => x / y,
+  };
+
+  const fn = operations[operator];
+  if (!fn) {
+    throw new Error(`Unsupported operator: ${operator}`);
+  }
+
+  return fn(a, b);
+}

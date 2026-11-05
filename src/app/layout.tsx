@@ -17,8 +17,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Tousho",
-  description: "A default starter template generator by [ Ray Steins ]",
+  title: "Selene",
+  description: "An assignment tracker web application",
 };
 
 export default function RootLayout({

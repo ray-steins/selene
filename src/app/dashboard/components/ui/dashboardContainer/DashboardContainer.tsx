@@ -2,7 +2,7 @@ import { LucideIcon } from 'lucide-react';
 import style from './dashboard-container.module.scss';
 
 type DashboardContainerProps = {
-  title?: string
+  title?: React.ReactNode
 } & React.ComponentProps<'div'>
 
 export default function DashboardContainer({

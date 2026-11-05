@@ -1,12 +1,17 @@
 'use client';
 
-import { DashboardMinorContainer } from "../../ui/dashboardContainer/DashboardContainer";
+import DashboardContainer, { DashboardMinorContainer } from "../../ui/dashboardContainer/DashboardContainer";
 
 import { AssignmentWithClass, filterAssignmentOnDue, filterAssignmentOnStatus } from "@/lib/assignments";
 
 import style from './assignment.module.scss';
 import { AssignmentStatus } from "@/generated/prisma";
 import { AssignmentStatusMap } from "@/constants/assignments";
+import AssignmentList from "../../ui/assignmentList/assignmentList";
+import { convertCamel } from "@/lib/utils/stringUtils";
+import { TabProps } from "@/types/Tab";
+import { Tab } from "@/components/containers/tab/Tab";
+import { WholeButtons } from "@/components/containers/tab/styles/tabStyles";
 
 function AssignmentStatusCount({
   assignments,
@@ -63,6 +68,19 @@ export default function DashboardAssignments({
     month: filterAssignmentOnDue(sortedAssignments, 'month'),
   }
 
+  const UpcomingAssignmentsTabs: TabProps = {
+    label: 'Upcoming assignments',
+    tabs: Object.entries(filteredAssignmentsOnDate).map(([k, assignments]) => {
+      const tabName = convertCamel(k);
+      
+      return {
+        name: tabName,
+        component: <AssignmentList assignments={assignments}/>
+      }
+    }),
+    styles: WholeButtons
+  }
+
   return (
     <div className={style['assignment-lists-wrapper']}>
       <div className={`${style['assignment-lists-wrapper__main']} ${style['section']}`}>
@@ -77,6 +95,25 @@ export default function DashboardAssignments({
               />
             )
           })}                   
+        </section>
+        <section className={style['assignment-lists-wrapper__main__body']}>
+          <div className={style['assignment-lists-wrapper__main__body__minor-grids']}>
+            <div className={style['assignment-lists-wrapper__main__body__minor-grids__head']}>
+              <DashboardMinorContainer title='Assignments chart'>
+
+              </DashboardMinorContainer>
+              <DashboardMinorContainer title='Assignment'>
+
+              </DashboardMinorContainer>
+            </div>
+            <DashboardMinorContainer 
+              title='Assignments graph'
+              className={style['assignment-lists-wrapper__main__body__minor-grids__foot']} 
+            />
+          </div>
+          <DashboardContainer title='Upcoming assignments'>
+            <Tab data={UpcomingAssignmentsTabs}/>
+          </DashboardContainer>
         </section>
       </div>
     </div>

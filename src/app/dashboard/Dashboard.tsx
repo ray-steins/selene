@@ -9,6 +9,7 @@ import DashboardAssignments from "./components/tabs/assignment/Assignment";
 import DashboardClasses from "./components/tabs/classes/Classes";
 
 import style from './dashboard.module.scss';
+import { WholeButtons } from "@/components/containers/tab/styles/tabStyles";
 
 export default function DashboardPageClient({ assignments }: { assignments: AssignmentWithClass[] }) {
   const DashboardTabs: TabProps = {
@@ -23,11 +24,7 @@ export default function DashboardPageClient({ assignments }: { assignments: Assi
         component: <DashboardClasses />
       }
     ],
-    styles: {
-      list: style['dashboard-tab-list'],
-      root: style['dashboard-tab-container'],
-      trigger: style['dashboard-tab-trigger']
-    }
+    styles: WholeButtons
   }
 
   return (

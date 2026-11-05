@@ -2,12 +2,14 @@
 
 .form {
   fieldset {
+    @include vertical-padding(var(--unit-8px));
+    @include horizontal-padding(var(--unit-24px));
     @include flex-column(var(--unit-16px));
 
-    padding: var(--unit-16px);
+    border: none;
+    border-top: var(--shape-border-container);
 
-    border: var(--shape-border-container);
-    border-radius: var(--shape-ui-border-radius-small);
+    margin-bottom: var(--unit-16px);
   }
 
   legend {
@@ -17,5 +19,7 @@
     font-weight: var(--font-weight-semi-medium);
 
     color: var(--color-mute);
+
+    margin: 0 auto;
   }
 }

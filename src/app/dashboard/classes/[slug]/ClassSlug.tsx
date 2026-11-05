@@ -2,7 +2,6 @@
 
 import { notFound } from "next/navigation";
 import { ClassComplete } from "./page";
-import { AssignmentDisplay } from "../../components/ui/AssignmentDisplay/AssignmentDisplay";
 import { DashboardPercentageContainer } from "../../components/ui/dashboardContainer/DashboardContainer";
 
 import style from './class-info.module.scss';
@@ -32,11 +31,6 @@ export default function ClassSlugClient({
           />
         </section>
         <section className={style['class-info-wrapper__assignment-section__lower']}>
-          <AssignmentDisplay 
-            assignments={data.assignments ?? []}
-            title="Assignments"
-            showStatus
-          />
         </section>
       </section>
     </div>
