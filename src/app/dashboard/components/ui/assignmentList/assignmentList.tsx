@@ -2,12 +2,29 @@
 
 import { Assignment } from '@/generated/prisma';
 import style from './assignment-list.module.scss';
+import TableAssignmentList from './displayType/table/table';
+import { JSX } from 'react';
+import BlockAssignmentList from './displayType/block/block';
+import { AssignmentWithClass } from '@/lib/assignments';
+
+type AssignmentListDisplayTypes = 'table' | 'block';
+
+const AssignmentListDisplayComponents: Record<AssignmentListDisplayTypes, 
+  ({ assignments }: { assignments: AssignmentWithClass[] }) => JSX.Element
+> = {
+  table: TableAssignmentList,
+  block: BlockAssignmentList
+}
 
 export default function AssignmentList({
-  assignments
+  assignments,
+  type = 'table',
 }: {
-  assignments: Assignment[]
+  assignments: AssignmentWithClass[]
+  type?: AssignmentListDisplayTypes
 }) {
+  const Component = AssignmentListDisplayComponents[type];
+
   return (
     <div className={style['container']}>
       {!assignments || assignments.length === 0 ? 
@@ -18,15 +35,7 @@ export default function AssignmentList({
         ) 
       : 
         (
-          <ol>
-            {assignments.map(v => {
-              return (
-                <li key={v.id}>
-                  {v.title}
-                </li>
-              )
-            })}
-          </ol>
+          <Component assignments={assignments}/>
         )
       }
     </div>
