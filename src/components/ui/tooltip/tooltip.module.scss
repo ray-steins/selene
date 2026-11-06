@@ -18,6 +18,8 @@
 		color: var(--color-foreground);
 		font-size: var(--tooltip-font-size);
 
+		box-shadow: var(--shape-ui-drop-shadow-high);
+
 		will-change: transform, opacity;
 		&[data-state="delayed-open"][data-side="top"] {
 			animation-name: slideDownAndFade;

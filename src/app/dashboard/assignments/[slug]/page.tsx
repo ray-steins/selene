@@ -8,9 +8,10 @@ export default async function AssignmentSlug({
   params: Promise<{ slug: string }>
 }) {
   const user = await getCurrentUserFromServer();
+  if (!user) return <h1>No user</h1>
 
   const slug = (await params).slug;
-  const data = await getAssignmentBySlug(slug, user?.id);
+  const data = await getAssignmentBySlug(slug, user.id);
 
   return (
     <>

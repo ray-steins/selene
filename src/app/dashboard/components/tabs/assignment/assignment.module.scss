@@ -63,6 +63,14 @@
           grid-auto-rows: 1fr;
 
           gap: var(--gap-dashboard-containers);
+
+          & > div {
+            gap: 0;
+          }
+        }
+
+        &__foot {
+          gap: 0;
         }
       }
 
@@ -82,4 +90,9 @@
 
   font-size: var(--font-size-regular);
   color: var(--color-mute-half);
+}
+
+.assignment-graph,
+.assignment-chart {
+  @include full-size;
 }

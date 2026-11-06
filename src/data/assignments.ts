@@ -64,23 +64,24 @@ export async function getAssignmentBySlug(slug: string, userId?: string) {
   const assignment = await prisma.assignment.findUnique(
     { where: { slug },
     include: {
-      classes: true,
-      usersCompleted: {
-        include: { completedAssignments: {
-          select: { slug: true }
-        } }
+      classes: {
+        include: {
+          users: {
+            select: { id: true, completedAssignments: true }
+          }
+        }
       }
     }
   });
-
   if (!assignment) return null;
 
   if (userId) {
-    const user = assignment.usersCompleted.find(v => v.id === userId);
+    const users = assignment.classes.flatMap(v => v.users.map(v => v));
+    const user = users.find(v => v.id === userId);
+    
     if (!user) return;
 
     const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.slug));
-
 
     return verifyAssignmentStatus(assignment, completedAssignmentSlugs);
   }

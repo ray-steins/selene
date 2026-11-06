@@ -6,6 +6,8 @@ import { AssignmentWithClass } from '@/lib/assignments';
 import { fixDate } from '@/lib/utils/dateUtils';
 import Link from 'next/link';
 import { ROUTES } from '@/constants/app';
+import { titleCase } from '@/lib/utils/stringUtils';
+import { AssignmentTooltip } from '../../../assignmentTooltip/assignmentTooltip';
 
 export default function TableAssignmentList({
   assignments
@@ -15,7 +17,8 @@ export default function TableAssignmentList({
   const AssignmentDetails = {
     title: 'Title',
     class: 'Class',
-    submissionDate: 'Submission Date',
+    submissionDate: 'Due Date',
+    status: 'Status'
   } satisfies Record<keyof AssignmentWithClass & { class: string }, string>;
 
   return (
@@ -28,7 +31,7 @@ export default function TableAssignmentList({
             <th className={style['index']}>#</th>
             {Object.values(AssignmentDetails).map((v, i) => {
               return (
-                <th key={`${i}`}>
+                <th key={`${i}`} className={style['main-data']}>
                   { v }
                 </th>
               )
@@ -42,13 +45,14 @@ export default function TableAssignmentList({
             const parsedData: Record<keyof typeof AssignmentDetails, string> = {
               title: data.title,
               class: parsedClass,
-              submissionDate: fixDate(data.submissionDate)
+              submissionDate: fixDate(data.submissionDate),
+              status: data.status
             }
 
             return (
               <Tooltip
                 key={`${data.slug}`}
-                text='Test'
+                text={<AssignmentTooltip data={data} />}
               >
                 <tr className={style['table__body__row']}>
                   <td className={style['table__body__row__link-wrapper']}>
@@ -63,12 +67,8 @@ export default function TableAssignmentList({
                     const value = parsedData[v as keyof typeof AssignmentDetails];
 
                     return (
-                      <td 
-                        key={`${v}-${i}`}
-
-                        className={style['tabe__body__row__main-data']}
-                      >
-                        { value }
+                      <td key={`${v}-${i}`}>
+                        { titleCase(value) }
                       </td>
                     )
                   })}

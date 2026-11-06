@@ -13,6 +13,9 @@
     padding: var(--unit-8px);
     white-space: normal;
     text-wrap: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   tr {
@@ -29,9 +32,15 @@
 
     z-index: 1;
   }
-
+  
   .index {
     width: 4%;
+  }
+
+  .main-data {
+    @include horizontal-padding(var(--unit-8px));
+
+    width: 30%;
   }
 
   &__body {
@@ -40,10 +49,6 @@
       @include overlay-hover-press;
 
       border-radius: var(--shape-ui-border-radius-medium);
-
-      &__main-data {
-        width: 32%;
-      }
 
       &__link-wrapper {
         @include all-pos-zero;

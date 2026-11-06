@@ -13,6 +13,10 @@
 
 @layer components {
   .tab-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
     .tab-trigger-list {
       display: flex;
       gap: var(--tab-trigger-list-gap);
@@ -46,8 +50,10 @@
     }
 
     .tab-content {
-      height: 100%;
-      overflow: scroll;
+      flex: 1;
+      min-height: 0;
+      height: auto;
+      overflow: auto;
     }
   }
 }

@@ -25,6 +25,8 @@
   .dashboard-container {
     @include flex-column(var(--unit-8px));
     @include container;
+
+    min-height: 0;
     
     border: none;
 
@@ -36,6 +38,8 @@
     &--minor {
       @include flex-column(var(--unit-28px));
       @include container;
+
+      min-height: 0;
 
       border: none;
 

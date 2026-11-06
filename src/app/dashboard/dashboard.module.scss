@@ -3,6 +3,8 @@
 // Dashboard wrapper
 @layer overrides {
   .dashboard-wrapper {
+    @include animate(slideUpAndFade);
+
     min-height: 0;
     min-width: 0;
 

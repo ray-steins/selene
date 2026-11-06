@@ -6,7 +6,6 @@ export type AssignmentWithClass = ({
     classes: Class[]
 } & Assignment);
 
-export type AssignmentStatusFilterMode = 'recent' | 'past-due' | 'completed';
 export type AssignmentDueFilterMode = 'day' | 'tomorrow' | 'week' | 'month';
 
 export const AssignmentTypes: AssignmentType[] = ['HOMEWORK', 'PERFORMANCETASK'];
@@ -20,19 +19,6 @@ export const AssignmentStatusColors: Record<AssignmentStatus, string> = {
 export const AssignmentMappedTypes: Record<AssignmentType, string> = {
   HOMEWORK: 'Homework',
   PERFORMANCETASK: 'Performance Task',
-}
-
-export function filterAssignmentOnStatus(
-  assignments: AssignmentWithClass[], 
-  mode: AssignmentStatusFilterMode
-) {
-  const modeToStatus: Record<AssignmentStatusFilterMode, AssignmentStatus> = {
-    recent: 'PENDING',
-    "past-due": 'PASTDUE',
-    completed: 'COMPLETED'
-  }
-
-  return assignments.filter(v => v.status === modeToStatus[mode]);
 }
 
 export function filterAssignmentOnDue(

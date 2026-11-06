@@ -19,9 +19,13 @@
 
 .body-tab {
   @include vertical-padding(var(--unit-28px));
-  @include horizontal-padding(var(--unit-48px));
-  
-  border-top: var(--border-size-container) solid var(--color-border);
+  @include horizontal-padding(var(--unit-32px));
+
+  border: var(--shape-border-container);
+  border-radius: var(--shape-ui-border-radius-medium);
+  border-top-left-radius: 0;
+
+  height: 100%
 }
 
 .assignment-info {
@@ -29,8 +33,9 @@
   @include flex-column(var(--unit-24px));
 
   padding: 0;
-
   height: 100%;
+
+  overflow: hidden;
 
   &__head {
     @include vertical-padding(var(--unit-32px));
@@ -70,28 +75,31 @@
 
   &__body {
     @include full-size;
+    @include horizontal-padding(var(--unit-16px));
+    
+    padding-bottom: var(--unit-16px);
+
+    min-height: 0;
   }
 }
 
 @layer overrides {
   .body-navigation-list {
-    padding-left: var(--unit-16px);
-
     &__triggers {
       @include horizontal-padding(var(--unit-28px));
       @include vertical-padding(var(--unit-8px));
 
-      --borde-radius: 16px;
+      --border-radius: 16px;
 
-      border: var(--border-size-container) solid transparent;
+      border: var(--shape-border-size) solid transparent;
 
-      border-top-left-radius: var(--borde-radius);
-      border-top-right-radius: var(--borde-radius);
+      border-top-left-radius: var(--border-radius);
+      border-top-right-radius: var(--border-radius);
 
       z-index: 2;
 
       &[aria-selected='true'] {
-        background-color: var(--color-background);
+        background-color: var(--color-background-container);
 
         border-color: var(--color-border);
         border-bottom-color: transparent;
@@ -104,6 +112,10 @@
 
 .sub-information {
   @include flex-column(var(--unit-32px));
+
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
 
   &__container {
     &__data {
