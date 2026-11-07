@@ -8,6 +8,7 @@ import { DropdownConfig } from "@/types/Dropdown";
 
 import style from './assignmentDropdown.module.scss';
 import Tooltip from "@/components/ui/tooltip/tooltip";
+import IconButton from "@/components/ui/button/special/icon";
 
 function AssignmentEditOption({
   icon,
@@ -44,15 +45,14 @@ export default function AssignmentEditDropdown() {
   return (
     <>
       <Dropdown config={AssignmentOptions}>
-        <Tooltip text='Options'>
-          <Dropdown.Trigger>
-            <BlankButton 
-              className={style['edit-button']}
-            >
-              <Ellipsis />
-            </BlankButton>
-          </Dropdown.Trigger>
-        </Tooltip>
+        <Dropdown.Trigger>
+          <IconButton 
+            className={style['edit-button']}
+
+            tooltip='Options'
+            icon={Ellipsis}
+          />
+        </Dropdown.Trigger>
       </Dropdown>
     </>
   )

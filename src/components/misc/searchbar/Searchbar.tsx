@@ -1,5 +1,6 @@
 'use client';
 
+import { Search } from 'lucide-react';
 import style from './searchbar.module.scss';
 
 import { Input } from '@/components/ui/input/Input';
@@ -24,8 +25,9 @@ export default function SearchBar({
       className={`${className} ${style['search-bar-wrapper']}`}
       {...props}
     >
+      <Search className={style['search-bar-wrapper__icon']} />
       <Input 
-        className={style['search-bar-wrapper__bar']}
+        className={style['search-bar-wrapper__input']}
         placeholder='Search...'
 
         value={searchValue}

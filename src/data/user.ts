@@ -37,6 +37,18 @@ export async function getUserClasses(userId: string) {
   })));
 }
 
+export async function getUserAssignments(userId: string, sort: 'asc' | 'desc' = 'desc') {
+  const userClasses = await getUserClasses(userId);
+  if (!userClasses) return null;
+
+  const assignments = userClasses.flatMap(({ assignments }) => assignments);
+  return assignments.toSorted((a, b) =>
+    sort === 'asc'
+      ? a.submissionDate.getTime() - b.submissionDate.getTime()
+      : b.submissionDate.getTime() - a.submissionDate.getTime()
+  );
+}
+
 export async function getCurrentUserFromServer() {
   const session = await auth.api.getSession({
     headers: await headers(),

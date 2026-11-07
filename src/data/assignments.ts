@@ -32,7 +32,8 @@ export type AssignmentType = Prisma.AssignmentGetPayload<{ select: typeof defaul
 
 export async function getAssignments<T extends Prisma.AssignmentSelect>(select?: T) {
   return await prisma.assignment.findMany({
-    select: select ?? defaultAssignmentSelect
+    select: select ?? defaultAssignmentSelect,
+    orderBy: { submissionDate: 'asc' }
   });
 }
 
@@ -43,14 +44,14 @@ export async function getPaginatedAssignments(
   assignments: Assignment[],
   nextCursor: string | null
 }> {
-  const query: Prisma.AssignmentFindManyArgs = {
+  const paginatedAssignmentQuery: Prisma.AssignmentFindManyArgs = {
     take: limit,
     orderBy: { submissionDate: 'asc' },
     cursor: { id: cursor },
     skip: 1
   }
 
-  const paginatedAssignments = await prisma.assignment.findMany(query);
+  const paginatedAssignments = await prisma.assignment.findMany(paginatedAssignmentQuery);
 
   const nextCursor = paginatedAssignments.length === limit ? paginatedAssignments[paginatedAssignments.length - 1].id : null;
 

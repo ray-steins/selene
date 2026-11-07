@@ -8,32 +8,34 @@ import { BlankButton, GhostButton } from "..";
 
 import style from './button-icon.module.scss';
 
+type IconButtonHoverBehaviors = 'circle' | 'opacity'
+
 export default function IconButton({
   icon,
   tooltip,
   ref,
   className,
+  hover = 'circle',
   ...props
 }: {
   icon: LucideIcon,
-  tooltip?: React.ReactNode
+  tooltip?: React.ReactNode,
+  hover?: IconButtonHoverBehaviors
 } & React.ComponentProps<'button'> ) {
-  const Wrapper = tooltip ? Tooltip : Fragment;
   const Icon = icon;
 
-  return (
-    <Wrapper text={tooltip}>
-      <BlankButton 
-        className={`
-          ${className}
-          ${style['icon-button']}  
-        `}
+  const button = (
+    <BlankButton
+      className={`
+        ${className}
+        ${style[`icon-button--${hover}`]}
+      `}
+      ref={ref}
+      {...props}
+    >
+      <Icon />
+    </BlankButton>
+  );
 
-        ref={ref}
-        {...props}
-      >
-        <Icon />
-      </BlankButton>
-    </Wrapper>
-  )
+  return tooltip ? <Tooltip text={tooltip}>{button}</Tooltip> : <Fragment>{button}</Fragment>;
 }

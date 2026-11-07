@@ -11,6 +11,7 @@
 @layer components {
   .wrapper {
     @include flex-column(var(--input-item-gap));
+    flex: 1;
     
     * {
       @include transition;

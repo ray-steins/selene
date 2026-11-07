@@ -18,6 +18,7 @@ import { neutralizeString } from "@/lib/utils/stringUtils";
 import { TabProps } from "@/types/Tab";
 import { Tab } from "@/components/containers/tab/Tab";
 import { Separator } from "radix-ui";
+import AssignmentList from "../../components/ui/assignmentList/assignmentList";
 
 function MarkCompleteButton({
   slug,
@@ -123,7 +124,7 @@ function Similar() {
   return (
     <div className={`${style['similar']} ${style['body-tab']}`}>
       <div>
-
+        <h3>Assignments from the same class</h3>
       </div>
     </div>
   )

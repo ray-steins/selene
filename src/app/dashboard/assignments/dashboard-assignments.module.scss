@@ -1,0 +1,39 @@
+@use '../../../styles/abstracts' as *;
+
+@layer overrides {
+  .main {
+    @include flex-column(var(--unit-16px));
+
+    min-height: 0;
+    height: 100%;
+
+    &__header {
+      display: flex;
+      align-items: center;
+      gap: var(--unit-8px);
+
+      &__filters {
+        display: flex;
+        gap: var(--unit-8px);
+
+        width: 100%;
+
+        &__actions {
+          display: flex;
+          gap: var(--unit-8px);
+
+          align-items: center;
+
+          &__button {
+            position: relative;
+          }          
+        }
+      }
+    }
+
+    &__body {
+      min-height: 0;
+      flex: 1;
+    }
+  }
+}

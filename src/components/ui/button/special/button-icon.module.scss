@@ -2,6 +2,12 @@
 
 @layer components {
   .icon-button {
-    @include icon-button;
+    &--circle {
+      @include icon-button;      
+    }
+
+    &--opacity {
+      @include icon-button('opacity');
+    }
   }
 }
