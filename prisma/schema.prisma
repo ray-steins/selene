@@ -31,6 +31,7 @@ model User {
   accounts Account[]
 
   completedAssignments Assignment[]
+  permissions          Permission[]
 
   classes Class[]
 
@@ -90,8 +91,17 @@ model Class {
 
   users       User[]
   assignments Assignment[]
+  permissions Permission[]
 
   @@map("class")
+}
+
+model Permission {
+  id   String @id @default(uuid())
+  name String @unique
+
+  classes Class[]
+  users   User[]
 }
 
 model Assignment {
@@ -107,8 +117,8 @@ model Assignment {
   status AssignmentStatus @default(PENDING)
   type   AssignmentType   @default(HOMEWORK)
 
-  classes          Class[]
-  usersCompleted   User[]
+  classes        Class[]
+  usersCompleted User[]
 
   @@map("assignments")
 }
