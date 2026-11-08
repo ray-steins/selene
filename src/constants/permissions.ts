@@ -8,4 +8,4 @@ export const ClassPermissions = {
   materials: {
     class: ['assignments']
   }
-} satisfies PermissionsMap;
+} as PermissionsMap;

@@ -21,9 +21,8 @@
   @include vertical-padding(var(--unit-28px));
   @include horizontal-padding(var(--unit-32px));
 
-  border: var(--shape-border-container);
+  border-top: var(--shape-border-container);
   border-radius: var(--shape-ui-border-radius-medium);
-  border-top-left-radius: 0;
 
   height: 100%
 }
@@ -70,15 +69,11 @@
 
     &__options {
       display: flex;
-      justify-content: center;
     }
   }
 
   &__body {
     @include full-size;
-    @include horizontal-padding(var(--unit-16px));
-    
-    padding-bottom: var(--unit-16px);
 
     min-height: 0;
   }
@@ -86,6 +81,8 @@
 
 @layer overrides {
   .body-navigation-list {
+    padding-left: var(--unit-48px);
+
     &__triggers {
       @include horizontal-padding(var(--unit-28px));
       @include vertical-padding(var(--unit-8px));

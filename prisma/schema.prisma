@@ -18,6 +18,11 @@ enum AssignmentType {
   HOMEWORK        @map("homework")
 }
 
+enum GlobalRoles {
+  ADMIN @map("admin")
+  USER  @map("user")
+}
+
 model User {
   id            String   @id @default(uuid())
   name          String
@@ -31,9 +36,12 @@ model User {
   accounts Account[]
 
   completedAssignments Assignment[]
-  permissions          Permission[]
 
-  classes Class[]
+  classes          Class[]
+  ClassPermissions ClassPermission[]
+  classRoles       ClassRole[]
+
+  role GlobalRoles @default(USER)
 
   @@unique([email])
   @@map("user")
@@ -89,19 +97,36 @@ model Class {
   name String
   slug String @unique
 
-  users       User[]
-  assignments Assignment[]
-  permissions Permission[]
+  users            User[]
+  assignments      Assignment[]
+  classPermissions ClassPermission[]
+  classRoles       ClassRole[]
 
   @@map("class")
 }
 
-model Permission {
+model ClassPermission {
   id   String @id @default(uuid())
   name String @unique
 
   classes Class[]
   users   User[]
+  roles   ClassRole[]
+
+  @@map("class_permission")
+}
+
+model ClassRole {
+  id   String @id @default(uuid())
+  name String
+
+  permissions ClassPermission[]
+  class       Class?            @relation(fields: [classId], references: [id], onDelete: Cascade)
+  classId     String?
+  users       User[]
+
+  @@unique([name, classId])
+  @@map("class_role")
 }
 
 model Assignment {

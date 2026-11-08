@@ -39,6 +39,7 @@
     &__container {
       @include container;
       @include flex-column;
+      @include animate(pop);
 
       padding: var(--dialog-container-padding);
 

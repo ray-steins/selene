@@ -2,12 +2,13 @@
 
 .edit-button {
   width: fit-content;
+  height: fit-content;
+
+  position: relative;
 }
 
 .assignment-edit-option {
   display: flex;
 
   gap: var(--unit-12px);
-
-  align-items: center;
 }

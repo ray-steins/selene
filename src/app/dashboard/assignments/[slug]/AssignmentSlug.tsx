@@ -29,9 +29,6 @@ function MarkCompleteButton({
   isCompleted: boolean,
   setIsCompleted: React.Dispatch<React.SetStateAction<boolean>>
 }) {
-  const user = useContext(UserContext);
-  const currentUser = user?.user
-
   const [optimisticMark, applyOptimisticMark] = useOptimistic(isCompleted,
     (state, action: 'mark' | 'unmark') => {
       if (action === 'mark') return true;
@@ -120,16 +117,6 @@ function SubInformation({
   )
 }
 
-function Similar() {
-  return (
-    <div className={`${style['similar']} ${style['body-tab']}`}>
-      <div>
-        <h3>Assignments from the same class</h3>
-      </div>
-    </div>
-  )
-}
-
 export default function AssignmentSlugClient({ data }: { data: AssignmentComplete }) {
   if (!data) notFound();
   
@@ -147,10 +134,6 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
       {
         name: 'Information',
         component: <SubInformation data={{...data}}/>
-      },
-      {
-        name: 'Similar',
-        component: <Similar />
       }
     ],
     styles: {
@@ -201,7 +184,7 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
           </div>
         </div>
         <div className={style['assignment-info__head__options']}>
-          <AssignmentEditDropdown />
+          <AssignmentEditDropdown id={data.id} />
         </div>
       </div>
       <div className={style['assignment-info__body']}>        

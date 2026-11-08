@@ -80,7 +80,15 @@ export default function AlertDialog({
                       <BlankButton>{ data.cancelText || 'Cancel' } </BlankButton>
                     </RadixAlertDialog.Cancel>
                     <RadixAlertDialog.Action asChild>
-                      <PrimaryButton onClick={data.action}>{ data.actionText || 'Confirm' }</PrimaryButton>
+                      <PrimaryButton 
+                        onClick={data.action}
+                        style={{
+                          backgroundColor: 'var(--color-semantic-danger)',
+                          color: 'var(--color-foreground-inverse)'
+                        }}
+                      >
+                        { data.actionText || 'Confirm' }
+                      </PrimaryButton>
                     </RadixAlertDialog.Action>
                   </div>
                 </div>

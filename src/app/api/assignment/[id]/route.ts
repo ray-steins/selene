@@ -43,7 +43,25 @@ export default async function POST(req: Request, context: Context) {
      });
 
     return NextResponse.json(
-      { message: 'Assignment sucessfuly updated.' },
+      { message: 'Assignment successfuly updated.' },
+      { status: 204 }
+    )
+  } catch (error) {
+    return NextResponse.json(
+      { message: 'Internal server error occured.' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function DELETE(req: Request, context: Context) {
+  const { id } = await context.params;
+
+  try {
+    await prisma.assignment.delete({ where: { id } });
+
+    return NextResponse.json(
+      { message: 'Assignment successfuly deleted.' },
       { status: 204 }
     )
   } catch (error) {

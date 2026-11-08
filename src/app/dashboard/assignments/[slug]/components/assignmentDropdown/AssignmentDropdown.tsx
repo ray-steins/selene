@@ -1,14 +1,14 @@
 'use client';
 
 import Dropdown from "@/components/ui/dropdown/dropdown";
-import { BlankButton } from "@/components/ui/button";
 import { Pencil, Trash, Ellipsis, LucideIcon } from 'lucide-react';
 
 import { DropdownConfig } from "@/types/Dropdown";
 
 import style from './assignmentDropdown.module.scss';
-import Tooltip from "@/components/ui/tooltip/tooltip";
 import IconButton from "@/components/ui/button/special/icon";
+import { useAlertDialogContext } from "@/components/ui/alertDialog/AlertDialog";
+import { ALERT_DIALOG_CONFIG } from "@/constants/dialog";
 
 function AssignmentEditOption({
   icon,
@@ -27,21 +27,32 @@ function AssignmentEditOption({
   )
 }
 
-const AssignmentOptions: DropdownConfig = {
-  edit: {
-    label: <AssignmentEditOption icon={Pencil} label='Edit'/>,
-    action: () => console.log('Assignment Edit'),
-  },
-  delete: {
-    label: <AssignmentEditOption icon={Trash} label='Delete'/>,
-    action: () => console.log('Assignment Deleted'),
-    props: {
-      style: { color: 'red' }
+export default function AssignmentEditDropdown({ id }: { id: string }) {
+  const { openAlert } = useAlertDialogContext();
+
+  const handleDelete = (id: string) => {
+    console.log('Deleting', id);
+  }
+
+  const AssignmentOptions: DropdownConfig = {
+    edit: {
+      label: <AssignmentEditOption icon={Pencil} label='Edit'/>,
+      action: () => console.log('Assignment Edit'),
+    },
+    delete: {
+      label: <AssignmentEditOption icon={Trash} label='Delete'/>,
+      action: () => {
+        openAlert({
+          ...ALERT_DIALOG_CONFIG.assignment.delete,
+          action: () => handleDelete(id)
+        })
+      },
+      props: {
+        style: { color: 'red' }
+      }
     }
   }
-}
 
-export default function AssignmentEditDropdown() {
   return (
     <>
       <Dropdown config={AssignmentOptions}>

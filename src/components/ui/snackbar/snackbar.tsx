@@ -44,7 +44,7 @@ const SnackbarStateIcons: Record<Exclude<SnackbarStates, 'neutral'>, LucideIcon>
   error: CircleAlert
 }
 const SnackbarStateAccents: Record<Exclude<SnackbarStates, 'neutral'>, string> = {
-  success: 'var(--color-semantic-sucess)',
+  success: 'var(--color-semantic-success)',
   warning: 'var(--color-semantic-warning)',
   error: 'var(--color-semantic-danger)'
 }

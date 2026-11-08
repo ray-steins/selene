@@ -10,6 +10,10 @@ import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
 import Dialog, { DialogProvider } from "@/components/ui/dialog/Dialog";
 import Snackbar, { SnackbarProvider } from "@/components/ui/snackbar/snackbar";
+import { mapRolePermissions } from "@/lib/roles";
+import { ClassRolePermissions } from "@/constants/roles";
+import { mapPermissions } from "@/lib/permissions";
+import { ClassPermissions } from "@/constants/permissions";
 
 const inter = Inter({
   variable: "--font-inter",
