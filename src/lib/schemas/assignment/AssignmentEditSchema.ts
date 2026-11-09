@@ -1,3 +1,3 @@
-import { AssignmentSchema } from "../WorksShema"
+import { AssignmentCreateSchema } from "../WorksShema"
 
-export const AssignmentEditShema = AssignmentSchema.partial();
+export const AssignmentEditShema = AssignmentCreateSchema.partial();

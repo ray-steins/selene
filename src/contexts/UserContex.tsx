@@ -24,5 +24,5 @@ export function UserProvider({
 
   const value = useMemo(() => ({ user, setUser }), [user]);
 
-  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
+  return <UserContext.Provider value={value}>{ children }</UserContext.Provider>;
 }

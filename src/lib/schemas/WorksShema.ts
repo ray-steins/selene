@@ -3,25 +3,22 @@ import { ASSIGNMENT_REQUIREMENTS } from "../errors/assignment/requirements";
 import { ASSIGNMENT_ERROR_MESSAGES } from "../errors/assignment/errorMessages";
 import { AssignmentTypes } from "../assignments";
 
-const assignmentTitleReq = ASSIGNMENT_REQUIREMENTS.title;
-const assignmentDescriptionReq = ASSIGNMENT_REQUIREMENTS.description;
+const requirements = ASSIGNMENT_REQUIREMENTS;
+const messages = ASSIGNMENT_ERROR_MESSAGES;
 
-const assignmentTitleErr = ASSIGNMENT_ERROR_MESSAGES.title;
-const assignmentDescriptionErr = ASSIGNMENT_ERROR_MESSAGES.description;
-
-export const AssignmentSchema = z.object({
+export const AssignmentCreateSchema = z.object({
   title: z
     .string()
-    .min(assignmentTitleReq.minLength, {
-      error: assignmentTitleErr.improperLength.error
+    .min(requirements.title.minLength, {
+      error: messages.title.improperLength.error
     })
-    .max(assignmentTitleReq.maxLength, {
-      error: assignmentTitleErr.improperLength.error
+    .max(requirements.title.maxLength, {
+      error: messages.title.improperLength.error
     }),
   description: z
     .string()
-    .max(assignmentDescriptionReq.maxLength, {
-      error: assignmentDescriptionErr.improperLength.error
+    .max(requirements.description.maxLength, {
+      error: messages.description.improperLength.error
     }),
   type: z.enum(AssignmentTypes).optional(),
   submissionDate: z.coerce.date(),

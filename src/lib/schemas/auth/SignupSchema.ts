@@ -3,25 +3,23 @@ import { prisma } from '../../prisma';
 import { AUTH_REQUIREMENTS } from '../../errors/auth/requirements';
 import { AUTH_ERROR_MESSAGES } from '../../errors/auth/errorMessages';
 
-const passwordReq = AUTH_REQUIREMENTS.password;
-
-const passwordErr = AUTH_ERROR_MESSAGES.password;
-const emailErr = AUTH_ERROR_MESSAGES.email;
+const requirements = AUTH_REQUIREMENTS;
+const messages = AUTH_ERROR_MESSAGES;
 
 export const SignupSchema = z.object({
   email: z.email(({
-    error: emailErr.invalid.error,
+    error: messages.email.invalid.error,
   })).trim(),
   password: z
     .string()
-    .min(passwordReq.minLength, {
-      error: passwordErr.improperLength.error
+    .min(requirements.password.minLength, {
+      error: messages.password.improperLength.error
     })
-    .max(passwordReq.maxLength, {
-      error: passwordErr.improperLength.error
+    .max(requirements.password.maxLength, {
+      error: messages.password.improperLength.error
     })
     .regex(/[0-9]/, {
-      error: passwordErr.missing.error
+      error: messages.password.missing.error
     })
     .trim(),
 })

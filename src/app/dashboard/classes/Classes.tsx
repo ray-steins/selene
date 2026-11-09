@@ -2,11 +2,8 @@
 import { useContext, useMemo, useRef } from "react";
 import { useState, useOptimistic, startTransition } from "react";
 
-import { createClass, updateClassName } from "@/actions/class";
+import { createClass, updateClassName } from "@/actions/class/class";
 import { removeUserFromClass } from "@/actions/user";
-
-import { UserContext } from "@/contexts/UserContex";
-
 import { ClassType } from "./page";
 import { ROUTES } from "@/constants/app";
 
@@ -14,6 +11,10 @@ import { PrimaryButton } from "@/components/ui/button";
 import SearchBar from "@/components/misc/searchbar/Searchbar";
 
 import style from './dashboard-classes.module.scss';
+import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
+import { redirect } from "next/navigation";
+import { useSession } from "@/lib/auth-client";
+import { useRouter } from "next/router";
 
 function ClassCard({
   data,
@@ -75,12 +76,13 @@ function ClassCard({
 }
 
 export default function ClassesPageClient({
-  classList
+  classList,
+  currentUserId
 }: {
-  classList: ClassType[]
+  classList: ClassType[],
+  currentUserId: string
 }) {
-  const user = useContext(UserContext);
-  const currentUser = user?.user;
+  const { addSnackbar } = useSnackbarContext();
 
   const [classes, setClasses] = useState(classList);
   const [searchValue, setSearchValue] = useState('');
@@ -114,8 +116,14 @@ export default function ClassesPageClient({
     startTransition(async () => {
       applyOptimistic({ type: 'add', class: tempClass });
       try {
-        const r = await createClass(undefined, currentUser?.id);
-        setClasses(prev => [...prev, { name: r.name, slug: r.slug }]);
+        const r = await createClass({ name: undefined });
+        if (!r.success) { 
+          addSnackbar({ text: 'Could not create class', state: 'error' });
+
+          return;
+        };
+        
+        setClasses(prev => [...prev, { name: r.data.name, slug: r.data.slug }]);
       } catch (error) {
         alert('Failed to create class instance')
       }
@@ -126,7 +134,10 @@ export default function ClassesPageClient({
     startTransition(async () => {
       applyOptimistic({ type: 'remove', slug });
       try {
-        await removeUserFromClass(currentUser?.id!, slug);
+        await removeUserFromClass({
+          userId: currentUserId,
+          classSlug: slug
+        });
         setClasses(prev => prev.filter(c => c.slug !== slug))
       } catch (error) {
         alert(`Failed to remove class ${slug}`)
