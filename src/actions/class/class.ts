@@ -13,7 +13,7 @@ import z from "zod";
 export async function createClass(payload: {
   name?: string,
   userId?: string
-}): DatabaseAction<{ name: string, slug: string }, typeof ClassCreateSchema> {
+}): DatabaseAction<{ id: string, name: string, slug: string }, typeof ClassCreateSchema> {
   try {
     const currentUser = await getCurrentUserFromServer();
     const classes = await getClasses();
@@ -36,7 +36,7 @@ export async function createClass(payload: {
     const slug = neutralizeString(name);
 
     const result = await prisma.class.create({
-      data: { name, slug }
+      data: { slug, name },
     });
 
     if (userId) addUserToClass({ id: result.id, userId });

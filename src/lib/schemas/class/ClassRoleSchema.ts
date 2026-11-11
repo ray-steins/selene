@@ -1,13 +1,12 @@
-import { CLASS_ROLE_ERROR_MESSAGES } from "@/lib/errors/class/role/errorMessages";
-import { CLASS_ROLE_REQUIREMENTS } from "@/lib/errors/class/role/requirements";
 import z from "zod";
-import { ResourceIdSchema } from "../GlobalSchema";
+import { ResourceIdSchema, ResourceNameSchema } from "../GlobalSchema";
+import { GLOBAL_ERROR_MESSAGES, GLOBAL_REQUIREMENTS } from "@/lib/errors/global";
 
-const requirements = CLASS_ROLE_REQUIREMENTS;
-const messages = CLASS_ROLE_ERROR_MESSAGES;
+const requirements = GLOBAL_REQUIREMENTS;
+const messages = GLOBAL_ERROR_MESSAGES;
 
 export const ClassRoleCreateSchema = z.object({
-  name: z.string().trim()
+  name: ResourceNameSchema
     .min(requirements.name.minLength, {
       error: messages.name.improperLength.error
     })

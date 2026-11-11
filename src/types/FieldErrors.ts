@@ -5,7 +5,7 @@ export type ErrorEntry = {
 }
 
 export type ErrorGroup = {
-  [key: string]: ErrorEntry | ErrorGroup
+  [k: string]: ErrorEntry | ErrorGroup
 }
 
 export type FlatFieldError = {

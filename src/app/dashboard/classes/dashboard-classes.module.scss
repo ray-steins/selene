@@ -20,7 +20,8 @@
       border: 1.5px solid var(--color-border);
 
       &:hover {
-        box-shadow: var(--shape-ui-drop-shadow-low);
+        box-shadow: var(--shape-ui-drop-shadow-medium);
+        transform: scale(1.02);
       }
     }
   }
@@ -70,6 +71,9 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 200px));
     gap: var(--unit-16px);
+
+    min-height: 0;
+    overflow-y: auto;
 
     &__no-result {
       @include full-size;

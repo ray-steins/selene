@@ -19,6 +19,7 @@ import style from './create-assignment.module.scss';
 import IconButton from "@/components/ui/button/special/icon";
 import { PrefixProvider, usePrefix } from "@/contexts/Prefix";
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
+import { createAssignment } from "@/actions/assignment";
 
 function ClassSelect({ 
   classes,
@@ -116,25 +117,19 @@ function CreateAssignmentForm({
   const { addSnackbar } = useSnackbarContext();
   const { closeDialog } = useDialogContext();
 
-  async function handleSubmit(_state: void, formData: FormData) {
+  const handleSubmit = async (_state: void, formData: FormData) => {
     const entries = [...formData.entries()];
     const payload = sortPrefixMapArray(entries);
 
-    const res = await fetch('/api/assignment', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload),
-    });
+    const res = await createAssignment(payload as any);
+    if (!res.success) {
+      addSnackbar({ text: res.message, state: 'error' });
 
-    if (res.ok) {
-      addSnackbar({ text: 'Added assignment', state: 'success' });
-
-      closeDialog();
-    } else {
-      addSnackbar({ text: "Could not add assignment", state: 'error' });
+      return;
     }
+
+    addSnackbar({ text: res.message, state: 'success' });
+    closeDialog();
   }
 
   return (

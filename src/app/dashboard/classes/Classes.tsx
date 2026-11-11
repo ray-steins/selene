@@ -1,9 +1,9 @@
 'use client'
-import { useContext, useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useState, useOptimistic, startTransition } from "react";
 
 import { createClass, updateClassName } from "@/actions/class/class";
-import { removeUserFromClass } from "@/actions/user";
+import { removeUserFromClass } from "@/actions/class/class";
 import { ClassType } from "./page";
 import { ROUTES } from "@/constants/app";
 
@@ -12,17 +12,15 @@ import SearchBar from "@/components/misc/searchbar/Searchbar";
 
 import style from './dashboard-classes.module.scss';
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
-import { redirect } from "next/navigation";
-import { useSession } from "@/lib/auth-client";
-import { useRouter } from "next/router";
+import { Class } from "@/generated/prisma";
 
 function ClassCard({
   data,
   onRename,
   link
 }: {
-  data: ClassType
-  onRename: (slug: string, name: string) => void
+  data: Class
+  onRename: (id: string, name: string) => void
   link: string
 }) {
   const [editing, setEditing] = useState(false);
@@ -79,7 +77,7 @@ export default function ClassesPageClient({
   classList,
   currentUserId
 }: {
-  classList: ClassType[],
+  classList: Class[],
   currentUserId: string
 }) {
   const { addSnackbar } = useSnackbarContext();
@@ -89,16 +87,16 @@ export default function ClassesPageClient({
 
   const [optimisticClass, applyOptimistic] = useOptimistic(classes,
     (state, action:
-      | { type: 'add', class: ClassType }
-      | { type: 'resolve', slug: string, class: ClassType }
-      | { type: 'rename', slug: string, name: string }
-      | { type: 'remove', slug: string }
+      | { type: 'add', class: Class }
+      | { type: 'resolve', id: string, class: Class }
+      | { type: 'rename', id: string, name: string }
+      | { type: 'remove', id: string }
     ) => {
       if (action.type === 'add') return [...state, action.class];
       if (action.type === 'rename')
-        return state.map((i) => (i.slug === action.slug ? { ...i, name: action.name } : i));
+        return state.map((i) => (i.id === action.id ? { ...i, name: action.name } : i));
       if (action.type === 'remove')
-        return state.filter(c => c.slug !== action.slug);
+        return state.filter(c => c.id !== action.id);
       return state;
     } 
   )
@@ -111,45 +109,31 @@ export default function ClassesPageClient({
   }, [classes, searchValue]);
 
   function addClass() {
-    const tempClass: ClassType = { slug: `new-class-${optimisticClass.length}`, name: `New Class ${optimisticClass.length}` }
+    const tempUUID = crypto.randomUUID();
+    const tempClass: Class = { 
+      id: tempUUID,
+      slug: `new-class-${optimisticClass.length}`, 
+      name: `New Class ${optimisticClass.length}`,
+    }
 
     startTransition(async () => {
       applyOptimistic({ type: 'add', class: tempClass });
-      try {
-        const r = await createClass({ name: undefined });
-        if (!r.success) { 
-          addSnackbar({ text: 'Could not create class', state: 'error' });
+      const res = await createClass({ name: undefined });
+      if (!res.success) { 
+        addSnackbar({ text: res.message, state: 'error' });
 
-          return;
-        };
-        
-        setClasses(prev => [...prev, { name: r.data.name, slug: r.data.slug }]);
-      } catch (error) {
-        alert('Failed to create class instance')
-      }
+        return;
+      };
+      
+      setClasses(prev => [...prev, { ...res.data }]);
     })
   }
 
-  function removeClass(slug: string) {
+  function handleRename(id: string, name: string) {
     startTransition(async () => {
-      applyOptimistic({ type: 'remove', slug });
-      try {
-        await removeUserFromClass({
-          userId: currentUserId,
-          classSlug: slug
-        });
-        setClasses(prev => prev.filter(c => c.slug !== slug))
-      } catch (error) {
-        alert(`Failed to remove class ${slug}`)
-      }
-    })
-  }
-
-  function handleRename(slug: string, name: string) {
-    startTransition(async () => {
-      applyOptimistic({ type: 'rename', slug, name });
-      await updateClassName(slug, name);
-      setClasses((prev) => prev.map((v) => (v.slug === slug ? { ...v, name } : v)));
+      applyOptimistic({ type: 'rename', id, name });
+      await updateClassName({ id, name });
+      setClasses((prev) => prev.map((v) => (v.id === id ? { ...v, name } : v)));
     });
   }
 
@@ -161,8 +145,7 @@ export default function ClassesPageClient({
 
           return (
             <div key={`${v}-${i}`} className={style['classes-container__class-wrapper']}>
-              <ClassCard data={v} onRename={handleRename} link={link} />
-              <button type='button' onClick={() => removeClass(v.slug)}>Remove</button>              
+              <ClassCard data={v} onRename={handleRename} link={link} />           
             </div>
           )
         })}

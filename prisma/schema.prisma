@@ -23,6 +23,11 @@ enum GlobalRoles {
   USER  @map("user")
 }
 
+enum CollectionType {
+  GLOBAL @map("global")
+  CLASS  @map("class")
+}
+
 model User {
   id            String   @id @default(uuid())
   name          String
@@ -102,6 +107,8 @@ model Class {
   classPermissions ClassPermission[]
   classRoles       ClassRole[]
 
+  collections ClassCollection[]
+
   @@map("class")
 }
 
@@ -129,6 +136,23 @@ model ClassRole {
   @@map("class_role")
 }
 
+model ClassCollection {
+  id   String         @id @default(uuid())
+  slug String         @unique
+  path String         @unique @default("/")
+  name String
+  type CollectionType
+
+  parentId String?
+  parent   ClassCollection?  @relation("CollectionHeirarchy", fields: [parentId], references: [id])
+  children ClassCollection[] @relation("CollectionHeirarchy")
+
+  classes     Class[]
+  assignments Assignment[]
+
+  @@map("class_collection")
+}
+
 model Assignment {
   id             String   @id @default(uuid())
   slug           String   @unique
@@ -144,6 +168,9 @@ model Assignment {
 
   classes        Class[]
   usersCompleted User[]
+
+  collection   ClassCollection? @relation(fields: [collectionId], references: [id])
+  collectionId String?
 
   @@map("assignments")
 }

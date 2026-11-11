@@ -1,7 +1,0 @@
-export const CLASS_REQUIREMENTS = {
-  name: {
-    minLength: 3,
-    maxLength: 128,
-    pattern: /^[a-zA-Z0-9][a-zA-Z0-9 _-]*[a-zA-Z0-9]$|^[a-zA-Z0-9]$/
-  }
-}

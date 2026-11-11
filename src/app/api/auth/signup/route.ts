@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     console.error(error);
 
     return NextResponse.json(
-      { message: 'Internal server error occured.' },
+      { message: 'Internal server error occurred.' },
       { status: 500 }
     )
   };

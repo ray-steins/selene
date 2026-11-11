@@ -6,29 +6,28 @@ import { notFound } from "next/navigation";
 
 import style from './assignment-info.module.scss';
 import { GhostButton, PrimaryButton } from "@/components/ui/button";
-import { startTransition, useContext, useOptimistic, useState } from "react";
+import { startTransition, useOptimistic, useState } from "react";
 import { markCompleteAssignmentForUser, unmarkCompleteAssignmentForUser } from "@/actions/user";
-import { UserContext } from "@/contexts/UserContex";
-import { AssignmentMappedTypes } from "@/lib/assignments";
-import DashboardContainer from "../../components/ui/dashboardContainer/DashboardContainer";
 import AssignmentEditDropdown from "./components/assignmentDropdown/AssignmentDropdown";
 import Link from "next/link";
-import { Months, ROUTES } from "@/constants/app";
+import { ROUTES } from "@/constants/app";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { TabProps } from "@/types/Tab";
 import { Tab } from "@/components/containers/tab/Tab";
 import { Separator } from "radix-ui";
-import AssignmentList from "../../components/ui/assignmentList/assignmentList";
+import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 
 function MarkCompleteButton({
-  slug,
+  id,
   isCompleted,
   setIsCompleted
 }: {
-  slug: string,
+  id: string,
   isCompleted: boolean,
   setIsCompleted: React.Dispatch<React.SetStateAction<boolean>>
 }) {
+  const { addSnackbar } = useSnackbarContext();
+
   const [optimisticMark, applyOptimisticMark] = useOptimistic(isCompleted,
     (state, action: 'mark' | 'unmark') => {
       if (action === 'mark') return true;
@@ -42,8 +41,14 @@ function MarkCompleteButton({
     startTransition(async () => {
       applyOptimisticMark('mark');
       try {
-        await markCompleteAssignmentForUser(slug);
+        const res = await markCompleteAssignmentForUser({ id });
+        if (!res.success) {
+          addSnackbar({ text: res.message, state: 'error' });
 
+          return;
+        }
+
+        addSnackbar({ text: res.message, state: 'success' });
         setIsCompleted(true);
       } catch (error) {
         alert('Failed to mark assignment as complete') 
@@ -54,7 +59,14 @@ function MarkCompleteButton({
     startTransition(async () => {
       applyOptimisticMark('unmark');
       try {
-        await unmarkCompleteAssignmentForUser(slug);
+        const res = await unmarkCompleteAssignmentForUser({ id });
+        if (!res.success) {
+          addSnackbar({ text: res.message, state: 'error' });
+
+          return;
+        }
+
+        addSnackbar({ text: res.message, state: 'success' });        
 
         setIsCompleted(false);
       } catch (error) {
@@ -177,7 +189,7 @@ export default function AssignmentSlugClient({ data }: { data: AssignmentComplet
           </div>
           <div className={style['assignment-info__head__details__mark-button']}>
             <MarkCompleteButton 
-              slug={data.slug} 
+              id={data.id} 
               isCompleted={completed} 
               setIsCompleted={setCompleted} 
             />

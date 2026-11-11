@@ -2,8 +2,8 @@
 
 :global(:root) {
 	--tooltip-font-size: var(--font-size-sm);
-	--tooltip-vertical-padding: var(--unit-12px);
-	--tooltip-horizontal-padding: calc(var(--tooltip-vertical-padding) * 1.25);	
+	--tooltip-vertical-padding: var(--unit-8px);
+	--tooltip-horizontal-padding: calc(var(--tooltip-vertical-padding) * 1.25);
 }
 
 @layer components {
@@ -14,6 +14,7 @@
 		@include horizontal-padding(var(--tooltip-horizontal-padding));
 
 		border: none;
+		border-radius: var(--shape-ui-border-radius-small);
 		
 		color: var(--color-foreground);
 		font-size: var(--tooltip-font-size);
