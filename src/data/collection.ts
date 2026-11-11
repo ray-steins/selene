@@ -2,7 +2,7 @@
 
 import { ClassCollection } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
-import { GetClassCollectionSchema } from "@/lib/schemas/class/ClassCollectionSchema";
+import { ClassCollectionGetSchema } from "@/lib/schemas/class/ClassCollectionSchema";
 import { DatabaseAction } from "@/types/Database";
 
 type GetCollectionPayload = (
@@ -39,7 +39,7 @@ export async function getCollections(): DatabaseAction<ClassCollection[]> {
 }
 
 export async function getCollection(payload: GetCollectionPayload): DatabaseAction<ClassCollection | null> {
-  const parsed = await GetClassCollectionSchema.safeParseAsync(payload);
+  const parsed = await ClassCollectionGetSchema.safeParseAsync(payload);
   if (!parsed.success) return {
     success: false,
     message: "Couldn't fetch collection"

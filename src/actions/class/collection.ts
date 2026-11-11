@@ -2,7 +2,7 @@
 
 import { CollectionType } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
-import { CreateClassCollectionSchema } from "@/lib/schemas/class/ClassCollectionSchema";
+import { ClassCollectionCreateSchema } from "@/lib/schemas/class/ClassCollectionSchema";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
 import z from "zod";
@@ -11,8 +11,8 @@ export async function addClassCollection(payload: {
   name: string,
   type: CollectionType,
   path: string
-}): DatabaseAction<{}, typeof CreateClassCollectionSchema> {
-  const parsed = await CreateClassCollectionSchema.safeParseAsync(payload);
+}): DatabaseAction<{}, typeof ClassCollectionCreateSchema> {
+  const parsed = await ClassCollectionCreateSchema.safeParseAsync(payload);
   if (!parsed.success) return {
     success: false,
     message: "Couldn't create collection",

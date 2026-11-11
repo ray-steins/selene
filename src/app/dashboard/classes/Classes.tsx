@@ -3,8 +3,6 @@ import { useMemo, useRef } from "react";
 import { useState, useOptimistic, startTransition } from "react";
 
 import { createClass, updateClassName } from "@/actions/class/class";
-import { removeUserFromClass } from "@/actions/class/class";
-import { ClassType } from "./page";
 import { ROUTES } from "@/constants/app";
 
 import { PrimaryButton } from "@/components/ui/button";
@@ -75,10 +73,8 @@ function ClassCard({
 
 export default function ClassesPageClient({
   classList,
-  currentUserId
 }: {
-  classList: Class[],
-  currentUserId: string
+  classList: Class[]
 }) {
   const { addSnackbar } = useSnackbarContext();
 
@@ -132,6 +128,7 @@ export default function ClassesPageClient({
   function handleRename(id: string, name: string) {
     startTransition(async () => {
       applyOptimistic({ type: 'rename', id, name });
+      
       await updateClassName({ id, name });
       setClasses((prev) => prev.map((v) => (v.id === id ? { ...v, name } : v)));
     });

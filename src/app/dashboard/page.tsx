@@ -1,15 +1,16 @@
 import { redirect } from 'next/navigation';
 
-import { getCurrentUserFromServer, getUserClasses } from '@/data/user';
+import { requireUser } from '@/data/user';
 import DashboardPageClient from './Dashboard';
+import { getUserClasses } from '@/data/class';
 
 export default async function Dashboard() {
-  const currentUser = await getCurrentUserFromServer();
+  const currentUser = await requireUser();
     
-  const classes = await getUserClasses(currentUser!.id);
+  const classes = await getUserClasses({ userId: currentUser.id });
   if (!classes) redirect('/classes');
 
-  const userAssignmentsFromClass = classes.flatMap(v => v.assignments);
+  const userAssignmentsFromClass = classes.data!.flatMap(v => v.assignments);
 
   return (
     <DashboardPageClient assignments={userAssignmentsFromClass} />

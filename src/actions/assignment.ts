@@ -1,7 +1,7 @@
 'use server';
 
 import { prisma } from "@/lib/prisma";
-import { AssignmentCreateSchema } from "@/lib/schemas/WorksShema"
+import { AssignmentCreateSchema } from "@/lib/schemas/assignment/AssignmentSchema";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
 import z from "zod";

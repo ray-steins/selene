@@ -1,9 +1,6 @@
-import { getClassBySlug, getClasses } from "@/data/class";
+import { getClass, getUserClasses } from "@/data/class";
 import ClassSlugClient from "./ClassSlug";
-import { getUserClasses } from "@/data/user";
-import { getCurrentUserFromServer } from "@/data/user";
-
-export type ClassComplete = Awaited<ReturnType<typeof getClassBySlug>>;
+import { requireUser } from "@/data/user";
 
 function NotInClass() {
   return (
@@ -18,18 +15,18 @@ export default async function ClassSlug({
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const currentUser = await getCurrentUserFromServer();
-
+  const currentUser = await requireUser();
   const slug = (await params).slug;
 
-  const classData: ClassComplete = await getClassBySlug(slug, currentUser?.id);
-  const userClasses = await getUserClasses(currentUser!.id);
+  const res = await getClass({ slug, userId: currentUser.id });
+  if (!res.success) return <h1>{ res.message }</h1>;
 
-  if (!userClasses?.some(c => c.slug === slug)) return <NotInClass />;
+  const userClasses = await getUserClasses({ userId: currentUser.id });
+  if (!userClasses.data!.some(c => c.slug === slug)) return <NotInClass />;
 
   return (
     <>
-      <ClassSlugClient data={classData}/>
+      <ClassSlugClient data={res.data ?? undefined}/>
     </>
   )
 }

@@ -1,7 +1,7 @@
 'use server';
 
 import { getClasses } from "@/data/class";
-import { getCurrentUserFromServer } from "@/data/user";
+import { getCurrentUser } from "@/data/user";
 import { Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma"
 import { ClassAddUserSchema, ClassCreateSchema, ClassDeleteSchema, ClassRemoveUserSchema, ClassUpdateSchema } from "@/lib/schemas/class/ClassShema";
@@ -15,7 +15,7 @@ export async function createClass(payload: {
   userId?: string
 }): DatabaseAction<{ id: string, name: string, slug: string }, typeof ClassCreateSchema> {
   try {
-    const currentUser = await getCurrentUserFromServer();
+    const currentUser = await getCurrentUser();
     const classes = await getClasses();
 
     const placeholderName = payload.name ?? `New Class ${classes.length}`;

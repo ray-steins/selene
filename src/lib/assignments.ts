@@ -1,6 +1,6 @@
 import { AssignmentStatus } from "@/generated/prisma/client";
 import type { Assignment, AssignmentType, Class } from "@/generated/prisma/client";
-import { getStartAndEndOfDate } from "./utils/dateUtils";
+import { addDays, getStartAndEndOfDate } from "./utils/dateUtils";
 
 export type AssignmentWithClass = ({
     classes: Class[]
@@ -61,4 +61,17 @@ export function filterAssignmentOnDue(
   }
 
   return values[mode];
+}
+
+export function verifyAssignmentStatus<T extends AssignmentWithClass>(
+  assignment: T,
+  completedSlugs: ReadonlySet<string>,
+): T {
+  const status = completedSlugs.has(assignment.slug)
+    ? "COMPLETED"
+    : addDays(assignment.submissionDate, 1) < new Date()
+      ? "PASTDUE"
+      : "PENDING";
+
+  return { ...assignment, status };
 }

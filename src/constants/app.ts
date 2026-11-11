@@ -43,6 +43,11 @@ export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationI
   }
 }
 
+const PAGINATION = {
+  DEFAULT_LIMIT: 10,
+  MAX_LIMIT: 30
+}
+
 export const Days = [
   'Monday',
   'Tuesday',

@@ -1,6 +1,6 @@
 'use server'
 
-import { getCurrentUserFromServer } from "@/data/user";
+import { getCurrentUser } from "@/data/user";
 import { prisma } from "@/lib/prisma"
 import { ResourceIdSchema } from "@/lib/schemas/GlobalSchema";
 import { DatabaseAction } from "@/types/Database";
@@ -21,7 +21,7 @@ export async function markCompleteAssignmentForUser(payload: { id: string }): Da
   const { id } = parsed.data;
 
   try {
-    const sessionedUser = await getCurrentUserFromServer();
+    const sessionedUser = await getCurrentUser();
     if (!sessionedUser) return {
       success: false,
       message: 'No sessioned user'
@@ -61,7 +61,7 @@ export async function unmarkCompleteAssignmentForUser(payload: { id: string }): 
   const { id } = parsed.data;
 
   try {
-    const sessionedUser = await getCurrentUserFromServer();
+    const sessionedUser = await getCurrentUser();
     if (!sessionedUser) return {
       success: false,
       message: 'No sessioned user'

@@ -1,6 +1,6 @@
 'use client';
 
-import { AssignmentComplete } from "@/data/assignments";
+import { AssignmentExtended } from "@/data/assignment";
 import { fixDate } from "@/lib/utils/dateUtils";
 import { notFound } from "next/navigation";
 
@@ -129,7 +129,7 @@ function SubInformation({
   )
 }
 
-export default function AssignmentSlugClient({ data }: { data: AssignmentComplete }) {
+export default function AssignmentSlugClient({ data }: { data?: AssignmentExtended }) {
   if (!data) notFound();
   
   const [completed, setCompleted] = useState(data.status === 'COMPLETED');

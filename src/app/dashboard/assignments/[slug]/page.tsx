@@ -1,21 +1,22 @@
-import { getAssignmentBySlug } from "@/data/assignments";
+import { getAssignment } from "@/data/assignment";
 import AssignmentSlugClient from "./AssignmentSlug";
-import { getCurrentUserFromServer } from "@/data/user";
+import { requireUser } from "@/data/user";
 
 export default async function AssignmentSlug({
   params
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const user = await getCurrentUserFromServer();
-  if (!user) return <h1>No user</h1>
+  const user = await requireUser();
 
   const slug = (await params).slug;
-  const data = await getAssignmentBySlug(slug, user.id);
+  const res = await getAssignment({ slug, userId: user.id });
+  
+  if (!res.success) return <h1>{ res.message }</h1>;
 
   return (
     <>
-      <AssignmentSlugClient data={data} />
+      <AssignmentSlugClient data={res.data ?? undefined} />
     </>
   )
 }

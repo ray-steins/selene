@@ -1,16 +1,16 @@
 'use client';
 
 import { notFound } from "next/navigation";
-import { ClassComplete } from "./page";
 import { DashboardPercentageContainer } from "../../components/ui/dashboardContainer/DashboardContainer";
 
 import style from './class-info.module.scss';
 import { filterAssignmentOnDue } from "@/lib/assignments";
+import { ClassExtended } from "@/data/class";
 
 export default function ClassSlugClient({
   data,
 }: {
-  data: ClassComplete
+  data?: ClassExtended
 }) {
   if (!data) notFound();
 
