@@ -5,10 +5,10 @@ export function fixDate(
   locales?: string | string[],
   options?: Intl.DateTimeFormatOptions
 ) {
-  return date.toLocaleDateString(locales ?? 'en-US', options ?? {
-  weekday: 'long',
-  day: '2-digit',
-  month: 'short'});
+  return new Date(date).toLocaleDateString(locales ?? 'en-US', options ?? {
+    weekday: 'long',
+    day: '2-digit',
+    month: 'short'});
 }
 
 export function getStartAndEndOfDate(range: GetStartAndEndOfDateRanges, startOnFirst = true) {

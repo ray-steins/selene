@@ -9,13 +9,15 @@ import { getUserClasses } from '@/data/class';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const currentUser = await requireUser();
-    
-  const classes = await getUserClasses({ userId: currentUser.id });
-  if (!classes) redirect('/classes');
+
+  const res = await getUserClasses({ userId: currentUser.id });
+  if (!res.success) throw new Error(res.message);
+
+  if (!res.data || res.data.length === 0) redirect('/classes');
 
   return (
     <section className={style['dashboard-wrapper']} >
-      <Sidebar userClasses={classes.data!}/>
+      <Sidebar userClasses={res.data}/>
       <MainContents>
         { children }
       </MainContents>

@@ -1,9 +1,8 @@
 import { APP_CONFIGS } from "@/constants/app";
 import { ClassPermissions } from "@/constants/permissions";
 import { ClassRolePermissions } from "@/constants/roles";
-import { getAssignments } from "@/data/assignment";
 import { getClasses } from "@/data/class";
-import { Assignment, PrismaClient } from "@/generated/prisma";
+import { PrismaClient } from "@/generated/prisma";
 import { mapPermissions } from "@/lib/permissions";
 import { mapRolePermissions } from "@/lib/roles";
 import { neutralizeString } from "@/lib/utils/stringUtils";
@@ -25,7 +24,10 @@ const roles = {
 } satisfies Record<string, Record<string, string[]>>
 
 async function seedClassRolesAndPerms() {
-  const classes = await getClasses({ id: true }) as { id: string }[];
+  const res = await getClasses({ id: true });
+  if (!res.success) return;
+
+  const classes = res.data;
 
   /** Class permissions seeding */
   const seedClassPermissions = async () => {

@@ -6,9 +6,11 @@ import { AssignmentWithClass } from "@/lib/assignments";
 
 export default async function AssignmentsPage() {
   const currentUser = await requireUser();
-  const res = await getUserAssignments({ userId: currentUser.id });
+  const assignments = getUserAssignments({ userId: currentUser.id }).then((res) => {
+    return (res.data ?? []) as AssignmentWithClass[];
+  });
 
   return (
-    <AssingmentPageClient assignments={res.data as AssignmentWithClass[]} />
-  )
+    <AssingmentPageClient assignments={assignments} />
+  );
 }

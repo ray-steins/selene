@@ -2,11 +2,12 @@ import { getClasses } from "@/data/class"
 import ClassesPageClient from "./Classes";
 
 export default async function ClassesPage() {
-  const classes = await getClasses();
+  const res = await getClasses();
+  if (!res.success) throw new Error(res.message);
 
   return (
     <>
-      <ClassesPageClient classList={classes} />
+      <ClassesPageClient classList={res.data} />
     </>
   )
 }

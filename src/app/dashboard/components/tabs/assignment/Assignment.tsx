@@ -95,7 +95,6 @@ function AssignmentGraph({ assignments }: { assignments: AssignmentWithClass[] }
       >
         <CartesianGrid strokeDasharray="4 4" />
         <Line 
-          type='monotone' 
           dataKey='amt' 
           strokeWidth={2}
           stroke='var(--color-primary)'
@@ -115,7 +114,7 @@ export default function DashboardAssignments({
   assignments: AssignmentWithClass[]
 }) {
   const sortedAssignments = assignments.sort((a, b) => a.submissionDate.getTime() - b.submissionDate.getTime());
-
+  
   const filteredAssignmentsOnDate = {
     today: filterAssignmentOnDue(sortedAssignments, 'day'),
     tomorrow: filterAssignmentOnDue(sortedAssignments, 'tomorrow'),

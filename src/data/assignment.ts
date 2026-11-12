@@ -1,10 +1,31 @@
 import { prisma } from "@/lib/prisma";
 import { Assignment, Prisma } from "@/generated/prisma/client";
-import { verifyAssignmentStatus } from "@/lib/assignments";
 import { AssignmentGetSchema, UserAssignmentsGetSchema } from "@/lib/schemas/assignment/AssignmentSchema";
 import { DatabaseAction } from "@/types/Database";
 import z from "zod";
-import { getUserClasses, UserClasses } from "./class";
+import { cache } from "react";
+import { captureException } from "@sentry/nextjs";
+import { getCachedAssignment, getCachedAssignments, getCachedUserAssignments } from "./cache/assignment";
+import { ExpectedError } from "@/lib/errors";
+import { UserClasses } from "./cache/class";
+
+export const assignmentExtension = {
+  include: {
+    classes: {
+      include: {
+        users: {
+          select: { id: true, completedAssignments: true },
+        },
+      },
+    },
+  },
+} satisfies Prisma.AssignmentDefaultArgs;
+
+/**
+ * The extended data are as follows:
+ * - Classes (includes users)
+ */
+export type AssignmentExtended = Prisma.AssignmentGetPayload<typeof assignmentExtension>;
 
 type AssignmentGetSinglePayload = (
   {
@@ -23,27 +44,9 @@ type UserAssignmentGetPayload = {
   sort?: 'asc' | 'desc'
 }
 
-const assignmentExtension = {
-  include: {
-    classes: {
-      include: {
-        users: {
-          select: { id: true, completedAssignments: true },
-        },
-      },
-    },
-  },
-} satisfies Prisma.AssignmentDefaultArgs;
-
-/**
- * The extended data are as follows:
- * - Classes (includes users)
- */
-export type AssignmentExtended = Prisma.AssignmentGetPayload<typeof assignmentExtension>;
-
-export async function getAssignments(): DatabaseAction<Assignment[]> {
+export const getAssignments = cache(async (): DatabaseAction<Assignment[]> => {
   try {
-    const result = await prisma.assignment.findMany();
+    const result = await getCachedAssignments();
 
     return {
       success: true,
@@ -51,14 +54,18 @@ export async function getAssignments(): DatabaseAction<Assignment[]> {
       message: 'Assignments fetched'
     }
   } catch (error) {
+    captureException(error, {
+      tags: { action: 'getAssignments' }
+    });
+
     return {
       success: false,
       message: 'An unexpected error occurred'
     }
   }
-}
+});
 
-export async function getAssignment(payload: AssignmentGetSinglePayload): DatabaseAction<AssignmentExtended | null, typeof AssignmentGetSchema> {
+export const getAssignment = cache(async (payload: AssignmentGetSinglePayload): DatabaseAction<AssignmentExtended | null, typeof AssignmentGetSchema> => {
   const parsed = await AssignmentGetSchema.safeParseAsync(payload);
   if (!parsed.success) return {
     success: false,
@@ -69,35 +76,7 @@ export async function getAssignment(payload: AssignmentGetSinglePayload): Databa
   const { id, shortId, userId } = parsed.data;
 
   try {
-    const result = await prisma.assignment.findUnique({
-      where: id ? { id } : { shortId },
-      ...assignmentExtension 
-    });
-
-    if (!result) return {
-      success: false,
-      data: null,
-      message: "Assignment doesn't exist"
-    }
-
-    if (userId) {
-      const users = result.classes.flatMap(v => v.users);
-      const user = users.find(v => v.id === userId);
-      
-      if (!user) return {
-        success: false,
-        message: "User doesn't exist"
-      };
-
-      const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.shortId));
-      const updatedStatus = verifyAssignmentStatus(result, completedAssignmentSlugs);
-
-      return {
-        success: true,
-        data: updatedStatus,
-        message: 'Assignment fetched'
-      }
-    }
+    const result = await getCachedAssignment(id, shortId, userId);
 
     return {
       success: true,
@@ -105,53 +84,67 @@ export async function getAssignment(payload: AssignmentGetSinglePayload): Databa
       message: 'Assignment fetched'
     }
   } catch (error) {
+    if (error instanceof ExpectedError) {
+      return {
+        success: false,
+        message: error.message
+      }
+    }
+
+    captureException(error, {
+      tags: { action: 'getAssignment' },
+      extra: { shortId, userId }
+    });
+
     return {
       success: false,
       message: 'An unexpected error occurred'
     }
   }
-}
+});
 
-export async function getUserAssignments(payload: UserAssignmentGetPayload): DatabaseAction<UserClasses[0]['assignments'] | null, typeof UserAssignmentsGetSchema> {
-  const parsed = await UserAssignmentsGetSchema.safeParseAsync(payload);
-  if (!parsed.success) return {
-    success: false,
-    message: "Couldn't fetch user's assignments"
-  }
-
-  const { userId, sort: parsedSort } = parsed.data;
-  const sort = parsedSort ?? 'desc';
-
-  try {
-    const userClasses = await getUserClasses({ userId });
-    if (!userClasses.success) return {
+export const getUserAssignments = cache(
+  async (payload: UserAssignmentGetPayload): DatabaseAction<UserClasses[0]['assignments'], typeof UserAssignmentsGetSchema> => {
+    const parsed = await UserAssignmentsGetSchema.safeParseAsync(payload);
+    if (!parsed.success) return {
       success: false,
-      message: userClasses.message,
-      errors: userClasses.errors
-    };
-
-    const classesData = userClasses.data;
-    if (!classesData) return {
-      success: false,
-      message: "User doesn't have any classes"
+      message: "Couldn't fetch user's assignments",
+      errors: z.treeifyError(parsed.error)
     }
 
-    const assignments = classesData.flatMap(({ assignments }) => assignments);
-    const sorted = assignments.toSorted((a, b) =>
-      sort === 'asc'
-        ? a.submissionDate.getTime() - b.submissionDate.getTime()
-        : b.submissionDate.getTime() - a.submissionDate.getTime()
-    );
+    const { userId, sort: parsedSort } = parsed.data;
+    const sort = parsedSort ?? 'desc';
 
-    return {
-      success: true,
-      data: sorted,
-      message: "User's assignments fetched"
+    try {
+      const result = await getCachedUserAssignments(userId, sort);
+      const updated = result.map(assignment => ({
+        ...assignment,
+        submissionDate: new Date(assignment.submissionDate),
+        announcedAt: new Date(assignment.announcedAt)
+      }));
+
+      return {
+        success: true,
+        data: updated,
+        message: "User's assignments fetched"
+      }
+    } catch (error) {
+      if (error instanceof ExpectedError) {
+        return {
+          success: false,
+          message: error.message
+        }
+      }
+
+      captureException(error, {
+        tags: { action: 'getUserAssignments' },
+        extra: { userId }
+      });
+
+      return {
+        success: false,
+        message: 'An unexpected error occurred'
+      }
     }
-  } catch (error) {
-    return {
-      success: false,
-      message: 'An unexpected error occurred'
-    }
-  }
-}
+  },
+)

@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma"
 import { ClassAddUserSchema, ClassCreateSchema, ClassDeleteSchema, ClassRemoveUserSchema, ClassUpdateSchema } from "@/lib/schemas/class/ClassShema";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
+import { captureException } from "@sentry/nextjs";
 import { revalidatePath } from "next/cache";
 import z from "zod";
 
@@ -14,32 +15,35 @@ export async function createClass(payload: {
   name?: string,
   userId?: string
 }): DatabaseAction<{ id: string, name: string, slug: string }, typeof ClassCreateSchema> {
+  const currentUser = await getCurrentUser();
+  const classes = await getClasses();
+
+  const placeholderName = payload.name ?? `New Class ${classes.length}`;
+  const placeholderUserId = currentUser?.id ?? payload.userId;
+
+  const parsed = await ClassCreateSchema.safeParseAsync({
+    name: placeholderName,
+    userId: placeholderUserId
+  });
+
+  if (!parsed.success) return { 
+    success: false,
+    message: "Couldn't create class",
+    errors: z.treeifyError(parsed.error) 
+  }
+
+  const { name, userId } = parsed.data;
+  const slug = neutralizeString(name);
+
   try {
-    const currentUser = await getCurrentUser();
-    const classes = await getClasses();
-
-    const placeholderName = payload.name ?? `New Class ${classes.length}`;
-    const placeholderUserId = currentUser?.id ?? payload.userId;
-
-    const parsed = await ClassCreateSchema.safeParseAsync({
-      name: placeholderName,
-      userId: placeholderUserId
-    });
-
-    if (!parsed.success) return { 
-      success: false,
-      message: "Couldn't create class",
-      errors: z.treeifyError(parsed.error) 
-    }
-    
-    const { name, userId } = parsed.data;
-    const slug = neutralizeString(name);
-
     const result = await prisma.class.create({
-      data: { slug, name },
+      data: {
+        slug, 
+        name,
+        ...(userId && { users: { connect: { id: userId } } }),
+      },
     });
 
-    if (userId) addUserToClass({ id: result.id, userId });
     revalidatePath('/');
 
     return {
@@ -48,6 +52,11 @@ export async function createClass(payload: {
       data: result
     }
   } catch (error) {
+    captureException(error, {
+      tags: { action: 'createClass' },
+      extra: { name }
+    });
+
     return {
       success: false,
       message: 'An unexpected error occurred.'
@@ -78,6 +87,11 @@ export async function deleteClass(payload: {
       message: 'Class deleted'
     }
   } catch (error) {
+    captureException(error, {
+      tags: { action: 'deleteClass' },
+      extra: { id }
+    });
+
     return {
       success: false,
       message: 'An unexpected error occurred.'
@@ -106,6 +120,11 @@ export async function updateClassName(payload: {
     });
     revalidatePath('/');
   } catch (error) {
+    captureException(error, {
+      tags: { action: 'updateClassName' },
+      extra: { id, requestedName: name }
+    });
+
     return {
       success: false,
       message: 'An unexpected error occurred.'
@@ -141,6 +160,11 @@ export async function addUserToClass(payload: {
       message: 'Class updated'
     }
   } catch (error) {
+    captureException(error, {
+      tags: { action: 'addUserToClass' },
+      extra: { classId: id, userId }
+    });
+
     return {
       success: false,
       message: 'An unexpected error occurred.'
@@ -184,7 +208,12 @@ export async function removeUserFromClass(payload: {
         success: false,
         message: 'User or class not found.'
       };
-    }
+    };
+
+    captureException(error, {
+      tags: { action: 'removeUserFromClass' },
+      extra: { classId: id, userId }
+    });    
 
     return {
       success: false,

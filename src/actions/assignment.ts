@@ -9,6 +9,8 @@ import { DatabaseAction } from "@/types/Database";
 import { customAlphabet } from "nanoid";
 import z from "zod";
 
+import { captureException } from "@sentry/nextjs";
+
 export async function createAssignment(payload: {
   main: {
     title: string,
@@ -33,25 +35,25 @@ export async function createAssignment(payload: {
     Object.values(classes).map(v => v.classId)
   )];
 
+  const generateId = customAlphabet(
+    APP_CONFIGS.nanoid.CHARS,
+    APP_CONFIGS.nanoid.LENGTH
+  );
+
+  const id = generateId();
+  const slug = neutralizeString(main.title);
+
+  const shortId = `${slug}-${id}`;
+  const submissionDate = new Date(main.submissionDate);
+  const totalScore = main.totalScore !== undefined && main.totalScore !== null
+    ? Number(main.totalScore)
+    : null;     
+
   try {
-    const generateId = customAlphabet(
-      APP_CONFIGS.nanoid.CHARS,
-      APP_CONFIGS.nanoid.LENGTH
-    );
-
-    const id = generateId();
-    const slug = neutralizeString(main.title);
-
-    const shortId = `${slug}-${id}`;
-    const submissionDate = new Date(main.submissionDate);
-    const totalScore = main.totalScore !== undefined && main.totalScore !== null
-      ? Number(main.totalScore)
-      : null;   
-
     const result = await prisma.$transaction(async (tx) => {
       const assignmentInClasses = await tx.assignment.findFirst({
         where: {
-          slug,
+          shortId,
           classes: {some: {id: { in: classIdArray }}}
         },
         select: { 
@@ -95,6 +97,17 @@ export async function createAssignment(payload: {
       success: false,
       message: 'Assignment already exists'
     }
+
+    captureException(error, {
+      tags: { action: 'createAssignment' },
+      extra: {
+        shortId,
+        classIds: classIdArray,
+        title: main.title,
+        assignmentType: main.type,
+        hasTotalScore: totalScore !== null,
+      },
+    });
 
     return {
       success: false,
