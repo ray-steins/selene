@@ -13,7 +13,7 @@ function Block({ data }: { data: AssignmentWithClass }) {
 
   return (
     <li className={style['block-wrapper']}>
-      <Link href={`${ROUTES.dashboard.assignments}/${data.slug}`} className={style['block']}>
+      <Link href={`${ROUTES.dashboard.assignments}/${data.shortId}`} className={style['block']}>
         <div className={style['block__left']}>
           <div className={style['block__left__head']}>
             <span className={style['title']}>{ data.title }</span>
@@ -43,7 +43,7 @@ export default function BlockAssignmentList({ assignments }: { assignments: Assi
       {assignments.map(v => {
         return (
           <Block
-            key={v.slug} 
+            key={v.shortId} 
             data={v}
           />
         )

@@ -1,10 +1,14 @@
+import { APP_CONFIGS } from "@/constants/app";
 import { ClassPermissions } from "@/constants/permissions";
 import { ClassRolePermissions } from "@/constants/roles";
+import { getAssignments } from "@/data/assignment";
 import { getClasses } from "@/data/class";
-import { PrismaClient } from "@/generated/prisma";
+import { Assignment, PrismaClient } from "@/generated/prisma";
 import { mapPermissions } from "@/lib/permissions";
 import { mapRolePermissions } from "@/lib/roles";
+import { neutralizeString } from "@/lib/utils/stringUtils";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { customAlphabet } from "nanoid";
 import { Pool } from "pg";
 
 const connectionString = `${process.env.DATABASE_URL}`;
@@ -20,7 +24,7 @@ const roles = {
   class: mapRolePermissions(ClassRolePermissions, permissions.class)
 } satisfies Record<string, Record<string, string[]>>
 
-async function main() {
+async function seedClassRolesAndPerms() {
   const classes = await getClasses({ id: true }) as { id: string }[];
 
   /** Class permissions seeding */
@@ -79,8 +83,40 @@ async function main() {
   }
 
   await seedClassPermissions();
-  await seedClassRoles();
+  await seedClassRoles();  
 }
+
+async function populateAssignmentShortId() {
+  await prisma.$transaction(async (tx) => {
+    const assignments = await tx.assignment.findMany();
+
+    await Promise.all(assignments.map(async (assignment) => {
+      try {
+        const generateId = customAlphabet(
+          APP_CONFIGS.nanoid.CHARS,
+          APP_CONFIGS.nanoid.LENGTH
+        );
+
+        const id = generateId();
+        const slug = neutralizeString(assignment.title);
+
+        const shortId = `${slug}-${id}`;
+
+        await tx.assignment.update({
+          where: { id: assignment.id },
+          data: { shortId }
+        });
+
+        console.log(`Populated assignment ${assignment.title}`, assignment.id);
+      } catch (error) {
+        console.error(`Failed to populate shortId: ${assignment.title}`, assignment.id);
+        throw error
+      }
+    }));
+  })
+}
+
+async function main() {}
 
 main()
   .then(async () => {

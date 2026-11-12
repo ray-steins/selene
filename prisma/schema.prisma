@@ -155,7 +155,7 @@ model ClassCollection {
 
 model Assignment {
   id             String   @id @default(uuid())
-  slug           String   @unique
+  shortId        String   @unique
   title          String
   description    String
   announcedAt    DateTime @default(now())

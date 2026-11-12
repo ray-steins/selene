@@ -51,13 +51,13 @@ export default function TableAssignmentList({
 
             return (
               <Tooltip
-                key={`${data.slug}`}
+                key={`${data.shortId}`}
                 text={<AssignmentTooltip data={data} />}
               >
                 <tr className={style['table__body__row']}>
                   <td className={style['table__body__row__link-wrapper']}>
                     <Link 
-                      href={`${ROUTES.dashboard.assignments}/${data.slug}`} 
+                      href={`${ROUTES.dashboard.assignments}/${data.shortId}`} 
 
                       className={style['table__body__row__link-wrapper__link']}
                     />

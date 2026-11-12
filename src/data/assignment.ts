@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { Prisma } from "@/generated/prisma/client";
+import { Assignment, Prisma } from "@/generated/prisma/client";
 import { verifyAssignmentStatus } from "@/lib/assignments";
 import { AssignmentGetSchema, UserAssignmentsGetSchema } from "@/lib/schemas/assignment/AssignmentSchema";
 import { DatabaseAction } from "@/types/Database";
@@ -9,9 +9,9 @@ import { getUserClasses, UserClasses } from "./class";
 type AssignmentGetSinglePayload = (
   {
     id: string,
-    slug?: never
+    shortId?: never
   } | {
-    slug: string,
+    shortId: string,
     id?: never
   }
 ) & {
@@ -41,6 +41,23 @@ const assignmentExtension = {
  */
 export type AssignmentExtended = Prisma.AssignmentGetPayload<typeof assignmentExtension>;
 
+export async function getAssignments(): DatabaseAction<Assignment[]> {
+  try {
+    const result = await prisma.assignment.findMany();
+
+    return {
+      success: true,
+      data: result,
+      message: 'Assignments fetched'
+    }
+  } catch (error) {
+    return {
+      success: false,
+      message: 'An unexpected error occurred'
+    }
+  }
+}
+
 export async function getAssignment(payload: AssignmentGetSinglePayload): DatabaseAction<AssignmentExtended | null, typeof AssignmentGetSchema> {
   const parsed = await AssignmentGetSchema.safeParseAsync(payload);
   if (!parsed.success) return {
@@ -49,11 +66,11 @@ export async function getAssignment(payload: AssignmentGetSinglePayload): Databa
     errors: z.treeifyError(parsed.error)
   };
 
-  const { id, slug, userId } = parsed.data;
+  const { id, shortId, userId } = parsed.data;
 
   try {
     const result = await prisma.assignment.findUnique({
-      where: id ? { id } : { slug },
+      where: id ? { id } : { shortId },
       ...assignmentExtension 
     });
 
@@ -72,7 +89,7 @@ export async function getAssignment(payload: AssignmentGetSinglePayload): Databa
         message: "User doesn't exist"
       };
 
-      const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.slug));
+      const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.shortId));
       const updatedStatus = verifyAssignmentStatus(result, completedAssignmentSlugs);
 
       return {

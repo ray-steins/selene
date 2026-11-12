@@ -43,32 +43,13 @@ export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationI
   }
 }
 
-const PAGINATION = {
-  DEFAULT_LIMIT: 10,
-  MAX_LIMIT: 30
+export const APP_CONFIGS = {
+  paginate: {
+    DEFAULT_LIMIT: 10,
+    MAX_LIMIT: 30
+  },
+  nanoid: {
+    CHARS: 'abcdefghjklmnopqrstuvwxyz123456789',
+    LENGTH: 6
+  }
 }
-
-export const Days = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday'
-]
-
-export const Months = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December'
-]

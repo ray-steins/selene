@@ -65,9 +65,9 @@ export function filterAssignmentOnDue(
 
 export function verifyAssignmentStatus<T extends AssignmentWithClass>(
   assignment: T,
-  completedSlugs: ReadonlySet<string>,
+  completedShortIds: ReadonlySet<string>,
 ): T {
-  const status = completedSlugs.has(assignment.slug)
+  const status = completedShortIds.has(assignment.shortId)
     ? "COMPLETED"
     : addDays(assignment.submissionDate, 1) < new Date()
       ? "PASTDUE"

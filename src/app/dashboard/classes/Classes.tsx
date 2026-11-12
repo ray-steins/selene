@@ -3,7 +3,7 @@ import { useMemo, useRef } from "react";
 import { useState, useOptimistic, startTransition } from "react";
 
 import { createClass, updateClassName } from "@/actions/class/class";
-import { ROUTES } from "@/constants/app";
+import { APP_CONFIGS, ROUTES } from "@/constants/app";
 
 import { PrimaryButton } from "@/components/ui/button";
 import SearchBar from "@/components/misc/searchbar/Searchbar";
@@ -11,6 +11,8 @@ import SearchBar from "@/components/misc/searchbar/Searchbar";
 import style from './dashboard-classes.module.scss';
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 import { Class } from "@/generated/prisma";
+
+import { customAlphabet } from 'nanoid' 
 
 function ClassCard({
   data,
@@ -105,7 +107,12 @@ export default function ClassesPageClient({
   }, [classes, searchValue]);
 
   function addClass() {
-    const tempUUID = crypto.randomUUID();
+    const generateId = customAlphabet(
+      APP_CONFIGS.nanoid.CHARS,
+      APP_CONFIGS.nanoid.LENGTH
+    );
+
+    const tempUUID = generateId();
     const tempClass: Class = { 
       id: tempUUID,
       slug: `new-class-${optimisticClass.length}`, 

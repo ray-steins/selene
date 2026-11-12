@@ -124,6 +124,7 @@ function CreateAssignmentForm({
     const res = await createAssignment(payload as any);
     if (!res.success) {
       addSnackbar({ text: res.message, state: 'error' });
+      console.log(res);
 
       return;
     }

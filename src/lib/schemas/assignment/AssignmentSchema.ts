@@ -29,11 +29,11 @@ export const AssignmentEditShema = AssignmentCreateSchema.partial();
 export const AssignmentGetSchema = z
   .object({
     id: ResourceIdSchema.optional(),
-    slug: ResourceSlugSchema.optional(),
+    shortId: ResourceSlugSchema.optional(),
     userId: ResourceIdSchema.optional()
   })
-  .refine(({ id, slug }) => (id !== undefined) !== (slug !== undefined), {
-    error: 'Either id or slug can only be present'
+  .refine(({ id, shortId }) => (id !== undefined) !== (shortId !== undefined), {
+    error: 'Either id or shortId can only be present'
   });
 
 export const UserAssignmentsGetSchema = z.object({

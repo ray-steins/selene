@@ -5,12 +5,12 @@ import { requireUser } from "@/data/user";
 export default async function AssignmentSlug({
   params
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ shortId: string }>
 }) {
   const user = await requireUser();
 
-  const slug = (await params).slug;
-  const res = await getAssignment({ slug, userId: user.id });
+  const shortId = (await params).shortId;
+  const res = await getAssignment({ shortId, userId: user.id });
   
   if (!res.success) return <h1>{ res.message }</h1>;
 

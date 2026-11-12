@@ -1,9 +1,12 @@
 'use server';
 
+import { APP_CONFIGS } from "@/constants/app";
+import { Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 import { AssignmentCreateSchema } from "@/lib/schemas/assignment/AssignmentSchema";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
+import { customAlphabet } from "nanoid";
 import z from "zod";
 
 export async function createAssignment(payload: {
@@ -31,9 +34,24 @@ export async function createAssignment(payload: {
   )];
 
   try {
+    const generateId = customAlphabet(
+      APP_CONFIGS.nanoid.CHARS,
+      APP_CONFIGS.nanoid.LENGTH
+    );
+
+    const id = generateId();
+    const slug = neutralizeString(main.title);
+
+    const shortId = `${slug}-${id}`;
+    const submissionDate = new Date(main.submissionDate);
+    const totalScore = main.totalScore !== undefined && main.totalScore !== null
+      ? Number(main.totalScore)
+      : null;   
+
     const result = await prisma.$transaction(async (tx) => {
       const assignmentInClasses = await tx.assignment.findFirst({
         where: {
+          slug,
           classes: {some: {id: { in: classIdArray }}}
         },
         select: { 
@@ -41,27 +59,20 @@ export async function createAssignment(payload: {
         }
       });
       if (assignmentInClasses) {
-        const parsedClasses = assignmentInClasses.classes.map(({ id, name }, index) => {
-          const parsedClassName = `${name}${(index + 1) !== assignmentInClasses.classes.length ? ', ' : ''}`
-          return classIdArray.includes(id) ? parsedClassName : ''
-        });
+        const parsedClasses = assignmentInClasses.classes
+          .filter(({ id }) => classIdArray.includes(id))
+          .map(({ name }) => name);
 
         return {
           success: false as const,
-          message: `Assignment is already in class${parsedClasses.length >= 1 ? '' : 'es'}: ${parsedClasses.join('')}`
+          message: `Assignment is already in ${parsedClasses.length === 1 ? 'class' : 'classes'}: ${parsedClasses.join(', ')}`
         }
       }
-
-      const slug = neutralizeString(main.title);
-      const submissionDate = new Date(main.submissionDate);
-      const totalScore = main.totalScore !== undefined && main.totalScore !== null
-        ? Number(main.totalScore)
-        : null;      
 
       await tx.assignment.create({
         data: {
           ...main,
-          slug,
+          shortId,
           submissionDate,
           totalScore,
           announcedAt: main.announcedAt ? new Date(main.announcedAt) : undefined,
@@ -80,6 +91,11 @@ export async function createAssignment(payload: {
     
     return result;
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return {
+      success: false,
+      message: 'Assignment already exists'
+    }
+
     return {
       success: false,
       message: 'An unexpected error occurred'

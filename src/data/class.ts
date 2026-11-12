@@ -39,7 +39,7 @@ async function getClassDetails(id?: string, slug?: string, userId?: string) {
         where: userId ? { id: userId } : undefined,
         include: {
           completedAssignments: {
-            select: { slug: true }
+            select: { shortId: true }
           }
         }
       }
@@ -60,7 +60,7 @@ async function getUserClassDetails(userId: string) {
         }
       },
       completedAssignments: {
-        select: { slug: true }
+        select: { shortId: true }
       }
     },
   } satisfies Prisma.UserFindUniqueArgs;  
@@ -107,7 +107,7 @@ export async function getClass(payload: ClassGetPayload): DatabaseAction<ClassEx
         message: "User doesn't exist"
       }
 
-      const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.slug));
+      const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.shortId));
 
       const updatedAssignment = result.assignments ?? [].map(async (v) => verifyAssignmentStatus(v, completedAssignmentSlugs));
       return {
@@ -148,7 +148,7 @@ export async function getUserClasses(payload: { userId: string }): DatabaseActio
       message: "User doesn't have any class"
     }
 
-    const completedAssignmentSlugs = new Set(result.completedAssignments.map(({ slug }) => slug));
+    const completedAssignmentSlugs = new Set(result.completedAssignments.map(({ shortId }) => shortId));
     const updatedClasses = await Promise.all(result.classes.map(async (data) => ({
       ...data,
       assignments: data.assignments.map((assignment) => verifyAssignmentStatus(assignment, completedAssignmentSlugs))
@@ -160,6 +160,8 @@ export async function getUserClasses(payload: { userId: string }): DatabaseActio
       message: "User's classes fetched"
     }
   } catch (error) {
+    console.error(error);
+
     return {
       success: false,
       message: 'An unexpected error occurred'
