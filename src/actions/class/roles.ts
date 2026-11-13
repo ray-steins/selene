@@ -1,8 +1,10 @@
 'use server';
 
+import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
 import { ClassRoleCreateSchema } from "@/lib/schemas/class/ClassRoleSchema";
 import { DatabaseAction } from "@/types/Database";
+import { revalidatePath } from "next/cache";
 import z from "zod";
 
 export async function createClassRole(payload: {
@@ -30,12 +32,19 @@ export async function createClassRole(payload: {
       }
     });
 
+    revalidatePath('/dashboard', 'layout');
+
     return {
       success: true,
       data: {},
       message: 'Role created'
     }
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
+
     return {
       success: false,
       message: 'An unexpected error occurred.'

@@ -1,5 +1,5 @@
 import { unstable_cache } from "next/cache";
-import { getUserClasses } from "../class";
+import { getUserClasses } from "../class/class";
 import { prisma } from "@/lib/prisma";
 import { verifyAssignmentStatus } from "@/lib/assignments";
 import { ExpectedError } from "@/lib/errors";

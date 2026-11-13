@@ -1,7 +1,7 @@
 import { Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
-import { getCurrentUser } from "../user";
+import { getCurrentUser } from "@/data/user";
 import { ExpectedError } from "@/lib/errors";
 import { verifyAssignmentStatus } from "@/lib/assignments";
 

@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 
 import { requireUser } from '@/data/user';
 import DashboardPageClient from './Dashboard';
-import { getUserClasses } from '@/data/class';
+import { getUserClasses } from '@/data/class/class';
 import { ExpectedError } from '@/lib/errors';
 
 export default async function Dashboard() {

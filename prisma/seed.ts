@@ -1,7 +1,7 @@
 import { APP_CONFIGS } from "@/constants/app";
 import { ClassPermissions } from "@/constants/permissions";
 import { ClassRolePermissions } from "@/constants/roles";
-import { getClasses } from "@/data/class";
+import { getClasses } from "@/data/class/class";
 import { PrismaClient } from "@/generated/prisma";
 import { mapPermissions } from "@/lib/permissions";
 import { mapRolePermissions } from "@/lib/roles";

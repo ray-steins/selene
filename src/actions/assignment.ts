@@ -1,15 +1,27 @@
 'use server';
 
 import { APP_CONFIGS } from "@/constants/app";
-import { Prisma } from "@/generated/prisma";
+import { Assignment, Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
-import { AssignmentCreateSchema } from "@/lib/schemas/assignment/AssignmentSchema";
+import { AssignmentCreateSchema, AssignmentDeleteSchema } from "@/lib/schemas/assignment/AssignmentSchema";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
 import { customAlphabet } from "nanoid";
 import z from "zod";
 
 import { captureException } from "@sentry/nextjs";
+import { revalidatePath } from "next/cache";
+import { ExpectedError } from "@/lib/errors";
+
+type AssignmentDeletePayload = (
+  {
+    id: string
+    shortId?: never
+  } | {
+    shortId: string,
+    id?: never
+  }
+)
 
 export async function createAssignment(payload: {
   main: {
@@ -84,6 +96,8 @@ export async function createAssignment(payload: {
         }
       });
 
+      revalidatePath('/dashboard', 'layout');
+
       return {
         success: true as const,
         message: 'Assignment created',
@@ -93,6 +107,10 @@ export async function createAssignment(payload: {
     
     return result;
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }    
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return {
       success: false,
       message: 'Assignment already exists'
@@ -113,5 +131,47 @@ export async function createAssignment(payload: {
       success: false,
       message: 'An unexpected error occurred'
     };
+  }
+}
+
+export async function deleteAssignment(payload: AssignmentDeletePayload): DatabaseAction<{}, typeof AssignmentDeleteSchema> {
+  const parsed = await AssignmentDeleteSchema.safeParseAsync(payload);
+  if (!parsed.success) return {
+    success: false,
+    message: 'Failed to delete assignment',
+    errors: z.treeifyError(parsed.error)
+  }
+
+  const { id, slug: shortId } = parsed.data;
+  if (!id || !shortId) return {
+    success: false,
+    message: 'No given data',
+  }
+
+  try {
+    await prisma.assignment.delete({ where: id ? { id } : { shortId } });
+
+    revalidatePath('/dashboard', 'layout');
+
+    return {
+      success: true,
+      data: {},
+      message: 'Assignment deleted'
+    }
+  } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
+
+    captureException(error, {
+      tags: { action: 'deleteAssignment' },
+      extra: { id, shortId }
+    });
+
+    return {
+      success: false,
+      message: 'An unexpected error occured'
+    }
   }
 }

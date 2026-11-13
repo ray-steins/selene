@@ -20,9 +20,3 @@ export const ClassCollectionGetSchema = z
     (id !== undefined) !== (path !== undefined)), {
     error: 'Either id, or slug, or path can only be present'
   });
-
-/**
- * if slug is defined, if id is defined
- * if slug is defined, if path is defined
- * if id is defined, if path is defined
- */

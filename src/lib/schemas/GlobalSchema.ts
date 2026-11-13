@@ -33,3 +33,16 @@ export const ResourcePathSchema = z.string().trim()
   .regex(requirements.path.pattern, {
     error: messages.path.invalidChar.message
   });
+
+export const ResourceIdOrSlugSchema = z
+  .object({
+    id: ResourceIdSchema.optional(),
+    shortId: ResourceSlugSchema.optional(),
+    slug: ResourceSlugSchema.optional()
+  })
+  .refine(({ id, slug, shortId }) => (
+    (id !== undefined) !== (slug !== undefined) ||
+    (slug !== undefined) !== (shortId !== undefined) ||
+    (id !== undefined) !== (shortId !== undefined)), {
+    error: 'Either id, or slug, or shortId can only be present'
+  });

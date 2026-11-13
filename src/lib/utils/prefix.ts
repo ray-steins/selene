@@ -44,7 +44,7 @@ export function generateFieldNames(
   return names;
 }
 
-export function sortPrefixMapArray(array: [string, FormDataEntryValue][]) {
+export function sortPrefixMapArray(array: [string, FormDataEntryValue][], symbol = '.') {
   const t: Record<string, any> = {}
 
   for (const v of array) {
@@ -53,7 +53,7 @@ export function sortPrefixMapArray(array: [string, FormDataEntryValue][]) {
     const key = v[0]
     const val = v[1]
 
-    const keyTree = key.split('.');
+    const keyTree = key.split(`${symbol}`);
     for (const k of keyTree) {
       if (!current[k]) {
         let value = {};

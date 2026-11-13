@@ -1,4 +1,4 @@
-import { getClasses } from "@/data/class"
+import { getClasses } from "@/data/class/class"
 import ClassesPageClient from "./Classes";
 
 export default async function ClassesPage() {

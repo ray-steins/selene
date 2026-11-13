@@ -1,3 +1,6 @@
+import { PrefixMap } from "@/lib/utils/prefix"
+import { RolesMap } from "@/types/Roles"
+
 const ClassPermissions = {
   viewOnly: ['view'],
   fullPermission: ['view', 'update', 'write', 'delete']
@@ -22,4 +25,4 @@ export const ClassRolePermissions = {
       assignments: { permissions: ClassPermissions.fullPermission }      
     }
   }
-} as RolesMap
+} as const satisfies RolesMap

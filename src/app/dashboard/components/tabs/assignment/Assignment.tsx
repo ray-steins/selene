@@ -65,6 +65,9 @@ function AssignmentDonutChart({ assignments }: { assignments: AssignmentWithClas
           dataKey='amt'
 
           innerRadius={20}
+          paddingAngle={0}
+
+          stroke="none"
         />
         <Tooltip />
       </PieChart>

@@ -1,4 +1,4 @@
-import { getClass, getUserClasses } from "@/data/class";
+import { getClass, getUserClasses } from "@/data/class/class";
 import ClassSlugClient from "./ClassSlug";
 import { requireUser } from "@/data/user";
 
@@ -22,7 +22,9 @@ export default async function ClassSlug({
   if (!res.success) return <h1>{ res.message }</h1>;
 
   const userClasses = await getUserClasses({ userId: currentUser.id });
-  if (!userClasses.data!.some(c => c.slug === slug)) return <NotInClass />;
+  if (!userClasses.success) return <h1>{ userClasses.message }</h1>
+
+  if (!userClasses.data.some(c => c.slug === slug)) return <NotInClass />;
 
   return (
     <>

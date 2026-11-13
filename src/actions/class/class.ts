@@ -1,8 +1,9 @@
 'use server';
 
-import { getClasses } from "@/data/class";
+import { getClasses } from "@/data/class/class";
 import { getCurrentUser } from "@/data/user";
 import { Prisma } from "@/generated/prisma";
+import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma"
 import { ClassAddUserSchema, ClassCreateSchema, ClassDeleteSchema, ClassRemoveUserSchema, ClassUpdateSchema } from "@/lib/schemas/class/ClassShema";
 import { neutralizeString } from "@/lib/utils/stringUtils";
@@ -16,9 +17,10 @@ export async function createClass(payload: {
   userId?: string
 }): DatabaseAction<{ id: string, name: string, slug: string }, typeof ClassCreateSchema> {
   const currentUser = await getCurrentUser();
-  const classes = await getClasses();
+  const res = await getClasses();
+  if (!res.data) throw new ExpectedError('Classes are undefined');
 
-  const placeholderName = payload.name ?? `New Class ${classes.length}`;
+  const placeholderName = payload.name ?? `New Class ${res.data.length >= 1 ? res.data.length : ''}`;
   const placeholderUserId = currentUser?.id ?? payload.userId;
 
   const parsed = await ClassCreateSchema.safeParseAsync({
@@ -44,7 +46,7 @@ export async function createClass(payload: {
       },
     });
 
-    revalidatePath('/');
+    revalidatePath('/dashboard', 'layout');
 
     return {
       success: true,
@@ -52,6 +54,11 @@ export async function createClass(payload: {
       data: result
     }
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
+
     captureException(error, {
       tags: { action: 'createClass' },
       extra: { name }
@@ -81,12 +88,19 @@ export async function deleteClass(payload: {
       where: { id }
     });
 
+    revalidatePath('/dashboard', 'layout');
+
     return {
       success: true,
       data: {},
       message: 'Class deleted'
     }
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
+
     captureException(error, {
       tags: { action: 'deleteClass' },
       extra: { id }
@@ -118,8 +132,14 @@ export async function updateClassName(payload: {
       where: { id },
       data: { name, slug: newSlug }
     });
-    revalidatePath('/');
+
+    revalidatePath('/dashboard', 'layout');
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
+
     captureException(error, {
       tags: { action: 'updateClassName' },
       extra: { id, requestedName: name }
@@ -153,13 +173,19 @@ export async function addUserToClass(payload: {
         }
       }
     });
-    revalidatePath('/');
+
+    revalidatePath('/dashboard', 'layout');
 
     return {
       success: true,
       message: 'Class updated'
     }
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
+
     captureException(error, {
       tags: { action: 'addUserToClass' },
       extra: { classId: id, userId }
@@ -197,12 +223,18 @@ export async function removeUserFromClass(payload: {
       }
     });
 
+    revalidatePath('/dashboard', 'layout');
+
     return { 
       success: true, 
       message: 'User removed from class', 
       data: {} 
     }
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       return {
         success: false,

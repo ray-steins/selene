@@ -7,7 +7,7 @@ import { cache } from "react";
 import { captureException } from "@sentry/nextjs";
 import { getCachedAssignment, getCachedAssignments, getCachedUserAssignments } from "./cache/assignment";
 import { ExpectedError } from "@/lib/errors";
-import { UserClasses } from "./cache/class";
+import { UserClasses } from "./cache/class/class";
 
 export const assignmentExtension = {
   include: {
@@ -77,10 +77,21 @@ export const getAssignment = cache(async (payload: AssignmentGetSinglePayload): 
 
   try {
     const result = await getCachedAssignment(id, shortId, userId);
+    if (result === null) return {
+      success: false,
+      data: null,
+      message: 'Assignment not found'
+    };
+    
+    const updated: AssignmentExtended = {
+      ...result,
+      submissionDate: new Date(result.submissionDate),
+      announcedAt: new Date(result.announcedAt)
+    }
 
     return {
       success: true,
-      data: result,
+      data: updated,
       message: 'Assignment fetched'
     }
   } catch (error) {

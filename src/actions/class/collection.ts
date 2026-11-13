@@ -1,6 +1,7 @@
 'use server';
 
 import { CollectionType } from "@/generated/prisma";
+import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
 import { ClassCollectionCreateSchema } from "@/lib/schemas/class/ClassCollectionSchema";
 import { neutralizeString } from "@/lib/utils/stringUtils";
@@ -42,6 +43,11 @@ export async function addClassCollection(payload: {
       message: 'Collection created'
     }
   } catch (error) {
+    if (error instanceof ExpectedError) return {
+      success: false,
+      message: error.message
+    }
+
     return {
       success: false,
       message: 'An unexpected error occurred'

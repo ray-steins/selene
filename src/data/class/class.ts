@@ -5,7 +5,7 @@ import z from "zod";
 import { cache } from "react";
 import { captureException } from "@sentry/nextjs";
 import { ExpectedError } from "@/lib/errors";
-import { ClassExtended, getCachedClass, getCachedClasses, getCachedUserClasses, UserClasses } from "./cache/class";
+import { ClassExtended, getCachedClass, getCachedClasses, getCachedUserClasses, UserClasses } from '../cache/class/class'
 
 type ClassGetPayload = (
   {
