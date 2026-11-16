@@ -9,6 +9,10 @@ import style from './assignmentDropdown.module.scss';
 import IconButton from "@/components/ui/button/special/icon";
 import { useAlertDialogContext } from "@/components/ui/alertDialog/AlertDialog";
 import { ALERT_DIALOG_CONFIG } from "@/constants/dialog";
+import { deleteAssignment } from "@/actions/assignment";
+import { useRouter } from "next/navigation";
+import { ROUTES } from "@/constants/app";
+import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 
 function AssignmentEditOption({
   icon,
@@ -29,9 +33,20 @@ function AssignmentEditOption({
 
 export default function AssignmentEditDropdown({ id }: { id: string }) {
   const { openAlert } = useAlertDialogContext();
+  const { addSnackbar } = useSnackbarContext();
+  const router = useRouter();
 
-  const handleDelete = (id: string) => {
-    console.log('Deleting', id);
+  const handleDelete = async (id: string) => {
+    const res = await deleteAssignment({ id });
+    if (!res.success) {
+      addSnackbar({ text: res.message, state: 'error' });
+      return
+    }
+
+    router.push(ROUTES.dashboard.base);
+    addSnackbar({text: res.message, state: 'success'});
+
+    console.log('a');
   }
 
   const AssignmentOptions: DropdownConfig = {
@@ -44,7 +59,7 @@ export default function AssignmentEditDropdown({ id }: { id: string }) {
       action: () => {
         openAlert({
           ...ALERT_DIALOG_CONFIG.assignment.delete,
-          action: () => handleDelete(id)
+          action: async () => await handleDelete(id)
         })
       },
       props: {

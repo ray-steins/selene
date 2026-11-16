@@ -1,8 +1,8 @@
 export const ALERT_DIALOG_CONFIG = {
   assignment: {
     delete: {
-      title: 'Are you sure?',
-      description: 'This assignment will be deleted forever and can not be undone'
+      title: 'Are you sure you want to delete this assignment?',
+      description: 'This assignment will be deleted forever and cannot be restored.'
     }
   }
 } as const;

@@ -143,7 +143,7 @@ export async function deleteAssignment(payload: AssignmentDeletePayload): Databa
   }
 
   const { id, slug: shortId } = parsed.data;
-  if (!id || !shortId) return {
+  if (!id && !shortId) return {
     success: false,
     message: 'No given data',
   }

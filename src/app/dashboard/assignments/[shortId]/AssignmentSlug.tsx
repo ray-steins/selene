@@ -177,7 +177,7 @@ export default function AssignmentSlugClient({ data }: { data?: AssignmentExtend
               <div className={style['assignment-info__head__details__upper__due__remaining']}>
                 <span className={style['sub-title']}>
                   {
-                    remainingDays > 0 ? `${remainingDays} until due date`
+                    remainingDays > 0 ? `${remainingDays} days until due date`
                     : remainingDays === 0 ? 'Due tomorrow'
                     : remainingDays === 1 ? 'Due today'
                     : remainingDays < 0 ? `Due ${Math.abs(remainingDays)} days ago`
