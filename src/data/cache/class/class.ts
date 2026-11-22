@@ -13,9 +13,9 @@ import { verifyAssignmentStatus } from "@/lib/assignments";
 export type ClassExtended = NonNullable<Awaited<ReturnType<typeof getClassDetails>>>;
 export type UserClasses = NonNullable<Awaited<ReturnType<typeof getUserClassDetails>>>['classes'];
 
-async function getClassDetails(id?: string, slug?: string, userId?: string) {
+async function getClassDetails(id?: string, shortId?: string, userId?: string) {
   return await prisma.class.findUnique({
-    where: id ? { id } : { slug }, 
+    where: id ? { id } : { shortId }, 
     include: { 
       assignments: {
         include: {
@@ -56,8 +56,8 @@ async function getUserClassDetails(userId: string) {
 }
 
 export const getCachedClasses = unstable_cache(
-  async <T extends Prisma.ClassSelect = { id: true, slug: true, name: true }>(
-    select: T = { id: true, slug: true, name: true } as T
+  async <T extends Prisma.ClassSelect = { id: true, shortId: true, name: true }>(
+    select: T = { id: true, shortId: true, name: true } as T
   ): Promise<Prisma.ClassGetPayload<{ select: T }>[]> => {
     return await prisma.class.findMany({ select });
   },
@@ -75,6 +75,8 @@ export const getCachedClass = unstable_cache(
       if (!user) throw new ExpectedError('User not found');
 
       const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.shortId));
+
+      console.log(result)
 
       const statusVerified = result.assignments ?? [].map(async (v) => verifyAssignmentStatus(v, completedAssignmentSlugs));
 

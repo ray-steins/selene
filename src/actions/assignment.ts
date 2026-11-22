@@ -142,7 +142,7 @@ export async function deleteAssignment(payload: AssignmentDeletePayload): Databa
     errors: z.treeifyError(parsed.error)
   }
 
-  const { id, slug: shortId } = parsed.data;
+  const { id, shortId } = parsed.data;
   if (!id && !shortId) return {
     success: false,
     message: 'No given data',

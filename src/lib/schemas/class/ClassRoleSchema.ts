@@ -1,5 +1,5 @@
 import z from "zod";
-import { ResourceIdOrSlugSchema, ResourceIdSchema, ResourceNameSchema } from "../GlobalSchema";
+import { ResourceIdOrShortSchema, ResourceIdSchema, ResourceNameSchema } from "../GlobalSchema";
 import { GLOBAL_ERROR_MESSAGES, GLOBAL_REQUIREMENTS } from "@/lib/errors/global";
 
 const requirements = GLOBAL_REQUIREMENTS;
@@ -17,4 +17,4 @@ export const ClassRoleCreateSchema = z.object({
   permissions: z.array(z.string())
 });
 
-export const ClassRolesGetSchema = ResourceIdOrSlugSchema;
+export const ClassRolesGetSchema = ResourceIdOrShortSchema;

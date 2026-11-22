@@ -13,6 +13,7 @@ import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 import { Class } from "@/generated/prisma";
 
 import { customAlphabet } from 'nanoid' 
+import { generateShortId } from "@/lib/utils/stringUtils";
 
 function ClassCard({
   data,
@@ -30,7 +31,7 @@ function ClassCard({
   function commit() {
     setEditing(false);
     if (value.trim() && value !== data.name) {
-      onRename(data.slug, value.trim());
+      onRename(data.shortId, value.trim());
     } else {
       setValue(data.name);
     }
@@ -107,15 +108,10 @@ export default function ClassesPageClient({
   }, [classes, searchValue]);
 
   function addClass() {
-    const generateId = customAlphabet(
-      APP_CONFIGS.nanoid.CHARS,
-      APP_CONFIGS.nanoid.LENGTH
-    );
-
-    const tempUUID = generateId();
+    const tempId = generateShortId();
     const tempClass: Class = { 
-      id: tempUUID,
-      slug: `new-class-${optimisticClass.length}`, 
+      id: tempId,
+      shortId: `new-class-${optimisticClass.length}`, 
       name: `New Class ${optimisticClass.length}`,
     }
 
@@ -145,7 +141,7 @@ export default function ClassesPageClient({
     return (
       <div className={style['classes-container__class-list']}>
         {filteredClasses.map((v, i) => {
-          const link = `${ROUTES.dashboard.classes}/${v.slug}`;
+          const link = `${ROUTES.dashboard.classes}/${v.shortId}`;
 
           return (
             <div key={`${v}-${i}`} className={style['classes-container__class-wrapper']}>

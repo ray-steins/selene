@@ -1,5 +1,5 @@
 import z from "zod";
-import { ResourceIdOrSlugSchema, ResourceIdSchema, ResourceNameSchema, ResourceSlugSchema } from "../GlobalSchema";
+import { ResourceIdOrShortSchema, ResourceIdSchema, ResourceNameSchema } from "../GlobalSchema";
 import { ASSIGNMENT_REQUIREMENTS } from "@/lib/errors/assignment/requirements";
 import { ASSIGNMENT_ERROR_MESSAGES } from "@/lib/errors/assignment/errorMessages";
 import { AssignmentTypes } from "@/lib/assignments";
@@ -24,10 +24,10 @@ export const AssignmentCreateSchema = z.object({
   classes: z.record(z.string(), z.object({ classId: ResourceIdSchema }))
 });
 
-export const AssignmentDeleteSchema = ResourceIdOrSlugSchema;
+export const AssignmentDeleteSchema = ResourceIdOrShortSchema;
 export const AssignmentEditShema = AssignmentCreateSchema.partial();
 
-export const AssignmentGetSchema = ResourceIdOrSlugSchema.extend({
+export const AssignmentGetSchema = ResourceIdOrShortSchema.extend({
   userId: ResourceIdSchema.optional()
 });
 

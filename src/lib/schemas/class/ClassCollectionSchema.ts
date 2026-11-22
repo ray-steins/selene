@@ -1,5 +1,5 @@
 import z from "zod";
-import { ResourceIdSchema, ResourceNameSchema, ResourcePathSchema, ResourceSlugSchema } from "../GlobalSchema";
+import { ResourceIdSchema, ResourceNameSchema, ResourcePathSchema, ResourceShortIdSchema } from "../GlobalSchema";
 import { CollectionTypes } from "@/lib/collections";
 
 export const ClassCollectionCreateSchema = z.object({
@@ -11,12 +11,12 @@ export const ClassCollectionCreateSchema = z.object({
 export const ClassCollectionGetSchema = z
   .object({
     id: ResourceIdSchema.optional(),
-    slug: ResourceSlugSchema.optional(),
+    shortId: ResourceShortIdSchema.optional(),
     path: ResourcePathSchema.optional()
   })
-  .refine(({ id, slug, path }) => (
-    (id !== undefined) !== (slug !== undefined) ||
-    (slug !== undefined) !== (path !== undefined) ||
+  .refine(({ id, shortId, path }) => (
+    (id !== undefined) !== (shortId !== undefined) ||
+    (shortId !== undefined) !== (path !== undefined) ||
     (id !== undefined) !== (path !== undefined)), {
     error: 'Either id, or slug, or path can only be present'
   });

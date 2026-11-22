@@ -19,7 +19,8 @@ export const ROUTES = {
   dashboard: {
     base: '/dashboard',
     assignments: '/dashboard/assignments',
-    classes: '/dashboard/classes'
+    classes: '/dashboard/classes',
+    collections: '/dashboard/collections'
   }
 } as const
 
@@ -38,6 +39,11 @@ export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationI
     classes: {
       name: 'Classes',
       path: ROUTES.dashboard.classes,
+      icon: Shapes
+    },
+    collections: {
+      name: 'Collections',
+      path: ROUTES.dashboard.collections,
       icon: Shapes
     }
   }

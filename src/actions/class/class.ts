@@ -6,7 +6,7 @@ import { Prisma } from "@/generated/prisma";
 import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma"
 import { ClassAddUserSchema, ClassCreateSchema, ClassDeleteSchema, ClassRemoveUserSchema, ClassUpdateSchema } from "@/lib/schemas/class/ClassShema";
-import { neutralizeString } from "@/lib/utils/stringUtils";
+import { generateShortId, neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
 import { captureException } from "@sentry/nextjs";
 import { revalidatePath } from "next/cache";
@@ -15,7 +15,7 @@ import z from "zod";
 export async function createClass(payload: {
   name?: string,
   userId?: string
-}): DatabaseAction<{ id: string, name: string, slug: string }, typeof ClassCreateSchema> {
+}): DatabaseAction<{ id: string, name: string, shortId: string }, typeof ClassCreateSchema> {
   const currentUser = await getCurrentUser();
   const res = await getClasses();
   if (!res.data) throw new ExpectedError('Classes are undefined');
@@ -35,12 +35,12 @@ export async function createClass(payload: {
   }
 
   const { name, userId } = parsed.data;
-  const slug = neutralizeString(name);
+  const shortId = generateShortId();
 
   try {
     const result = await prisma.class.create({
       data: {
-        slug, 
+        shortId, 
         name,
         ...(userId && { users: { connect: { id: userId } } }),
       },
@@ -125,12 +125,10 @@ export async function updateClassName(payload: {
   }
 
   const { id, name } = parsed.data;
-  const newSlug = neutralizeString(name);
-
   try {
     await prisma.class.update({
       where: { id },
-      data: { name, slug: newSlug }
+      data: { name }
     });
 
     revalidatePath('/dashboard', 'layout');

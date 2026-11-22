@@ -1,5 +1,5 @@
 import z from "zod";
-import { ResourceIdOrSlugSchema, ResourceIdSchema, ResourceNameSchema, ResourceSlugSchema } from "../GlobalSchema";
+import { ResourceIdOrShortSchema, ResourceIdSchema, ResourceNameSchema } from "../GlobalSchema";
 import { GLOBAL_ERROR_MESSAGES, GLOBAL_REQUIREMENTS } from "@/lib/errors/global";
 
 const requirements = GLOBAL_REQUIREMENTS;
@@ -34,7 +34,7 @@ export const ClassRemoveUserSchema = z.object({
   userId: ResourceIdSchema,
 });
 
-export const ClassGetSchema = ResourceIdOrSlugSchema.extend({
+export const ClassGetSchema = ResourceIdOrShortSchema.extend({
   userId: ResourceIdSchema.optional()
 });
 

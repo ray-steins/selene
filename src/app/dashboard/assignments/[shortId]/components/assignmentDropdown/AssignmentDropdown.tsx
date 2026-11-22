@@ -43,7 +43,7 @@ export default function AssignmentEditDropdown({ id }: { id: string }) {
       return
     }
 
-    router.push(ROUTES.dashboard.base);
+    router.back();
     addSnackbar({text: res.message, state: 'success'});
 
     console.log('a');

@@ -14,8 +14,6 @@ export default function ClassSlugClient({
 }) {
   if (!data) notFound();
 
-  const assignmentsThisWeek = filterAssignmentOnDue(data.assignments, 'week');
-
   return (
     <div className={style['class-info-wrapper']}>
       <h3>{ data.name }</h3>
@@ -24,10 +22,6 @@ export default function ClassSlugClient({
           <DashboardPercentageContainer title='Total Assignments'
             max={data.assignments.length}
             value={data.assignments.filter(v => v.status === 'COMPLETED').length}
-          />
-          <DashboardPercentageContainer title='Total Assignments This Week' 
-            max={assignmentsThisWeek.length}
-            value={assignmentsThisWeek.filter(v => v.status === 'COMPLETED').length}
           />
         </section>
         <section className={style['class-info-wrapper__assignment-section__lower']}>

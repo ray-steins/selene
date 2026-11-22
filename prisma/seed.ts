@@ -5,7 +5,7 @@ import { getClasses } from "@/data/class/class";
 import { PrismaClient } from "@/generated/prisma";
 import { mapPermissions } from "@/lib/permissions";
 import { mapRolePermissions } from "@/lib/roles";
-import { neutralizeString } from "@/lib/utils/stringUtils";
+import { generateShortId, neutralizeString } from "@/lib/utils/stringUtils";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { customAlphabet } from "nanoid";
 import { Pool } from "pg";
@@ -88,21 +88,39 @@ async function seedClassRolesAndPerms() {
   await seedClassRoles();  
 }
 
+async function populateClassShortId() {
+  await prisma.$transaction(async (tx) => {
+    const classes = await tx.class.findMany();
+
+    await Promise.all(classes.map(async (data) => {
+      try {
+        const shortId = generateShortId();
+
+        await tx.class.update({
+          where: { id: data.id },
+          data: { shortId }
+        });
+
+        console.log(`Populated class ${data.name}`, data.id);
+      } catch (error) {
+        console.error(`Failed to populate shortId: ${data.name}`, data.id);
+        throw error
+      }
+    }));
+  },
+  {
+    maxWait: 5000,
+    timeout: 15000,
+  })
+}
+
 async function populateAssignmentShortId() {
   await prisma.$transaction(async (tx) => {
     const assignments = await tx.assignment.findMany();
 
     await Promise.all(assignments.map(async (assignment) => {
       try {
-        const generateId = customAlphabet(
-          APP_CONFIGS.nanoid.CHARS,
-          APP_CONFIGS.nanoid.LENGTH
-        );
-
-        const id = generateId();
-        const slug = neutralizeString(assignment.title);
-
-        const shortId = `${slug}-${id}`;
+        const shortId = generateShortId();
 
         await tx.assignment.update({
           where: { id: assignment.id },
@@ -114,11 +132,17 @@ async function populateAssignmentShortId() {
         console.error(`Failed to populate shortId: ${assignment.title}`, assignment.id);
         throw error
       }
-    }));
+    })); 
+  },
+  {
+    maxWait: 5000,
+    timeout: 15000,
   })
 }
 
-async function main() {}
+async function main() {
+  await populateClassShortId();
+}
 
 main()
   .then(async () => {

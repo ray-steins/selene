@@ -10,9 +10,9 @@ import { ClassExtended, getCachedClass, getCachedClasses, getCachedUserClasses, 
 type ClassGetPayload = (
   {
     id: string,
-    slug?: never
+    shortId?: never
   } | {
-    slug: string,
+    shortId: string,
     id?: never
   }
 ) & {
@@ -20,8 +20,8 @@ type ClassGetPayload = (
 };
 
 export const getClasses = cache(
-  async <T extends Prisma.ClassSelect = { id: true, slug: true, name: true }>(
-    select: T = { id: true, slug: true, name: true } as T
+  async <T extends Prisma.ClassSelect = { id: true, shortId: true, name: true }>(
+    select: T = { id: true, shortId: true, name: true } as T
   ): DatabaseAction<Prisma.ClassGetPayload<{ select: T }>[]> => {
     try {
       const result = await getCachedClasses(select);
@@ -52,10 +52,10 @@ export const getClass = cache(async (payload: ClassGetPayload): DatabaseAction<C
     errors: z.treeifyError(parsed.error)
   }
 
-  const { id, slug, userId } = parsed.data;
+  const { id, shortId, userId } = parsed.data;
 
   try {
-    const result = await getCachedClass(id, slug, userId);
+    const result = await getCachedClass(id, shortId, userId);
 
     return {
       success: true,

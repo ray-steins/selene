@@ -1,3 +1,6 @@
+import { APP_CONFIGS } from "@/constants/app";
+import { customAlphabet } from "nanoid";
+
 export function capitalize(str: string) {
   if (!str) return '';
   return str.charAt(0).toUpperCase() + str.slice(1);
@@ -17,11 +20,11 @@ export function neutralizeString(str: string) {
   if (!str) return '';
 
   return str    
+    .normalize('NFKC')
     .toLowerCase()
     .trim()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/[\s_]+/g, '-')
-    .replace(/-+/g, '-');
+    .replace(/[^\p{L}\p{N}\p{M}]+/gu, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
 export function convertCamel(str: string, mode?: 'caps' | 'dash'): string {
@@ -83,4 +86,13 @@ export function calculateString(expression: string): number {
   }
 
   return fn(a, b);
+}
+
+export function generateShortId() {
+  const generateId = customAlphabet(
+    APP_CONFIGS.nanoid.CHARS,
+    APP_CONFIGS.nanoid.LENGTH
+  );
+
+  return generateId();
 }

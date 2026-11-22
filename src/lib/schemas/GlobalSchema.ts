@@ -17,16 +17,13 @@ export const ResourceNameSchema = z.string().trim()
     error: messages.name.invalidChar.error
   });
 
-export const ResourceSlugSchema = z.string().trim()
-  .min(requirements.slug.minLength, {
-    error: messages.slug.invalidChar.error
-  })
-  .max(requirements.slug.maxLength, {
-    error: messages.slug.invalidChar.error
+export const ResourceShortIdSchema = z.string().trim()
+  .length(requirements.shortId.length, {
+    error: messages.shortId.improperLength.error
   })
   .toLowerCase()
-  .regex(requirements.slug.pattern, {
-    error: messages.slug.invalidChar.error
+  .regex(requirements.shortId.pattern, {
+    error: messages.shortId.invalidChar.error
   });
 
 export const ResourcePathSchema = z.string().trim()
@@ -34,15 +31,12 @@ export const ResourcePathSchema = z.string().trim()
     error: messages.path.invalidChar.message
   });
 
-export const ResourceIdOrSlugSchema = z
+export const ResourceIdOrShortSchema = z
   .object({
     id: ResourceIdSchema.optional(),
-    shortId: ResourceSlugSchema.optional(),
-    slug: ResourceSlugSchema.optional()
+    shortId: ResourceShortIdSchema.optional()
   })
-  .refine(({ id, slug, shortId }) => (
-    (id !== undefined) !== (slug !== undefined) ||
-    (slug !== undefined) !== (shortId !== undefined) ||
+  .refine(({ id, shortId }) => (
     (id !== undefined) !== (shortId !== undefined)), {
     error: 'Either id, or slug, or shortId can only be present'
   });

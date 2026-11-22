@@ -1,15 +1,15 @@
-import { ErrorEntry, ErrorGroup } from "@/types/FieldErrors";
+import { APP_CONFIGS } from "@/constants/app";
+import { ErrorGroup } from "@/types/FieldErrors";
 
 export const GLOBAL_REQUIREMENTS = {
   name: {
     minLength: 3,
     maxLength: 128,
-    pattern: /^[a-zA-Z0-9][a-zA-Z0-9 _-]*[a-zA-Z0-9]$|^[a-zA-Z0-9]$/    
+    pattern: /^(?=.*\p{L}|.*\p{N})[\p{L}\p{N}\s.,:_\-&'\/()]+$/u
   },
-  slug: {
-    minLength: 3,
-    maxLength: 128,
-    pattern: /^[a-z0-9-]+$/    
+  shortId: {
+    length: APP_CONFIGS.nanoid.LENGTH,
+    pattern: /^[a-zA-Z0-9]+$/
   },
   path: {
     minLength: 1,
@@ -25,17 +25,17 @@ export const GLOBAL_ERROR_MESSAGES = {
     },
     invalidChar: {
       error: `NAME_INVALID_CHAR`,
-      message: 'Class name can only contain letters, numbers, spaces, hyphens (-), and underscores (_).'
+      message: 'Name contains invalid characters'
     }
   },
-  slug: {
+  shortId: {
     improperLength: {
-      error: `SLUG_IMPROPER_LENGTH`,
-      message: `Slug must be ${GLOBAL_REQUIREMENTS.name.minLength}-${GLOBAL_REQUIREMENTS.name.maxLength} characters long`
+      error: `SHORT_ID_IMPROPER_LEGNTH`,
+      message: `Short ID must be ${GLOBAL_REQUIREMENTS.shortId.length} characters long`
     },
     invalidChar: {
-      error: `SLUG_INVALID_CHAR`,
-      message: 'Slug can only contain letters, numbers, and hyphens (-)'
+      error: `SHORT_ID_INVALID_CHAR`,
+      message: 'Short ID can only contain letters and characters'
     }    
   },
   path: {

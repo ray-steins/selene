@@ -45,12 +45,13 @@ export async function getCollection(payload: GetCollectionPayload): DatabaseActi
     message: "Couldn't fetch collection"
   }
 
-  const { id, slug, path } = parsed.data;
+  const { id, shortId, path } = parsed.data;
+  const slug = 'PLACEHOLDER FIX LATER';
 
   try {
     const result = await prisma.classCollection.findUnique({
       where: {
-        ...(id ? { id } : slug ? { slug } : { path })
+        ...(id ? { id } : shortId ? { slug } : { path })
       }
     });
 

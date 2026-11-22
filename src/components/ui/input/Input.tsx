@@ -66,6 +66,7 @@ export function Input({
   checklistTitle,
   onChange,
   type,
+  ref,
   ...props
 }: InputProps) {
   const [showChecklist, setShowChecklist] = useState(false);
@@ -93,6 +94,7 @@ export function Input({
         <input 
           {...props}
           type={type}
+          ref={ref}
 
           name={name}
 
