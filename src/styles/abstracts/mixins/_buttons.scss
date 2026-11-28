@@ -75,10 +75,9 @@
   align-items: center;
   justify-content: center;
 
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: auto;
+  position: relative;
+  width: fit-content;
+  height: fit-content;
 
   padding: var(--unit-4px);
 

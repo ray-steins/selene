@@ -6,6 +6,7 @@ import MainContents from './components/layout/mainContent/MainContents';
 
 import style from './dashboard.module.scss';
 import { getUserClasses } from '@/data/class/class';
+import SidebarNavigation from './components/layout/sidebar/navigation/SidebarNavigation';
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const currentUser = await requireUser();
@@ -17,7 +18,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <section className={style['dashboard-wrapper']} >
-      <Sidebar userClasses={res.data}/>
+      <SidebarNavigation />
       <MainContents>
         { children }
       </MainContents>

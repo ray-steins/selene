@@ -20,7 +20,7 @@
   }
 
   .lucide {
-    stroke-width: 1.5px;
+    stroke-width: var(--icon-weight-regular);
 
     height: var(--font-size-m);
     width: auto;

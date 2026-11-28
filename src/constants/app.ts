@@ -34,7 +34,7 @@ export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationI
     assignments: {
       name: 'Assignments',
       path: ROUTES.dashboard.assignments,
-      icon: Folder
+      icon: Shapes
     },
     classes: {
       name: 'Classes',
@@ -44,7 +44,7 @@ export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationI
     collections: {
       name: 'Collections',
       path: ROUTES.dashboard.collections,
-      icon: Shapes
+      icon: Folder
     }
   }
 }
