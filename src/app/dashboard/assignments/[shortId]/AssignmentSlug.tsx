@@ -90,7 +90,7 @@ function SubInformation({
     classes: {
       id: string,
       name: string,
-      slug: string
+      shortId: string
     }[]
   }
 }) {
@@ -102,8 +102,8 @@ function SubInformation({
           <ul className={style['sub-information__container__data__class-list']}>
             {data.classes.map((v, i) => {
               return (
-                <li key={`${neutralizeString(v.name)}-${i}`}>
-                  <Link href={`${ROUTES.dashboard.classes}/${v.slug}`}>
+                <li key={v.shortId}>
+                  <Link href={`${ROUTES.dashboard.classes}/${v.shortId}`}>
                     <span className={style['sub-information__data']}>{ v.name }</span>
                   </Link>
                   {data.classes.length >= 1 && (i + 1) !== data.classes.length ? 

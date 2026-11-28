@@ -98,9 +98,9 @@ model Verification {
 }
 
 model Class {
-  id      String  @id @default(uuid())
+  id      String @id @default(uuid())
   name    String
-  shortId String  @unique
+  shortId String @unique
 
   users            User[]
   assignments      Assignment[]
@@ -137,11 +137,12 @@ model ClassRole {
 }
 
 model ClassCollection {
-  id   String         @id @default(uuid())
-  slug String         @unique
-  path String         @unique @default("/")
-  name String
-  type CollectionType
+  id      String         @id @default(uuid())
+  slug    String         @unique
+  shortId String?
+  path    String         @unique @default("/")
+  name    String
+  type    CollectionType
 
   parentId String?
   parent   ClassCollection?  @relation("CollectionHeirarchy", fields: [parentId], references: [id])

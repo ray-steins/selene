@@ -4,7 +4,7 @@ import { APP_CONFIGS } from "@/constants/app";
 import { Assignment, Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 import { AssignmentCreateSchema, AssignmentDeleteSchema } from "@/lib/schemas/assignment/AssignmentSchema";
-import { neutralizeString } from "@/lib/utils/stringUtils";
+import { generateShortId, neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
 import { customAlphabet } from "nanoid";
 import z from "zod";
@@ -47,15 +47,8 @@ export async function createAssignment(payload: {
     Object.values(classes).map(v => v.classId)
   )];
 
-  const generateId = customAlphabet(
-    APP_CONFIGS.nanoid.CHARS,
-    APP_CONFIGS.nanoid.LENGTH
-  );
+  const shortId = generateShortId();
 
-  const id = generateId();
-  const slug = neutralizeString(main.title);
-
-  const shortId = `${slug}-${id}`;
   const submissionDate = new Date(main.submissionDate);
   const totalScore = main.totalScore !== undefined && main.totalScore !== null
     ? Number(main.totalScore)

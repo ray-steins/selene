@@ -76,8 +76,6 @@ export const getCachedClass = unstable_cache(
 
       const completedAssignmentSlugs = new Set(user.completedAssignments.map(assignment => assignment.shortId));
 
-      console.log(result)
-
       const statusVerified = result.assignments ?? [].map(async (v) => verifyAssignmentStatus(v, completedAssignmentSlugs));
 
       const updatedAssignments = statusVerified.map(assignment => ({

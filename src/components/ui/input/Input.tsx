@@ -93,7 +93,7 @@ export function Input({
       <Wrapper>
         <input 
           {...props}
-          type={type}
+          {...(type !== 'password' ? { type } : {})}
           ref={ref}
 
           name={name}

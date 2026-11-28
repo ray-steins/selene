@@ -9,7 +9,7 @@
 @layer components {
   .content {
     @include floating-overlay(true);
-    @include flex-column(var(--unit-8px));
+    @include flex-column();
 
     border: none;
     border-radius: var(--shape-ui-border-radius-small);

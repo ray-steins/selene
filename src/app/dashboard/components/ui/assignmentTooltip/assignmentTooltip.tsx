@@ -26,8 +26,8 @@ export function AssignmentTooltip({
 
               return (
                 <Link 
-                  key={v.slug}
-                  href={`${ROUTES.dashboard.classes}/${v.slug}`}
+                  key={v.shortId}
+                  href={`${ROUTES.dashboard.classes}/${v.shortId}`}
                 >
                   { display }
                 </Link>
