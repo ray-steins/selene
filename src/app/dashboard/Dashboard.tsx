@@ -13,7 +13,7 @@ import { WholeButtons } from "@/components/containers/tab/styles/tabStyles";
 
 export default function DashboardPageClient({ assignments }: { assignments: AssignmentWithClass[] }) {
   const DashboardTabs: TabProps = {
-    label: 'dashboard',
+    label: 'Dashboard Tabs',
     tabs: [
       {
         name: 'Assignments',
