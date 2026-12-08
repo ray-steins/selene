@@ -4,7 +4,7 @@ import { CollectionType } from "@/generated/prisma";
 import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
 import { ClassCollectionCreateSchema } from "@/lib/schemas/class/ClassCollectionSchema";
-import { neutralizeString } from "@/lib/utils/stringUtils";
+import { generateShortId, neutralizeString } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
 import z from "zod";
 
@@ -23,15 +23,15 @@ export async function addClassCollection(payload: {
   const { name, type, path: parsedPath } = parsed.data;
 
   try {
-    const slug = neutralizeString(name);
+    const shortId = generateShortId();
 
     const fallbackPath = parsedPath ?? '/';
-    const path = `${fallbackPath}/${slug}`
+    const path = `${fallbackPath}/${shortId}`
 
     await prisma.classCollection.create({
       data: {
         name,
-        slug,
+        shortId,
         type,
         path
       }

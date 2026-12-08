@@ -38,5 +38,5 @@ export const ResourceIdOrShortSchema = z
   })
   .refine(({ id, shortId }) => (
     (id !== undefined) !== (shortId !== undefined)), {
-    error: 'Either id, or slug, or shortId can only be present'
+    error: 'Either id , or shortId can only be present'
   });

@@ -8,16 +8,16 @@ import { DatabaseAction } from "@/types/Database";
 type GetCollectionPayload = (
   {
     id: string,
-    slug?: never,
+    shortId?: never,
     path?: never
   } | {
-    slug: string,
+    shortId: string,
     id?: never,
     path?: never
   } | {
     path: string,
     id?: never,
-    slug?: never
+    shortId?: never
   }
 );
 
@@ -46,12 +46,11 @@ export async function getCollection(payload: GetCollectionPayload): DatabaseActi
   }
 
   const { id, shortId, path } = parsed.data;
-  const slug = 'PLACEHOLDER FIX LATER';
 
   try {
     const result = await prisma.classCollection.findUnique({
       where: {
-        ...(id ? { id } : shortId ? { slug } : { path })
+        ...(id ? { id } : shortId ? { shortId } : { path })
       }
     });
 

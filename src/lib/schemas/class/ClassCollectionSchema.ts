@@ -18,5 +18,5 @@ export const ClassCollectionGetSchema = z
     (id !== undefined) !== (shortId !== undefined) ||
     (shortId !== undefined) !== (path !== undefined) ||
     (id !== undefined) !== (path !== undefined)), {
-    error: 'Either id, or slug, or path can only be present'
+    error: 'Either id, or shortId, or path can only be present'
   });
