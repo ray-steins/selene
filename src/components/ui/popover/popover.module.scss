@@ -20,21 +20,20 @@
 		max-height: var(--popover-max-height);
 
 		&[data-state="open"][data-side="top"] {
-			animation-name: slideDownAndFade;
+			@include pivotal-pop-out(bottom);
 		}
 		&[data-state="open"][data-side="right"] {
-			animation-name: slideLeftAndFade;
+			@include pivotal-pop-out(left);
 		}
 		&[data-state="open"][data-side="bottom"] {
-			animation-name: slideUpAndFade;
+			@include pivotal-pop-out(top);
 		}
 		&[data-state="open"][data-side="left"] {
-			animation-name: slideRightAndFade;
+			@include pivotal-pop-out(right);
 		}
 
 		&:focus {
-			box-shadow: var(--shape-ui-dropshadow-medium);
-
+			box-shadow: var(--shape-ui-drop-shadow-high);
 			border-color: var(--color-primary);
 
 			.popover-content__arrow {

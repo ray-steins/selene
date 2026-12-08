@@ -4,11 +4,17 @@ import { Toast as RadixToast } from "radix-ui";
 
 import style from './snackbar.module.scss';
 import { ComponentPropsWithoutRef, createContext, useCallback, useContext, useState } from "react";
-import { Check, CircleAlert, CircleCheck, LucideIcon, TriangleAlert } from "lucide-react";
+import { Check, CircleAlert, CircleCheck, LucideIcon, TriangleAlert, X } from "lucide-react";
+import { BlankButton } from "../button";
+import IconButton from "../button/special/icon";
 
 type SnackbarStates = 'neutral' | 'success' | 'warning' | 'error';
 export type SnackbarData = {
-  state?: SnackbarStates
+  state?: SnackbarStates,
+  action?: {
+    text: string,
+    fn: (...args: any[]) => void;
+  }
   text: string
 }
 
@@ -44,13 +50,13 @@ const SnackbarStateIcons: Record<Exclude<SnackbarStates, 'neutral'>, LucideIcon>
   error: CircleAlert
 }
 const SnackbarStateAccents: Record<Exclude<SnackbarStates, 'neutral'>, string> = {
-  success: 'var(--color-semantic-success)',
+  success: 'var(--color-semantic-sucess)',
   warning: 'var(--color-semantic-warning)',
   error: 'var(--color-semantic-danger)'
 }
 
 function SnackbarComponent({ entry, ...props }: SnackbarProps) {
-  const { state, text } = entry.data;
+  const { state, text, action } = entry.data;
   const assignedState: SnackbarStates = state ?? 'neutral'
 
   const Icon = assignedState !== 'neutral' ? SnackbarStateIcons[assignedState] : undefined
@@ -61,12 +67,11 @@ function SnackbarComponent({ entry, ...props }: SnackbarProps) {
       <RadixToast.Root className={style['snackbar-root']} {...props}>
         <RadixToast.Title 
           asChild 
-          className={style['snackbar-root__text']}
         >
-          <div>
+          <div className={style['snackbar-root__title']}>
             {Icon  && (
               <div
-                className={style['snackbar-root__text__state']}
+                className={style['snackbar-root__title__state']}
               >
                 <Icon color={Accent}/>
               </div>
@@ -77,11 +82,25 @@ function SnackbarComponent({ entry, ...props }: SnackbarProps) {
                   assignedState === 'error' ? Accent : 'var(--color-foreground)'
                 }`
               }}
+
+              className={style['snackbar-root__title__text']}
             >
               { text }
             </span>
           </div>
         </RadixToast.Title>
+        <div className={style['snackbar-root__action-container']}>
+          {action && (
+            <RadixToast.Action asChild altText={action.text}>
+              <BlankButton onClick={action.fn}>{ action.text }</BlankButton>
+            </RadixToast.Action>
+          )}
+          {!action && (
+            <RadixToast.Close asChild>
+              <IconButton icon={X} tooltip='Close' />
+            </RadixToast.Close>
+          )}
+        </div>        
       </RadixToast.Root>
     </>
   )

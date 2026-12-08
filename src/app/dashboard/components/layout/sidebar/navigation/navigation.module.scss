@@ -24,7 +24,7 @@
   }
 
   .nav-button {
-    --opacity-active: 0.5;
+    --opacity-active: 0.3;
     --color-active: rgb(from var(--color-primary) r g b / var(--opacity-active));
 
     padding: var(--unit-8px);
@@ -33,9 +33,13 @@
       stroke-width: var(--icon-weight-medium);
     }
 
+    :hover {
+      background-origin: red;
+    }
+
     &--active {
       background-color: var(--color-active);
-      color: var(--color-foreground);
+      color: var(--color-primary);
       font-weight: var(--font-weight-medium);
 
       &:hover {
@@ -46,23 +50,7 @@
       }
     }  
   }
-
-  .head {
-    &__add-button {
-      border-radius: 999;
-
-      aspect-ratio: 1;
-      width: 100%;
-
-      padding: var(--unit-8px);   
-
-      &__icon {
-        @include full-size;
-        stroke-width: var(--icon-weight-medium);
-      }
-    }
-  }
-
+  
   .body {
     flex: 1;
 

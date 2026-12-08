@@ -67,34 +67,40 @@ export default function Dialog({ children }: { children: React.ReactNode }) {
                 })}
               >
                 <div className={style['overlay__container__contents']}>
-                  {(data.title || data.description) && (
-                    <div className={style['overlay__container__contents__details']}>
-                      {data.title && (
-                        <RadixDialog.Title 
-                          className={style['overlay__container__contents__details__title']}
-                        >
-                          { data.title }
-                        </RadixDialog.Title>
+                  <div className={style['overlay__container__contents__head']}>
+                    <div className={style['overlay__container__contents__head__title']}>
+                      {(data.title || data.description) && (
+                        <div className={style['overlay__container__contents__details']}>
+                          {data.title && (
+                            <RadixDialog.Title 
+                              className={style['overlay__container__contents__details__title']}
+                            >
+                              { data.title }
+                            </RadixDialog.Title>
+                          )}
+                          {data.description && (
+                            <RadixDialog.Description 
+                              className={style['overlay__container__contents__details__description']}
+                            >
+                              { data.description }
+                            </RadixDialog.Description>
+                          )}
+                        </div>                    
                       )}
-                      {data.description && (
-                        <RadixDialog.Description 
-                          className={style['overlay__container__contents__details__description']}
-                        >
-                          { data.description }
-                        </RadixDialog.Description>
-                      )}
-                    </div>                    
-                  )}
+                    </div>
+                    <div className={style['overlay__container__contents__head__close']}>
+                      <RadixDialog.Close asChild>
+                        <IconButton 
+                          icon={X}
+                          tooltip='Close'
+                        />
+                      </RadixDialog.Close> 
+                    </div>
+                  </div>
                   <div className={style['overlay__container__contents__main']}>
                     { data.dialogContents }
                   </div>
-                </div>              
-                <RadixDialog.Close asChild>
-                  <IconButton 
-                    icon={X}
-                    tooltip='Close'
-                  />
-                </RadixDialog.Close>
+                </div>
               </RadixDialog.Content>
             )}            
           </RadixDialog.Overlay>

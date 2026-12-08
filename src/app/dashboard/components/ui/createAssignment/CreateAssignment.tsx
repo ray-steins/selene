@@ -13,7 +13,7 @@ import { sortPrefixMapArray } from "@/lib/utils/prefix";
 
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import { DIALOG_CONFIG } from "@/constants/dialog";
-import { DialogData } from "@/types/Dialog";
+import { DialogConfig, DialogData } from "@/types/Dialog";
 
 import style from './create-assignment.module.scss';
 import IconButton from "@/components/ui/button/special/icon";
@@ -106,11 +106,7 @@ function ClassSelect({
   );
 }
 
-function CreateAssignmentForm({ 
-  classes, 
-}: {
-  classes: Class[],
-}) {
+function CreateAssignmentForm() {
   const [selectedClasses, setSelectedClasses] = useState<string[]>([]);
   const { fieldNames } = usePrefix();
 
@@ -162,12 +158,6 @@ function CreateAssignmentForm({
           </fieldset>
           <fieldset>
             <legend>Classes</legend>
-            <ClassSelect 
-              classes={classes}
-              
-              selectedClasses={selectedClasses}
-              setSelectedClasses={setSelectedClasses}
-            />
           </fieldset>
         </Form.InputSection>
         <Form.SubmitSection>
@@ -178,28 +168,13 @@ function CreateAssignmentForm({
   )  
 }
 
-export default function CreateAssignmentModal({ 
-  classes, 
-  openMessage 
-}: {
-  classes: Class[], 
-  openMessage?: string
-}) {
-  const { openDialog } = useDialogContext();
+const dialogConfig = DIALOG_CONFIG.assignment.create;
 
-  const dialogConfig = DIALOG_CONFIG.assignment.create;
-  const dialogData: DialogData = {
-    ...dialogConfig,
-    dialogContents: (
-      <PrefixProvider>
-        <CreateAssignmentForm classes={ classes }/>
-      </PrefixProvider>
-    ) 
-  }
-
-  return (
-    <PrimaryButton onClick={() => openDialog(dialogData)}>
-      { openMessage }
-    </PrimaryButton>
-  )
+export const CreateAssignmentDialog: DialogData = {
+  ...dialogConfig,
+  dialogContents: (
+    <PrefixProvider>
+      <CreateAssignmentForm />
+    </PrefixProvider>
+  ) 
 }

@@ -8,6 +8,9 @@ import Tooltip from '@/components/ui/tooltip/tooltip';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import IconButton from '@/components/ui/button/special/icon';
+import { DropdownConfig } from '@/types/Dropdown';
+import Dropdown from '@/components/ui/dropdown/dropdown';
+import AddItemDropdown from './components/addItemDropdown/AddItemDropdown';
 
 function NavigationItem({
   link,
@@ -20,7 +23,7 @@ function NavigationItem({
   icon: LucideIcon,
   children: React.ReactNode
 }) {
-  const iconFill = active ? 'var(--color-foreground)' : 'none';
+  const iconFill = active ? 'var(--color-primary)' : 'none';
 
   return (
     <li>
@@ -57,11 +60,7 @@ export default function SidebarNavigation() {
   return (
     <nav className={style['base']}>
       <div className={style['head']}>
-        <Tooltip text='Add' contentProps={{ side: 'right' }}>
-          <PrimaryButton className={style['head__add-button']}>
-            <Plus className={style['head__add-button__icon']} />
-          </PrimaryButton>          
-        </Tooltip>
+        <AddItemDropdown />
       </div>
       <div className={style['body']}>
         <ul className={style['body__nav-list']}>

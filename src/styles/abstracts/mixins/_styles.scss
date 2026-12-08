@@ -64,8 +64,12 @@
     outline: none;
 
     color: var(--option-item-highlight-color);
-    background-color: rgb(from $highlight-color r g b / var(--opacity-darker-hover));
-  }
+    background-color: rgb(from $highlight-color r g b / var(--opacity-hover));
+
+    &:active {
+      background-color: rgb(from $highlight-color r g b / var(--opacity-pressed));
+    }
+  } 
 }
 
 @mixin floating-overlay($menu: false) {

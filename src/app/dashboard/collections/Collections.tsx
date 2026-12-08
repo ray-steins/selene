@@ -4,14 +4,12 @@ import { createClass } from "@/actions/class/class";
 import { PrimaryButton } from "@/components/ui/button"
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import Dropdown from "@/components/ui/dropdown/dropdown";
-import Form from "@/components/ui/form/Form";
-import { Input } from "@/components/ui/input/Input";
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 import { Class, ClassCollection } from "@/generated/prisma"
 import { capitalize, generateShortId, neutralizeString } from "@/lib/utils/stringUtils"
 import { DatabaseAction } from "@/types/Database"
 import { DropdownConfig } from "@/types/Dropdown";
-import { startTransition, useEffect, useOptimistic, useState } from "react"
+import { startTransition, Suspense, use, useEffect, useOptimistic, useState } from "react"
 import { flushSync } from "react-dom";
 
 import style from './collections.module.scss';
@@ -19,38 +17,8 @@ import Link from "next/link";
 import { TabProps } from "@/types/Tab";
 import { Tab } from "@/components/containers/tab/Tab";
 import { WholeButtons } from "@/components/containers/tab/styles/tabStyles";
-
-type Resources = {
-  classes: Class[],
-  collections: ClassCollection[]
-}
-
-type TempItem = {
-  id: string,
-  shortId: string
-  name: string,
-}
-
-type OptimisticResourceAction =
-  | { type: 'add-item', key: keyof Resources, item: TempItem }
-  | { type: 'resolve-class', id: string, item: Class }
-  ``
-function optimisticResourceReducer(
-  state: Resources,
-  action: OptimisticResourceAction
-): Resources {
-  if (action.type === 'add-item') {
-    return {...state, [action.key]: [...state[action.key], action.item]}
-  }
-
-  return {
-    ...state,
-    classes: [
-      ...state.classes.filter(item => item.id !== action.id && item.id !== action.item.id),
-      action.item
-    ]
-  }
-}
+import { LucideIcon } from "lucide-react";
+import Loading from "../loading";
 
 function NoCollections() {
   return (
@@ -58,21 +26,38 @@ function NoCollections() {
   )
 }
 
-function CollectionSection({
+function ItemCard({
   data,
-  title,
+  icon,
 }: {
-  data: (Class | ClassCollection)[],
-  title: string
+  data: Class | ClassCollection,
+  icon: LucideIcon
+}) {
+  return (
+    <div className={style['card']}>
+      <div>
+
+      </div>
+      <div>
+        
+      </div>
+    </div>
+  )
+}
+
+function CollectionSection({
+  items,
+}: {
+  items: {
+    name: string,
+    id: string,
+  }[]
 }) {
   return (
     <div className={style['section']}>
-      <div className={style['section__head']}>
-        <h1 className={style['section__head__title']}>{ title }</h1>
-      </div>
       <div className={style['section__body']}>
         <ul className={style['section__body__list']}>
-          {data.map(item => {
+          {items.map(item => {
             return (
               <li
                 key={item.id}
@@ -98,164 +83,41 @@ function CollectionSection({
   )
 }
 
-function AddItemDropdown({
-  items
+function CollectionResponseSection({
+  response,
 }: {
-  items: {
-    label: string,
-    action: (args: any[]) => void;
-  }[]
+  response: DatabaseAction<{ id: string; name: string }[]>,
 }) {
-  const AddItemDropdown = Object.fromEntries(
-    items.map(item => {
-      const key = neutralizeString(item.label);
+  const result = use(response);
 
-      return [key, {
-        label: item.label,
-        action: item.action
-      }]
-    })
-  ) as DropdownConfig;
+  if (!result.success) {
+    return <div>{result.message}</div>;
+  }
 
-  return (
-    <>
-      <Dropdown config={AddItemDropdown as DropdownConfig}>
-        <Dropdown.Trigger>
-          <PrimaryButton>Add</PrimaryButton>
-        </Dropdown.Trigger>
-      </Dropdown>
-    </>
-  )
+  return <CollectionSection items={result.data} />;
 }
 
 export default function CollectionsPageClient({
   res
 }: {
-  res: {
-    classes: DatabaseAction<Class[]>
-    collections: DatabaseAction<ClassCollection[]>
-  }
+  res: Record<string, DatabaseAction<{ id: string; name: string }[]>>
 }) {
-  const { addSnackbar } = useSnackbarContext();
-  const { openDialog, closeDialog } = useDialogContext();
-  
-  const [resources, setResources] = useState<Resources>({
-    classes: [],
-    collections: []
-  });
-
-  useEffect(() => {
-    Object.entries(res).forEach(([key, promise]) => {
-      promise.then((response) => {
-        setResources((prev) => ({
-          ...prev,
-          [key]: response.data
-        }));
-      });
-    });
-  }, [res]);
-
-  const [optimisticResources, applyOptimisticResources] = useOptimistic(
-    resources,
-    optimisticResourceReducer
-  )
-
-  const handleCreateClass = (name: string) => {
-    const tempId = generateShortId();
-    const tempClass: Class = {
-      id: tempId,
-      shortId: `${neutralizeString(name)}-${optimisticResources.classes.length}`,
-      name
-    }
-
-    flushSync(() => {
-      closeDialog();
-    });
-
-    startTransition(async () => {
-      applyOptimisticResources({ type: 'add-item', key: 'classes', item: tempClass });
-
-      const res = await createClass({ name });
-      if (!res.success) {
-        addSnackbar({ text: res.message, state: 'error' });
-        return;
-      }
-
-      applyOptimisticResources({ type: 'resolve-class', id: tempId, item: res.data });
-      setResources(prev => prev.classes.some(item => item.id === res.data.id)
-        ? prev
-        : { ...prev, classes: [...prev.classes, res.data] }
-      );
-      addSnackbar({ text: 'Class added' });
-    });
-  }
-
-  const handleCreateCollection = (name: string) => {
-    const tempId = generateShortId();
-    const tempCollection = {
-      path: '/',
-      name
-    }
-  }
-
-  const AddItems = [
-    {
-      label: 'Class',
-      action: () => {
-        openDialog({
-          title: 'Enter name',
-          description: 'Enter the class name',
-          dialogContents: (
-            <div>
-              <Form handleSubmit={(_state: void, formData: FormData) => {
-                const nameEntry = formData.get('className');
-
-                const name = nameEntry ? nameEntry.toString() : 'New Class'
-                handleCreateClass(name);
-              }}>
-                <Form.InputSection>
-                  <Input 
-                    name='className'
-                  />
-                </Form.InputSection>
-                <Form.SubmitSection>
-                  <PrimaryButton>
-                    Add
-                  </PrimaryButton>
-                </Form.SubmitSection>
-              </Form>
-            </div>
-          )
-        });
-      }
-    },
-    {
-      label: 'Collection',
-      action: () => {
-        addSnackbar({ text: 'Collection added', state: 'success' })
-      }
-    }
-  ];
-
   const CollectionTabs: TabProps = {
-    label: 'Collection Tabs',
-    tabs: Object.entries(optimisticResources).map(([key, items]) => {
-      const name = capitalize(key);
-
-      return {
-        name,
-        component: <CollectionSection key={name} title={name} data={items}/>
-      }
-    }),
-    styles: WholeButtons
+    label: 'Collections',
+    tabs: Object.entries(res).map(([resource, response]) => ({
+      name: capitalize(resource),
+      component: (
+        <Suspense fallback={<Loading />}>
+          <CollectionResponseSection response={response} />
+        </Suspense>
+      )
+    })),
+    styles: WholeButtons    
   }
 
   return (
-    <div style={{ height: '100%' }}>
-      <div>
-        <AddItemDropdown items={AddItems}/>
-      </div>
-      <Tab data={CollectionTabs}/>
+    <div>
+      <Tab data={CollectionTabs} />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { Folder, LayoutDashboard, LucideIcon, Shapes } from "lucide-react";
+import { RESOURCE_ICONS } from "./icons";
 
 interface AppNavigationItem {
   readonly name: string,
@@ -34,17 +35,17 @@ export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationI
     assignments: {
       name: 'Assignments',
       path: ROUTES.dashboard.assignments,
-      icon: Shapes
+      icon: RESOURCE_ICONS.assignment
     },
     classes: {
       name: 'Classes',
       path: ROUTES.dashboard.classes,
-      icon: Shapes
+      icon: RESOURCE_ICONS.class
     },
     collections: {
       name: 'Collections',
       path: ROUTES.dashboard.collections,
-      icon: Folder
+      icon: RESOURCE_ICONS.collection
     }
   }
 }

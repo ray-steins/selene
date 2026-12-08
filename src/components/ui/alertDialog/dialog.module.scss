@@ -39,7 +39,6 @@
     &__container {
       @include container;
       @include flex-column;
-      @include animate(pop);
 
       padding: var(--dialog-container-padding);
 
@@ -67,6 +66,19 @@
 
           &__description {
             font-size: var(--dialog-description-font-size)
+          }
+        }
+
+        &__head {
+          display: flex;
+
+          &__title {
+            flex: 1;
+          }
+
+          &__close {
+            display: flex;
+            flex-direction: end;
           }
         }
 

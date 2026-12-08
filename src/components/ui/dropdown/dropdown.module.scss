@@ -4,27 +4,35 @@
   --dropdown-group-label-color: var(--color-mute-half);
   --dropdown-group-label-font-size: var(--font-size-xsm);
   --dropdown-group-label-font-weight: var(--font-weight-medium);
+
+  --dropdown-option-item-vertical-padding: var(--unit-8px);
+  --dropdown-option-item-horizontal-padding: calc(var(--dropdown-option-item-vertical-padding) * 1.25)
+}
+
+@mixin dropdown-option-item {
+  @include option-item(var(--color-foreground));
+  @include vertical-padding(var(--dropdown-option-item-vertical-padding));
+  @include horizontal-padding(var(--dropdown-option-item-horizontal-padding));  
 }
 
 @layer components {
   .content {
     @include floating-overlay(true);
-    @include flex-column();
+    @include flex-column(var(--unit-8px));
 
     border: none;
-    border-radius: var(--shape-ui-border-radius-small);
 
     &[data-side="top"] {
-      animation-name: slideDownAndFade;
+      @include pivotal-pop-out(bottom);
     }
     &[data-side="right"] {
-      animation-name: slideLeftAndFade;
+      @include pivotal-pop-out(left);
     }
     &[data-side="bottom"] {
-      animation-name: slideUpAndFade;
+      @include pivotal-pop-out(top);
     }
     &[data-side="left"] {
-      animation-name: slideRightAndFade;
+      @include pivotal-pop-out(right);
     }
   }
 
@@ -40,11 +48,11 @@
   }
 
   .item {
-    @include option-item;
+    @include dropdown-option-item;
   }
 
   .sub-trigger {
-    @include option-item;
+    @include dropdown-option-item;
 
     display: flex;
     justify-content: space-between;

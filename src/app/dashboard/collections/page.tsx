@@ -8,8 +8,8 @@ export default async function Collections() {
   const classesRes = getClasses();
 
   const res = {
+    collections: collectionsRes,
     classes: classesRes,
-    collections: collectionsRes
   }
 
   return (
