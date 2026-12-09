@@ -1,20 +1,4 @@
-@use '../../../../../styles/abstracts' as *;
-
-.form-wrapper {
-  @include full-size;
-  @include flex-column(var(--unit-16px));
-
-  width: 100vw;
-
-  input, textarea {
-    width: 100%;
-  }
-
-  textarea {
-    height: 10em;
-    resize: none;
-  }
-}
+@use '../../../../../../styles/abstracts' as *;
 
 @layer overrides {
   .selected-class-container {

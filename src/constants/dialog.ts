@@ -15,5 +15,12 @@ export const DIALOG_CONFIG = {
       cancelText: 'Cancel',
       actionText: 'Create'
     }
+  },
+  class: {
+    create: {
+      title: 'New class',
+      description: 'Create a new class',
+      actionText: 'Create'
+    }
   }
 } as const

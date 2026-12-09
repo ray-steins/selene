@@ -13,13 +13,15 @@ import { sortPrefixMapArray } from "@/lib/utils/prefix";
 
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import { DIALOG_CONFIG } from "@/constants/dialog";
-import { DialogConfig, DialogData } from "@/types/Dialog";
+import { DialogData } from "@/types/Dialog";
 
-import style from './create-assignment.module.scss';
 import IconButton from "@/components/ui/button/special/icon";
 import { PrefixProvider, usePrefix } from "@/contexts/Prefix";
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 import { createAssignment } from "@/actions/assignment";
+
+import style from './createAssignment.module.scss';
+import dialogStyle from '../dashboardDialogs.module.scss';
 
 function ClassSelect({ 
   classes,
@@ -120,7 +122,6 @@ function CreateAssignmentForm() {
     const res = await createAssignment(payload as any);
     if (!res.success) {
       addSnackbar({ text: res.message, state: 'error' });
-      console.log(res);
 
       return;
     }
@@ -130,7 +131,7 @@ function CreateAssignmentForm() {
   }
 
   return (
-    <div className={style['form-wrapper']}>
+    <>
       <Form
         handleSubmit={handleSubmit}
       >
@@ -160,11 +161,11 @@ function CreateAssignmentForm() {
             <legend>Classes</legend>
           </fieldset>
         </Form.InputSection>
-        <Form.SubmitSection>
-          <PrimaryButton type='submit'>Create</PrimaryButton>
+        <Form.SubmitSection className={dialogStyle['dialog-form__actions']}>
+          <PrimaryButton type='submit'>{DIALOG_CONFIG.assignment.create.actionText}</PrimaryButton>
         </Form.SubmitSection>
       </Form>
-    </div>    
+    </>    
   )  
 }
 

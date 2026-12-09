@@ -5,14 +5,13 @@ import type { Class } from "@/generated/prisma/client";
 
 import { APP_NAVIGATION_ROUTES, ROUTES } from "@/constants/app";
 
-import CreateAssignmentModal from "../../ui/createAssignment/CreateAssignment";
-
 import style from './sidebar.module.scss';
-import { EllipsisVertical, LucideIcon } from "lucide-react";
-import { BlankButton } from "@/components/ui/button";
+import { EllipsisVertical, LucideIcon, Plus } from "lucide-react";
+import { BlankButton, PrimaryButton } from "@/components/ui/button";
 
 import Image from "next/image";
 import Link from "next/link";
+import Tooltip from "@/components/ui/tooltip/tooltip";
 
 function Item({
   children,
@@ -72,7 +71,11 @@ export default function Sidebar({ userClasses }: { userClasses: Class[] }) {
         <div className={style['sidebar__body']}>
           <div className={style['sidebar__body__main']}>
             <div className={style['sidebar__body__main__new-item']}>
-              <CreateAssignmentModal classes={userClasses} openMessage="New"/>
+              <Tooltip text='New'>
+                <PrimaryButton>
+                  <Plus />
+                </PrimaryButton>
+              </Tooltip>
             </div>
             <ul className={style['sidebar__body__main__nav-list']}>
               {Object.values(APP_NAVIGATION_ROUTES.dashboard).map((v, i) => {

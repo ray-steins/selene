@@ -1,6 +1,6 @@
 'use client';
 
-import { mainPrefixmap } from "@/lib/prefixes/assignment";
+import { assignmentPrefixMap } from "@/lib/prefixes/assignment";
 import { generateFieldNames, PrefixMap } from "@/lib/utils/prefix";
 import { createContext, useContext, useMemo } from "react";
 
@@ -29,7 +29,7 @@ export function PrefixProvider({
   children: React.ReactNode,
   prefixMap?: PrefixMap
 }) {
-  const map = prefixMap || mainPrefixmap;
+  const map = prefixMap || assignmentPrefixMap;
 
   const fieldNames = useMemo(() => generateFieldNames(map) ?? {}, [map]);
   const rootPrefix = Object.entries(map)[0][1].prefix;

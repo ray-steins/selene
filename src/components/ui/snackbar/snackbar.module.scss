@@ -66,6 +66,13 @@
 
 		&__action-container {
 			@include full-center;
+
+			&__link {
+				cursor: pointer;
+
+				color: var(--color-primary);
+				text-decoration: none;
+			}
 		}
 
 		&[data-state="open"] {

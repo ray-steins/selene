@@ -1,23 +1,28 @@
 @use '../../../styles/abstracts/index' as *;
 
-.form {
-  fieldset {
-    @include flex-column(var(--unit-16px));
+.form-wrapper {
+  @include full-size;
+  @include flex-column(var(--unit-16px));
 
-    padding: var(--unit-16px);
+  &__form {
+    fieldset {
+      @include flex-column(var(--unit-16px));
 
-    border: none;
-    border-top: var(--shape-border-container);
+      padding: var(--unit-16px);
 
-    margin-bottom: var(--unit-16px);
-  }
+      border: none;
+      border-top: var(--shape-border-container);
 
-  legend {
-    @include horizontal-padding(var(--unit-8px));
+      margin-bottom: var(--unit-16px);
+    }
 
-    font-size: var(--font-size-semi-sm);
-    font-weight: var(--font-weight-semi-medium);
+    legend {
+      @include horizontal-padding(var(--unit-8px));
 
-    color: var(--color-mute);
+      font-size: var(--font-size-semi-sm);
+      font-weight: var(--font-weight-semi-medium);
+
+      color: var(--color-mute);
+    }
   }
 }

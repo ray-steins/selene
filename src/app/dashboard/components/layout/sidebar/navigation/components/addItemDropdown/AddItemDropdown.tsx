@@ -8,7 +8,8 @@ import { LucideIcon, Plus } from 'lucide-react';
 import { DropdownConfig } from '@/types/Dropdown';
 import { useDialogContext } from '@/components/ui/dialog/Dialog';
 import { RESOURCE_ICONS } from '@/constants/icons';
-import { CreateAssignmentDialog } from '@/app/dashboard/components/ui/createAssignment/CreateAssignment';
+import { CreateAssignmentDialog } from '@/app/dashboard/components/ui/dialogs/createAssignment/CreateAssignment';
+import { CreateClassDialog } from '@/app/dashboard/components/ui/dialogs/createClass/createClass';
 
 type Resource = {
   label: string,
@@ -40,7 +41,7 @@ export default function AddItemDropdown() {
     openDialog(CreateAssignmentDialog);
   }
   const handleAddClass = () => {
-
+    openDialog(CreateClassDialog);
   }
   const handleAddCollection = () => {
 

@@ -50,7 +50,7 @@ export async function getCollection(payload: GetCollectionPayload): DatabaseActi
   try {
     const result = await prisma.classCollection.findUnique({
       where: {
-        ...(id ? { id } : shortId ? { shortId } : { path })
+        shortId
       }
     });
 

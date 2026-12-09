@@ -1,20 +1,26 @@
 'use client';
 
 import { Toast as RadixToast } from "radix-ui";
+import Link from "next/link";
 
 import style from './snackbar.module.scss';
 import { ComponentPropsWithoutRef, createContext, useCallback, useContext, useState } from "react";
-import { Check, CircleAlert, CircleCheck, LucideIcon, TriangleAlert, X } from "lucide-react";
+import { CircleAlert, CircleCheck, LucideIcon, TriangleAlert, X } from "lucide-react";
 import { BlankButton } from "../button";
 import IconButton from "../button/special/icon";
 
 type SnackbarStates = 'neutral' | 'success' | 'warning' | 'error';
 export type SnackbarData = {
   state?: SnackbarStates,
-  action?: {
+  action?: ({
     text: string,
     fn: (...args: any[]) => void;
-  }
+    link?: never;
+  } | {
+    text: string,
+    link: string,
+    fn?: never;
+  })
   text: string
 }
 
@@ -92,7 +98,9 @@ function SnackbarComponent({ entry, ...props }: SnackbarProps) {
         <div className={style['snackbar-root__action-container']}>
           {action && (
             <RadixToast.Action asChild altText={action.text}>
-              <BlankButton onClick={action.fn}>{ action.text }</BlankButton>
+              {action.link
+                ? <Link className={style['snackbar-root__action-container__link']} href={action.link}>{ action.text }</Link>
+                : <BlankButton onClick={action.fn}>{ action.text }</BlankButton>}
             </RadixToast.Action>
           )}
           {!action && (

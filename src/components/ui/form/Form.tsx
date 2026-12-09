@@ -93,15 +93,17 @@ export default function Form({
 
   return (
     <FormContext.Provider value={{ state, action, pending }}>
-      <RadixForm.Root
-        className={style['form']}
-        onSubmit={persist ? submitHandler : undefined }
-        action={action}
+      <div className={style['form-wrapper']}>
+        <RadixForm.Root
+          className={style['form-wrapper__form']}
+          onSubmit={persist ? submitHandler : undefined }
+          action={action}
 
-        { ...props }
-      >
-        { children }
-      </RadixForm.Root>
+          { ...props }
+        >
+          { children }
+        </RadixForm.Root>
+      </div>
     </FormContext.Provider>
   )
 }

@@ -1,10 +1,10 @@
 import { PrefixMap } from "../utils/prefix";
 
-export const mainPrefixmap = {
+export const assignmentPrefixMap = {
   main: {
-    prefix: 'main',
+    prefix: 'assignment',
   },
   classes: {
     prefix: 'classes'
   }
-} satisfies PrefixMap
+} satisfies PrefixMap;
