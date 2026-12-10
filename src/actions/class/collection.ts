@@ -10,9 +10,9 @@ import z from "zod";
 
 export async function addClassCollection(payload: {
   name: string,
-  type: CollectionType,
+  classShortId: string
   path: string
-}): DatabaseAction<{}, typeof ClassCollectionCreateSchema> {
+}): DatabaseAction<{ id: string, name: string, shortId: string }, typeof ClassCollectionCreateSchema> {
   const parsed = await ClassCollectionCreateSchema.safeParseAsync(payload);
   if (!parsed.success) return {
     success: false,
@@ -20,15 +20,17 @@ export async function addClassCollection(payload: {
     errors: z.treeifyError(parsed.error)
   };
 
-  const { name, type, path: parsedPath } = parsed.data;
+  const { name, classShortId, path: parsedPath } = parsed.data;
 
   try {
     const shortId = generateShortId();
-
+    
     const fallbackPath = parsedPath ?? '/';
-    const path = `${fallbackPath}/${shortId}`
+    const path = `${fallbackPath}/${shortId}`;
 
-    await prisma.classCollection.create({
+    const type: CollectionType = classShortId ? 'CLASS' : 'GLOBAL'
+
+    const collection = await prisma.classCollection.create({
       data: {
         name,
         shortId,
@@ -39,7 +41,11 @@ export async function addClassCollection(payload: {
 
     return {
       success: true,
-      data: {},
+      data: {
+        id: collection.id,
+        name: collection.name,
+        shortId: collection.shortId
+      },
       message: 'Collection created'
     }
   } catch (error) {

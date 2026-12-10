@@ -4,7 +4,7 @@ import { CollectionTypes } from "@/lib/collections";
 
 export const ClassCollectionCreateSchema = z.object({
   name: ResourceNameSchema,
-  type: z.enum(CollectionTypes),  
+  classShortId: ResourceShortIdSchema.optional(),
   path: ResourcePathSchema.optional()
 });
 

@@ -22,5 +22,12 @@ export const DIALOG_CONFIG = {
       description: 'Create a new class',
       actionText: 'Create'
     }
+  },
+  collection: {
+    create: {
+      title: 'New collection',
+      description: 'Create a new collection to organise your things',
+      actionText: 'Create'
+    }
   }
 } as const

@@ -10,6 +10,7 @@ import { useDialogContext } from '@/components/ui/dialog/Dialog';
 import { RESOURCE_ICONS } from '@/constants/icons';
 import { CreateAssignmentDialog } from '@/app/dashboard/components/ui/dialogs/createAssignment/CreateAssignment';
 import { CreateClassDialog } from '@/app/dashboard/components/ui/dialogs/createClass/createClass';
+import { CreateCollectionDialog } from '@/app/dashboard/components/ui/dialogs/createCollection/createCollection';
 
 type Resource = {
   label: string,
@@ -44,7 +45,7 @@ export default function AddItemDropdown() {
     openDialog(CreateClassDialog);
   }
   const handleAddCollection = () => {
-
+    openDialog(CreateCollectionDialog);
   }
 
   const Resources = {

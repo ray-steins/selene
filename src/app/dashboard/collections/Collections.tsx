@@ -116,8 +116,8 @@ export default function CollectionsPageClient({
   }
 
   return (
-    <div>
+    <>
       <Tab data={CollectionTabs} />
-    </div>
+    </>
   )
 }
