@@ -1,0 +1,116 @@
+@mixin full-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-column($gap: null) {
+  display: flex;
+  flex-direction: column;
+
+  gap: $gap
+}
+
+@mixin limit-width($min, $default, $max) {
+  min-width: $min;
+  width: $default;
+  max-width: $max;
+}
+
+@mixin limit-height($min, $default, $max) {
+  min-height: $min;
+  height: $default;
+  max-height: $max;
+}
+
+@mixin all-pos-zero {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0 
+}
+
+@mixin full-size {
+  width: 100%;
+  height: 100%;
+}
+
+@mixin vertical-padding($top, $bottom: $top) {
+  padding-top: $top;
+  padding-bottom: $bottom;
+}
+
+@mixin horizontal-padding($left, $right: $left) {
+  padding-left: $left;
+  padding-right: $right;
+}
+
+@mixin transition(
+  $property: all,
+  $speed: var(--transition-speed-quick), 
+  $timing: var(--transition-timing)
+) {
+  transition: #{$property} #{$speed} #{$timing};
+}
+
+@mixin animate(
+  $animation-name, 
+  $distance: 2px, 
+  $speed: var(--transition-speed-quick), 
+  $timing: var(--transition-timing)
+) {
+  --slide-distance: #{$distance};
+
+  animation: #{$animation-name} #{$speed} #{$timing};
+}
+
+@mixin dark-background($blur: false) {
+  background-color: rgba(0, 0, 0, 0.6);
+
+  @if $blur {
+    backdrop-filter: blur(0.5px);
+  }
+}
+
+@mixin darken-overlay($opacity: var(--opacity-hover)) {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    @include transition(opacity);
+
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: #000;
+    pointer-events: none;
+    
+    opacity: 0; 
+  }
+}
+
+@mixin darken-colormix(
+  $property: color, 
+  $color, 
+  $value: var(--opacity-hover)
+) {
+  #{$property}: color-mix(in srgb, #{$color}, black calc(
+      calc(#{$value} + .2) * 100%
+  ));
+}
+
+@mixin overlay-hover-press {
+  @include darken-overlay;
+
+  &:hover {
+    &::before {
+      opacity: var(--opacity-hover, 0.08); 
+    }
+  }
+
+  &:active {
+    &::before {
+      opacity: var(--opacity-pressed, 0.16);
+    }
+  }
+}

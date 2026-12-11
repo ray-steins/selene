@@ -1,6 +1,6 @@
 "use client"
 
-import { User } from "@prisma/client";
+import type { User } from "@/generated/prisma/client";
 
 import { createContext, useState, useMemo, type Dispatch, type SetStateAction } from "react";
 
@@ -24,5 +24,5 @@ export function UserProvider({
 
   const value = useMemo(() => ({ user, setUser }), [user]);
 
-  return <UserContext.Provider value={value}>{children}</UserContext.Provider>;
+  return <UserContext.Provider value={value}>{ children }</UserContext.Provider>;
 }

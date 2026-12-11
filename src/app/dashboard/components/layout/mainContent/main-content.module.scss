@@ -1,0 +1,21 @@
+@use '../../../../../styles/abstracts' as *;
+
+.main-contents-container {
+  @include flex-column();
+
+  width: 100%;
+  height: 100%;
+
+  justify-content: flex-start;
+  align-items: center;
+
+  padding: var(--unit-32px);
+}
+
+.main-contents-wrapper {
+  width: 100%;
+  max-width: 1300px;
+
+  height: 100%;
+  max-height: 750px;
+}

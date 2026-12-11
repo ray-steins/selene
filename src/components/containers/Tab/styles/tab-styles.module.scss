@@ -1,0 +1,31 @@
+@use '../../../../styles/abstracts' as *;
+
+@layer overrides {
+  .whole-buttons {
+    &__tab-list {
+      gap: var(--unit-8px);
+    }
+
+    &__tab-container {
+      @include flex-column(var(--unit-16px));
+    }
+
+    &__tab-trigger {
+      border-radius: 999px;
+      
+      background-color: var(--color-mute-full);
+      color: var(--color-foreground);
+     
+      &:hover {
+        box-shadow: var(--shape-ui-drop-shadow-medium);
+      }
+
+      &[aria-selected='true'] {
+        background-color: var(--color-primary);
+        color: var(--color-foreground-inverse);
+
+        border-color: transparent;
+      }
+    }
+  }
+}

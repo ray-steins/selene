@@ -1,0 +1,95 @@
+@use '../../../styles/abstracts/index' as *;
+
+:global(:root) {
+	--snackbar-viewport-gap: var(--unit-8px);
+	--snackbar-viewport-padding: var(--unit-24px);
+
+	--snackbar-vertical-padding: var(--unit-8px);
+	--snackbar-horizontal-padding: calc(var(--snackbar-vertical-padding) * 1.25);
+	--snackbar-column-gap: var(--unit-12px);
+	--snackbar-row-gap: var(--unit-4px);
+
+  --snackbar-min-width: 200px;
+  --snackbar-max-width: 400px;
+}
+
+@layer components {
+  .snackbar-viewport {
+		@include flex-column(var(--snackbar-viewport-gap));
+    align-items: center;
+
+		width: 100%;
+
+		padding: var(--snackbar-viewport-padding);
+
+		position: fixed;
+		bottom: 0;
+		right: 0;
+
+		z-index: 99;
+    pointer-events: none;
+  }
+
+  .snackbar-root {
+		@include floating-overlay;
+
+		@include vertical-padding(var(--snackbar-vertical-padding));
+		@include horizontal-padding(var(--snackbar-horizontal-padding));
+
+    align-items: center;
+    display: flex;
+		gap: var(--unit-48px);
+
+    min-width: var(--snackbar-min-width);
+    max-width: var(--snackbar-max-width);
+
+		position: relative;
+    pointer-events: auto;
+
+		border: none;
+
+    &__title {
+      display: flex;
+			justify-content: center;
+      align-items: center;
+      gap: var(--unit-8px);
+
+      &__state {
+        aspect-ratio: 1;
+        height: 100%;
+      }
+
+			&__text {
+				font-size: var(--font-size-semi-sm);
+			}
+    }
+
+		&__action-container {
+			@include full-center;
+
+			&__link {
+				cursor: pointer;
+
+				color: var(--color-primary);
+				text-decoration: none;
+			}
+		}
+
+		&[data-state="open"] {
+			animation-name: pop-out;
+		}
+		&[data-state="closed"] {
+			animation-name: pop-in;
+		}
+		&[data-swipe="move"] {
+			transform: translateX(var(--radix-toast-swipe-move-x));
+		}
+		&[data-swipe="cancel"] {
+			transform: translateX(0);
+			transition: transform var(--transition-speed-quick) var(--transition-timing);
+		}
+		&[data-swipe="end"] {
+			animation: swipeOut var(--transition-speed-quick) var(--transition-timing);
+		}    
+  }
+}

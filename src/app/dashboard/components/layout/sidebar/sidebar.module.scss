@@ -1,0 +1,100 @@
+@use '../../../../../styles/abstracts' as *;
+
+.sidebar-wrapper {
+  padding: var(--unit-16px);
+  padding-right: 0;
+}
+
+.sidebar {
+  @include flex-column(var(--unit-24px));
+
+  --size-logo: 84px;
+
+  * {
+    @include transition;
+  }
+
+  background-color: var(--color-background-container);
+  border-radius: var(--shape-ui-border-radius-medium);
+
+  min-width: 200px;
+  height: 100%;
+
+  &__head {
+    padding: var(--unit-16px);
+    border-bottom: var(--border-size-container) solid var(--color-border);
+
+    &__logo {
+      width: var(--size-logo);
+      height: auto;
+    }
+  }
+
+  &__body {
+    @include flex-column();
+    height: 100%;
+
+    &__main {
+      @include flex-column(var(--unit-48px));
+      flex-grow: 1;
+
+      padding: var(--unit-16px);
+
+      &__nav-list {
+        @include flex-column(var(--unit-8px));
+      }      
+    }
+
+    &__foot {
+      @include vertical-padding(var(--unit-8px));
+      @include horizontal-padding(var(--unit-16px));
+
+      display: flex;
+
+      border-top: var(--border-size-container) solid var(--color-border);
+      height: 56px;
+
+      &__account {
+        flex-grow: 1;
+      }
+
+      &__settings {
+        @include full-center;
+      }
+    }
+  }
+}
+
+.link {
+  @include full-size;
+  @include overlay-hover-press;
+  
+  --opacity-active: 0.2;
+  --color-active: rgb(from var(--color-primary) r g b / var(--opacity-active));
+
+  padding: var(--unit-12px);
+  display: block;
+
+  border-radius: 8px;
+
+  text-decoration: none;
+  
+  &--active {
+    background-color: var(--color-active);
+    font-weight: var(--font-weight-medium);
+
+    &:hover {
+      background-color: rgb(from var(--color-active) r g b / calc(var(--opacity-active) + .1));
+    }
+    &:active {
+      background-color: rgb(from var(--color-active) r g b / calc(var(--opacity-active) + .2))
+    }
+  }
+
+  &__content-wrapper {
+    display: flex;
+    align-items: center;
+
+    gap: var(--unit-8px);
+  }
+}

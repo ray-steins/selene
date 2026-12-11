@@ -1,30 +1,21 @@
-import { prisma } from "@/lib/prisma";
+'use server';
+
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { ROUTES } from "@/constants/app";
+import { redirect } from "next/navigation";
 
-export type UserClasses = Awaited<ReturnType<typeof getUserClasses>>
-
-export async function getUserClasses(userId: string) {
-  const classes = await prisma.user.findUnique({where: { id: userId },
-    select: {
-      classes: {
-        include: {
-          assignments: {
-            include: {
-              classes: true
-            }
-          }
-        }
-      }
-    }
-  })
-  return classes?.classes;
-}
-
-export async function getCurrentUserFromServer() {
+export async function getCurrentUser() {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
 
   return session?.user ?? null;
+}
+
+export async function requireUser() {
+  const user = await getCurrentUser();
+
+  if (!user) redirect(ROUTES.auth.signin);
+  return user;
 }

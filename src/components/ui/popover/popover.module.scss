@@ -1,0 +1,54 @@
+@use '../../../styles/abstracts' as *;
+
+:global(:root) {
+	--popover-width: max-content;		
+	--popover-max-width: 360px;
+	--popover-min-width: 240px;
+	--popover-max-height: 400px;
+}
+
+@layer components {
+	.popover-content {
+		@include floating-overlay;
+
+		position: relative;
+
+		max-width: var(--popover-max-width);
+		width: var(--popover-width);
+		min-width: var(--popover-min-width);
+
+		max-height: var(--popover-max-height);
+
+		&[data-state="open"][data-side="top"] {
+			@include pivotal-pop-out(bottom);
+		}
+		&[data-state="open"][data-side="right"] {
+			@include pivotal-pop-out(left);
+		}
+		&[data-state="open"][data-side="bottom"] {
+			@include pivotal-pop-out(top);
+		}
+		&[data-state="open"][data-side="left"] {
+			@include pivotal-pop-out(right);
+		}
+
+		&:focus {
+			box-shadow: var(--shape-ui-drop-shadow-high);
+			border-color: var(--color-primary);
+
+			.popover-content__arrow {
+				fill: var(--color-primary);
+			}
+		}
+
+		&__contents {
+			@include full-size;
+
+			overflow-y: auto;
+		}
+
+		&__arrow {
+			fill: var(--color-border);
+		}
+	}
+}

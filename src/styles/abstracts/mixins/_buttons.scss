@@ -1,0 +1,122 @@
+@use 'utilities' as *;
+
+@mixin button {
+  --button-padding-ratio: 2;
+  --button-vertical-padding: var(--unit-8px);
+  --button-horiztonal-padding: calc(var(--button-vertical-padding) * var(--button-padding-ratio));
+
+  --button-border-radius: 4px;
+
+  --button-font-size: var(--font-size-semi-sm);
+  --button-font-weight: var(--font-weight-medium);
+
+  @include transition;
+  
+  @include vertical-padding(var(--button-vertical-padding));
+  @include horizontal-padding(var(--button-horiztonal-padding));
+
+  cursor: pointer;
+  user-select: none;
+
+  border: none;
+  border-radius: var(--button-border-radius);
+
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+
+  &:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+  }
+}
+
+@mixin primary-button {
+  background-color: var(--color-primary);
+  color: var(--color-foreground-inverse);
+
+  &--interactive {
+    &:enabled {
+      @include overlay-hover-press;
+    }
+  }
+}
+
+@mixin ghost-button {
+  background-color: transparent;
+  border: calc(var(--shape-border-size) + .2px) solid var(--color-primary);
+  color: var(--color-primary);
+
+  &--interactive {
+    &:enabled {
+      &:hover {
+        background-color: var(--color-primary);
+        color: var(--color-foreground-inverse);
+      }
+
+      &:active {
+        color: var(--color-foreground-inverse);
+      }
+    }
+  }
+}
+
+@mixin blank-button {
+  background-color: transparent;
+  outline: none;
+  color: var(--color-foreground);  
+}
+
+@mixin icon-button($hover-behavior: 'circle') {
+  @include transition;
+
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  width: fit-content;
+  height: fit-content;
+
+  padding: var(--unit-4px);
+
+  border-radius: 50%;
+
+  color: var(--color-mute-half);
+
+  .lucide {
+    height: 1.3rem;
+    width: auto;
+  }
+
+  @if $hover-behavior == 'circle' {
+    &:hover {
+      background-color: rgba(from var(--color-primary) r g b / var(--opacity-hover));
+    }
+
+    &:active {
+      background-color: rgba(from var(--color-primary) r g b / var(--opacity-pressed));
+    }
+  }
+  @if $hover-behavior == 'opacity' {
+    padding: 0;
+
+    :global(.lucide) {
+      @include transition;
+      opacity: var(--opacity-disabled);
+    }
+
+    &:hover {
+      :global(.lucide) {
+        opacity: calc(var(--opacity-disabled) + (var(--opacity-hover) * 3));
+      }
+    }
+
+    &:active {
+      :global(.lucide) {
+        opacity: calc(var(--opacity-disabled) + (var(--opacity-pressed) * 4));
+      }
+    }
+  }
+}

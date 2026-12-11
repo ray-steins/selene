@@ -1,0 +1,68 @@
+@use '../../../../../../../styles/abstracts' as *;
+
+.block-list {
+  @include flex-column(var(--unit-16px));
+  @include horizontal-padding(var(--unit-16px));
+
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.block-wrapper {
+  @include container;
+  @include transition;
+
+  border: none;
+
+  &:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shape-ui-drop-shadow-medium);
+  }
+
+  .block {
+    display: flex;
+
+    text-decoration: none;
+
+    &__left {
+      @include flex-column(var(--unit-32px));
+
+      flex: 1;
+
+      &__head {
+        @include flex-column;
+      }
+
+      &__foot {
+        @include flex-column;
+      }
+    }
+
+    &__right {
+      @include flex-column();
+
+      flex: 1;
+
+      justify-content: end;
+      align-items: end;
+    }
+  }
+}
+
+.title {
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-medium);
+}
+
+.title-2 {
+  font-size: var(--font-size-regular);
+  font-weight: var(--font-weight-medium);
+}
+
+.sub-title {
+  font-size: var(--font-size-semi-sm);
+}
+
+.minor {
+  font-size: var(--font-size-sm);
+}

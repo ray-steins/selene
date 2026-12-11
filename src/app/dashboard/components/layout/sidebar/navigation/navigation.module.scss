@@ -1,0 +1,61 @@
+@use '../../../../../../styles/abstracts' as *;
+
+@layer overrides {
+  .base {
+    @include flex-column;
+    @include horizontal-padding(var(--unit-16px));
+    @include vertical-padding(var(--unit-32px));
+
+    width: 75px;
+    height: 100%;
+    
+    background-color: var(--color-background-container);
+    border-right: var(--shape-border-container);
+  }
+
+  .head,
+  .foot,
+  .body {
+    @include full-center;
+  }
+
+  .head, .foot {
+    height: 100px;
+  }
+
+  .nav-button {
+    --opacity-active: 0.3;
+    --color-active: rgb(from var(--color-primary) r g b / var(--opacity-active));
+
+    padding: var(--unit-8px);
+
+    :global(.lucide) {
+      stroke-width: var(--icon-weight-medium);
+    }
+
+    :hover {
+      background-origin: red;
+    }
+
+    &--active {
+      background-color: var(--color-active);
+      color: var(--color-primary);
+      font-weight: var(--font-weight-medium);
+
+      &:hover {
+        background-color: rgb(from var(--color-active) r g b / calc(var(--opacity-active) + .1));
+      }
+      &:active {
+        background-color: rgb(from var(--color-active) r g b / calc(var(--opacity-active) + .2))
+      }
+    }  
+  }
+  
+  .body {
+    flex: 1;
+
+    &__nav-list {
+      @include flex-column(var(--unit-16px));
+    }
+  }
+}

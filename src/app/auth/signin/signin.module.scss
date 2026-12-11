@@ -1,0 +1,80 @@
+@use '../../../styles/abstracts' as *;
+
+.wrapper {
+  display: flex;
+
+  width: 100%;
+  min-height: 100dvh;
+
+  &__form-container {
+    display: flex;
+    flex: 1;
+
+    justify-content: center;
+
+    padding: var(--unit-32px);
+
+    &__contents {
+      @include flex-column(var(--unit-32px));
+
+      @include container;
+      box-shadow: var(--shape-ui-drop-shadow-medium);
+
+      padding: var(--unit-48px);
+
+      border: none;
+
+      width: 100%;
+      max-width: 600px;
+      
+      &__top {
+        @include flex-column(var(--unit-4px));
+        @include vertical-padding(var(--unit-28px), 0);
+
+        align-items: center;
+
+        &__title {
+          font-size: var(--font-size-xxxl);
+          font-weight: var(--font-weight-bold);
+        }
+
+        &__title--highlighted {
+          color: var(--color-primary)
+        }
+      }
+    }
+  }
+
+  &__side {
+    flex: 1;
+    background-color: var(--color-primary);
+  }
+}
+
+.form {
+  @include flex-column(var(--unit-48px));
+
+  &__fields {
+    @include flex-column(var(--unit-16px));
+  }
+}
+
+.actions {
+  @include flex-column(var(--unit-4px));
+  align-items: center;
+
+  width: 100%;
+
+  &__submit {
+    @include horizontal-padding(var(--unit-12px));
+    width: 100%;
+  }
+
+  &__sign-up {
+    font-size: var(--font-size-sm);
+
+    &__link {
+      @include hyperlink;
+    }
+  }
+}

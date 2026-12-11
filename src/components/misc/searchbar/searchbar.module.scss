@@ -1,0 +1,42 @@
+@use '../../../styles/abstracts' as *;
+
+.search-bar-wrapper {
+  @include input-style;
+  @include vertical-padding(0);
+  @include horizontal-padding(var(--unit-16px), 0);
+  @include transition;
+
+  display: flex;
+  align-items: center;
+
+  gap: var(--unit-8px);
+
+  flex-grow: 1;
+
+  background-color: var(--color-background-container);
+  border-radius: 999px;
+
+  opacity: var(--opacity-disabled);
+
+  & > * {
+    @include transition;
+  } 
+
+  &:has(.search-bar-wrapper__input:focus) {
+    box-shadow: var(--shape-ui-drop-shadow-low);
+    opacity: 1;
+  }
+
+  &__icon {
+    color: var(--foreground);
+  }
+
+  &__input {
+    all: unset;
+
+    @include transition;
+    @include vertical-padding(var(--unit-8px));
+    flex: 1;
+    height: 100%;
+  }
+}

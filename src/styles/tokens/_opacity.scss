@@ -1,0 +1,9 @@
+:root {
+  --opacity-disabled: 0.4;
+
+  --hover-press-step: 0.08;
+  --opacity-hover: 0.1;
+  --opacity-pressed: calc(var(--opacity-hover) + var(--hover-press-step));
+
+  --opacity-darker-hover: calc(var(--opacity-hover) + .2);
+}

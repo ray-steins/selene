@@ -1,0 +1,54 @@
+@use '../../../../../styles/abstracts' as *;
+
+.assignment-tooltip {
+  @include flex-column(var(--unit-32px));
+
+  width: 300px;
+  padding: var(--unit-4px);
+
+  & > div {
+    width: 100%;
+  }
+
+  &__body {
+    @include flex-column(var(--unit-16px));
+
+    &__head,
+    &__main {
+      @include flex-column;
+    }
+  }
+
+  &__foot {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    & > div {
+      @include flex-column;
+    }
+
+    &__right {
+      align-items: flex-end;
+    }
+  }  
+}
+
+.title {
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-medium);
+}
+
+.title-2 {
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-medium);
+}
+
+.title-3 {
+  font-size: var(--font-size-regular);
+  font-weight: var(--font-weight-medium);
+}
+
+.sub-title {
+  font-size: var(--font-size-sm)
+}

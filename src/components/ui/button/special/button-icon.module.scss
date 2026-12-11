@@ -1,0 +1,13 @@
+@use '../../../../styles/abstracts' as *;
+
+@layer components {
+  .icon-button {
+    &--circle {
+      @include icon-button;      
+    }
+
+    &--opacity {
+      @include icon-button('opacity');
+    }
+  }
+}

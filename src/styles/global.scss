@@ -1,42 +1,67 @@
-:root {
-  --color-background: #fbfafa;
-  --color-foreground: #333;
-  --color-foreground-inverse: ;
+@layer html, reset, components, overrides;
 
-  --color-border: #111;
+@layer html {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
 
-  --color-semantic-warning: #ff2929;
+  body {
+    font-family: var(--font-global);
+    font-size: var(--font-size-semi-sm);
+    font-weight: var(--font-weight-semi-light);    
+
+    padding: var(--unit-xsm);
+    background: var(--color-background);
+
+    color: var(--color-foreground);
+  }
+
+  .lucide {
+    stroke-width: var(--icon-weight-regular);
+
+    height: var(--font-size-m);
+    width: auto;
+  }
 }
 
-html,
-body {
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-}
+@layer reset {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
 
-body {
-  gap: var(--unit-xsm);
-  font-family: var(--font-inter);
+    list-style: none;
+
+    letter-spacing: var(--font-letter-spacing);
+
+    &::selection {
+      background-color: rgb(from var(--color-primary) r g b / 0.75);
+      color: var(--color-foreground-inverse);
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
   
-  padding: var(--unit-xsm);
-  background: var(--color-background);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  button {
+    all: unset;
+    cursor: pointer;
 
-  color: var(--color-foreground);
-  letter-spacing: .3px;
+    text-align: center;
+  }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-
-  transition: .2s ease-out;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
+@starting-style {
+  .starting-animation-fade-in {
+    opacity: 0  ;
+  }
 }

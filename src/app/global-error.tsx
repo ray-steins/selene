@@ -1,0 +1,23 @@
+"use client";
+
+import { GhostButton } from "@/components/ui/button";
+import NextError from "next/error";
+
+export default function GlobalError({
+  error,
+  reset
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  console.error(error);
+
+  return (
+    <html lang="en">
+      <body>
+        <NextError statusCode={0} />
+        <GhostButton onClick={() => {reset()}}>Try again</GhostButton>
+      </body>
+    </html>
+  );
+}

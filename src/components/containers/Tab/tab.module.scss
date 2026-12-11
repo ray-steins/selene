@@ -1,0 +1,59 @@
+@use '../../../styles/abstracts' as *;
+
+:global(:root) {
+  --tab-trigger-list-gap: 0;
+  --tab-trigger-font-size: var(--font-size-semi-sm);
+
+  --tab-trigger-color: var(--color-mute-half);
+  --tab-trigger-font-size: var(--font-size-semi-sm);
+  --tab-trigger-border-radius: 0;
+
+  --tab-trigger-active-color: var(--color-primary);
+}
+
+@layer components {
+  .tab-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    .tab-trigger-list {
+      display: flex;
+      gap: var(--tab-trigger-list-gap);
+
+      flex-shrink: 0;
+    }
+
+    .tab-trigger {
+      @include button;
+      @include blank-button;
+
+      color: var(--tab-trigger-color);
+      border-radius: 0;
+
+      transition: var(--transition-speed-quick) var(--transition-timing);
+      border-bottom: var(--shape-border-size) solid transparent;
+
+      font-size: var(--tab-trigger-font-size);
+
+      &:hover {
+        @include darken-colormix(
+          $property: color,
+          $color: var(--tab-trigger-color)
+        );
+      }
+
+      &[aria-selected='true'] {
+        color: var(--tab-trigger-active-color);
+        border-color: var(--tab-trigger-active-color);
+      }
+    }
+
+    .tab-content {
+      flex: 1;
+      min-height: 0;
+      height: auto;
+      overflow: auto;
+    }
+  }
+}

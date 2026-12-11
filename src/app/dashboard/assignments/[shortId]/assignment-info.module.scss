@@ -1,0 +1,130 @@
+@use '../../../../styles/abstracts' as *;
+
+.title {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.sub-title {
+  font-size: var(--font-size-sm);
+
+  &--emphasis {
+    font-size: var(--font-size-semi-m);
+  }
+}
+
+.minor {
+  font-size: var(--font-size-sm);
+}
+
+.body-tab {
+  @include vertical-padding(var(--unit-28px));
+  @include horizontal-padding(var(--unit-32px));
+
+  border-top: var(--shape-border-container);
+  border-radius: var(--shape-ui-border-radius-medium);
+
+  height: 100%
+}
+
+.assignment-info {
+  @include container;
+  @include flex-column(var(--unit-24px));
+
+  padding: 0;
+  height: 100%;
+
+  overflow: hidden;
+
+  &__head {
+    @include vertical-padding(var(--unit-32px));
+    @include horizontal-padding(var(--unit-48px));
+
+    display: flex;
+    position: relative;
+
+    width: 100%;
+
+    &__details {
+      @include flex-column(var(--unit-16px));
+
+      flex-grow: 1;
+
+      &__upper {
+        @include flex-column();
+
+        &__due {
+          display: flex;
+          gap: var(--unit-12px);
+
+          &__separator {
+            background-color: var(--color-foreground);
+
+            width: 1px;
+            height: 100%;
+          }
+        }
+      }
+    }
+
+    &__options {
+      display: flex;
+    }
+  }
+
+  &__body {
+    @include full-size;
+
+    min-height: 0;
+  }
+}
+
+@layer overrides {
+  .body-navigation-list {
+    padding-left: var(--unit-48px);
+
+    &__triggers {
+      @include horizontal-padding(var(--unit-28px));
+      @include vertical-padding(var(--unit-8px));
+
+      --border-radius: 16px;
+
+      border: var(--shape-border-size) solid transparent;
+
+      border-top-left-radius: var(--border-radius);
+      border-top-right-radius: var(--border-radius);
+
+      z-index: 2;
+
+      &[aria-selected='true'] {
+        background-color: var(--color-background-container);
+
+        border-color: var(--color-border);
+        border-bottom-color: transparent;
+
+        color: var(--color-foreground);
+      }
+    }
+  }
+}
+
+.sub-information {
+  @include flex-column(var(--unit-32px));
+
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+
+  &__container {
+    &__data {
+      &__class-list {
+        display: flex;
+      }
+    }
+  }
+
+  &__data {
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-medium);
+  }
+}

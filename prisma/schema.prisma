@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -7,13 +8,28 @@ datasource db {
 }
 
 enum AssignmentStatus {
-  pending
-  completed
-  graded
+  PENDING   @map("pending")
+  PASTDUE   @map("past_due")
+  COMPLETED @map("completed")
+}
+
+enum AssignmentType {
+  PERFORMANCETASK @map("performance_task")
+  HOMEWORK        @map("homework")
+}
+
+enum GlobalRoles {
+  ADMIN @map("admin")
+  USER  @map("user")
+}
+
+enum CollectionType {
+  GLOBAL @map("global")
+  CLASS  @map("class")
 }
 
 model User {
-  id            String    @id @default(uuid())
+  id            String   @id @default(uuid())
   name          String
   email         String
   emailVerified Boolean
@@ -21,17 +37,23 @@ model User {
   createdAt     DateTime
   updatedAt     DateTime
 
-  sessions      Session[]
-  accounts      Account[]
+  sessions Session[]
+  accounts Account[]
 
-  classes       Class[]
+  completedAssignments Assignment[]
+
+  classes          Class[]
+  ClassPermissions ClassPermission[]
+  classRoles       ClassRole[]
+
+  role GlobalRoles @default(USER)
 
   @@unique([email])
   @@map("user")
 }
 
 model Session {
-  id            String    @id @default(uuid())
+  id        String   @id @default(uuid())
   expiresAt DateTime
   token     String
   createdAt DateTime
@@ -46,7 +68,7 @@ model Session {
 }
 
 model Account {
-  id            String    @id @default(uuid())
+  id                    String    @id @default(uuid())
   accountId             String
   providerId            String
   userId                String
@@ -65,7 +87,7 @@ model Account {
 }
 
 model Verification {
-  id            String    @id @default(uuid())
+  id         String    @id @default(uuid())
   identifier String
   value      String
   expiresAt  DateTime
@@ -76,28 +98,80 @@ model Verification {
 }
 
 model Class {
-  id   String @id @default(uuid())
-  name String
-  slug String @unique
+  id      String @id @default(uuid())
+  name    String
+  shortId String @unique
 
-  users       User[]
-  assignments Assignment[]
+  users            User[]
+  assignments      Assignment[]
+  classPermissions ClassPermission[]
+  classRoles       ClassRole[]
+
+  collections ClassCollection[]
 
   @@map("class")
 }
 
+model ClassPermission {
+  id   String @id @default(uuid())
+  name String @unique
+
+  classes Class[]
+  users   User[]
+  roles   ClassRole[]
+
+  @@map("class_permission")
+}
+
+model ClassRole {
+  id      String @id @default(uuid())
+  shortId String @unique
+  name    String
+
+  permissions ClassPermission[]
+  class       Class?            @relation(fields: [classId], references: [id], onDelete: Cascade)
+  classId     String?
+  users       User[]
+
+  @@unique([name, classId])
+  @@map("class_role")
+}
+
+model ClassCollection {
+  id      String         @id @default(uuid())
+  shortId String         @unique
+  path    String         @unique @default("/")
+  name    String
+  type    CollectionType
+
+  parentId String?
+  parent   ClassCollection?  @relation("CollectionHeirarchy", fields: [parentId], references: [id])
+  children ClassCollection[] @relation("CollectionHeirarchy")
+
+  classes     Class[]
+  assignments Assignment[]
+
+  @@map("class_collection")
+}
+
 model Assignment {
-  id                String   @id @default(uuid())
-  slug              String   @unique
-  title             String
-  description       String
-  submissionDate    DateTime
+  id             String   @id @default(uuid())
+  shortId        String   @unique
+  title          String
+  description    String
+  announcedAt    DateTime @default(now())
+  submissionDate DateTime
 
   totalScore Int?
 
-  status AssignmentStatus @default(pending)
+  status AssignmentStatus @default(PENDING)
+  type   AssignmentType   @default(HOMEWORK)
 
-  classes Class[]
+  classes        Class[]
+  usersCompleted User[]
+
+  collection   ClassCollection? @relation(fields: [collectionId], references: [id])
+  collectionId String?
 
   @@map("assignments")
 }

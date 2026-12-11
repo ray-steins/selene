@@ -1,0 +1,8 @@
+@use '../../../../../styles/abstracts' as *;
+
+.dialog-form {
+  &__actions {
+    display: flex;
+    justify-content: end;
+  }
+}

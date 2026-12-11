@@ -1,0 +1,44 @@
+@use '../../../../../../styles/abstracts' as *;
+
+@layer overrides {
+  .selected-class-container {
+    @include flex-column(var(--unit-4px));
+
+    background-color: var(--color-background-container);
+
+    &__list {
+      @include flex-column(var(--unit-4px));
+      
+      &__select-wrapper {
+        display: flex;
+        gap: var(--unit-8px);
+
+        &__select {
+          flex-grow: 1;
+
+          option {
+            color: var(--color-mute-partial);
+          }
+        }
+
+        &__remove-button {
+          aspect-ratio: 1;
+          height: 100%;
+          position: relative;
+        }
+      }
+    }
+
+    &__add-btn {
+      border: var(--shape-border-size) dashed var(--color-mute);
+      color: var(--color-mute);
+
+      &:hover {
+        background: none;
+
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+    }
+  }
+}

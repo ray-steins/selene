@@ -1,0 +1,103 @@
+@use '../../../styles/abstracts' as *;
+
+:global(:root) {
+  --dialog-overlay-padding: var(--unit-32px);
+
+  --dialog-container-padding: var(--unit-24px);
+  --dialog-container-min-width: calc(20vw + 200px);
+  --dialog-container-max-width: 500px;
+  --dialog-container-min-height: 30vh;
+  --dialog-container-max-height: 600px;
+
+  --dialog-contents-gap: var(--unit-24px);
+  
+  --dialog-details-container-gap: var(--unit-8px);
+
+  --dialog-title-font-size: var(--font-size-semi-l);
+  --dialog-description-font-size: var(--font-size-semi-sm);
+
+  --dialog-buttons-gap: var(--unit-16px);
+}
+
+@layer components {
+  .overlay {
+    @include dark-background;
+    @include full-center;
+
+    position: fixed;
+    inset: 0;
+
+    padding: var(--dialog-overlay-padding);
+
+    overflow: auto;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 99;
+
+    &__container {
+      @include container;
+      @include flex-column;
+
+      padding: var(--dialog-container-padding);
+
+      position: relative;
+      margin: auto;
+
+      width: max-content;
+      min-width: var(--dialog-container-min-width);
+      max-width: var(--dialog-container-max-width);
+
+      min-height: var(--dialog-container-min-height);
+      max-height: var(--dialog-container-max-height);
+
+      &__contents {
+        @include flex-column(var(--dialog-contents-gap));
+        flex: 1;
+        min-height: 0;   
+        
+        &__details {
+          @include flex-column(var(--dialog-details-container-gap));
+
+          &__title {
+            font-size: var(--dialog-title-font-size);
+          }
+
+          &__description {
+            font-size: var(--dialog-description-font-size)
+          }
+        }
+
+        &__head {
+          display: flex;
+
+          &__title {
+            flex: 1;
+          }
+
+          &__close {
+            display: flex;
+            flex-direction: end;
+          }
+        }
+
+        &__main {
+          display: flex;
+
+          flex: 1;
+          min-height: 0;
+          width: 100%;
+          overflow-y: auto;
+        }
+
+        &__buttons {
+          display: flex;
+          gap: var(--dialog-buttons-gap);
+
+          justify-content: flex-end;
+        }   
+      }
+    }
+  }
+}

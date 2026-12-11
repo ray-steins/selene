@@ -1,0 +1,20 @@
+@use '../../../../../../../../styles/abstracts' as *;
+
+.add-button {
+  border-radius: 999;
+
+  aspect-ratio: 1;
+  width: 100%;
+
+  padding: var(--unit-8px);   
+
+  &__icon {
+    @include full-size;
+    stroke-width: var(--icon-weight-medium);
+  }
+}
+
+.dropdown-label {
+  display: flex;
+  gap: var(--unit-12px);
+}

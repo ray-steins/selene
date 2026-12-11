@@ -1,0 +1,101 @@
+@use './utilities' as *;
+
+@mixin container {
+  --container-padding: var(--unit-16px);
+
+  background-color: var(--color-background-container);
+  border: var(--shape-border-container);
+  border-radius: var(--shape-container-border-radius);
+
+  padding: var(--container-padding);
+}
+
+@mixin input-style {
+  --input-padding: var(--unit-8px);
+  --input-border-radius: 4px;
+
+  font-family: var(--font-family-global);
+  outline: none;
+  border: var(--shape-border-container);
+
+  padding: var(--input-padding);
+
+  border-radius: var(--input-border-radius);  
+}
+
+@mixin option-item($highlight-color: var(--color-primary)) {
+  --option-item-padding-left: var(--unit-20px);
+  --option-item-padding-right: var(--unit-32px);
+  --option-item-vertical-padding: var(--unit-4px);
+
+  --option-item-color: var(--color-mute-half);
+  --option-item-highlight-color: var(--color-foreground);
+
+  --option-item-border-radius: 6px;
+
+  --option-item-font-size: var(--font-size-semi-sm);
+
+  @include transition;
+
+  @include horizontal-padding(
+    var(--option-item-padding-left), 
+    var(--option-item-padding-right)
+  );
+  @include vertical-padding(var(--option-item-vertical-padding));
+
+  display: flex;
+  align-items: center;
+
+  position: relative;
+
+  user-select: none;
+
+  color: var(--option-item-color);
+  border-radius: var(--option-item-border-radius);
+
+  font-size: var(--option-item-font-size);
+
+  &[data-disabled] {
+    color: var(--option-item-color);
+    pointer-events: none;
+  }
+  
+  &[data-highlighted]:not([data-state='checked']) {
+    outline: none;
+
+    color: var(--option-item-highlight-color);
+    background-color: rgb(from $highlight-color r g b / var(--opacity-hover));
+
+    &:active {
+      background-color: rgb(from $highlight-color r g b / var(--opacity-pressed));
+    }
+  } 
+}
+
+@mixin floating-overlay($menu: false) {
+	@include transition;
+
+  @if $menu {
+    --floating-overlay-padding: var(--unit-8px);
+  } @else {
+    --floating-overlay-padding: var(--unit-16px);
+  }
+
+  background-color: var(--color-background-container);
+  box-shadow: var(--shape-ui-drop-shadow-medium);
+  
+  // border: var(--shape-border-container);
+  border-radius: var(--shape-ui-border-radius-medium);
+
+  padding: var(--floating-overlay-padding);
+
+  animation-duration: var(--transition-speed-quick);
+	animation-timing-function: var(--transition-timing);
+	will-change: transform, opacity;
+
+  z-index: 999;
+}
+
+@mixin hyperlink {
+  color: var(--color-hyperlink);
+}
