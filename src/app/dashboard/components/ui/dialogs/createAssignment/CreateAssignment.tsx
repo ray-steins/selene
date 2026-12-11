@@ -22,6 +22,7 @@ import { createAssignment } from "@/actions/assignment";
 
 import style from './createAssignment.module.scss';
 import dialogStyle from '../dashboardDialogs.module.scss';
+import { useMyClasses } from "@/hooks/data/class/useMyClasses";
 
 function ClassSelect({ 
   classes,
@@ -109,11 +110,14 @@ function ClassSelect({
 }
 
 function CreateAssignmentForm() {
-  const [selectedClasses, setSelectedClasses] = useState<string[]>([]);
-  const { fieldNames } = usePrefix();
-
   const { addSnackbar } = useSnackbarContext();
   const { closeDialog } = useDialogContext();
+
+  const query = useMyClasses();
+  const userClasses = query.data;
+
+  const [selectedClasses, setSelectedClasses] = useState<string[]>([]);
+  const { fieldNames } = usePrefix();
 
   const handleSubmit = async (_state: void, formData: FormData) => {
     const entries = [...formData.entries()];
@@ -159,6 +163,12 @@ function CreateAssignmentForm() {
           </fieldset>
           <fieldset>
             <legend>Classes</legend>
+            <ClassSelect
+              classes={userClasses || []}
+
+              selectedClasses={selectedClasses}
+              setSelectedClasses={setSelectedClasses}
+            />
           </fieldset>
         </Form.InputSection>
         <Form.SubmitSection className={dialogStyle['dialog-form__actions']}>

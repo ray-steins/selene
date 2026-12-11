@@ -1,6 +1,6 @@
 'use client';
 
-import { AssignmentExtended } from "@/data/assignment";
+import type { AssignmentExtended } from "@/data/assignment";
 import { fixDate } from "@/lib/utils/dateUtils";
 import { notFound } from "next/navigation";
 

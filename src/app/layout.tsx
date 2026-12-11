@@ -10,6 +10,8 @@ import Toast, { ToastProvider } from "@/components/ui/toast/Toast";
 import AlertDialog, { AlertDialogProvider } from "@/components/ui/alertDialog/AlertDialog";
 import Dialog, { DialogProvider } from "@/components/ui/dialog/Dialog";
 import Snackbar, { SnackbarProvider } from "@/components/ui/snackbar/snackbar";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryProvider } from "@/contexts/Query";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -29,27 +31,29 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable}`}>
       <body>
-        <Tooltip.Provider
-          delayDuration={400}
-        >
-          <AlertDialogProvider>
-            <DialogProvider>
-              <ToastProvider>
-                <SnackbarProvider>
-                  <AlertDialog>
-                    <Dialog>
-                      <Toast>
-                        <Snackbar>
-                          { children }
-                        </Snackbar>
-                      </Toast>
-                    </Dialog>
-                  </AlertDialog>
-                </SnackbarProvider>
-              </ToastProvider>
-            </DialogProvider>
-          </AlertDialogProvider>
-        </Tooltip.Provider>
+        <QueryProvider>
+          <Tooltip.Provider
+            delayDuration={400}
+          >
+            <AlertDialogProvider>
+              <DialogProvider>
+                <ToastProvider>
+                  <SnackbarProvider>
+                    <AlertDialog>
+                      <Dialog>
+                        <Toast>
+                          <Snackbar>
+                            { children }
+                          </Snackbar>
+                        </Toast>
+                      </Dialog>
+                    </AlertDialog>
+                  </SnackbarProvider>
+                </ToastProvider>
+              </DialogProvider>
+            </AlertDialogProvider>
+          </Tooltip.Provider>
+        </QueryProvider>
       </body>
     </html>
   );

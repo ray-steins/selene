@@ -1,11 +1,13 @@
+'use server';
+
 import { ExpectedError } from "@/lib/errors";
 import { ClassRolesGetSchema } from "@/lib/schemas/class/ClassRoleSchema";
 import { DatabaseAction } from "@/types/Database";
 import { captureException } from "@sentry/nextjs";
 import { cache } from "react";
 import z from "zod";
-import { Prisma } from "@/generated/prisma";
 import { getCachedClassRoles } from "../cache/class/role";
+import { CompactClassRoles } from "./role-config";
 
 type ClassRoleGetPayload = (
   {
@@ -17,23 +19,6 @@ type ClassRoleGetPayload = (
   }
 )
 
-export const classArgs = {
-  select: {
-    classRoles: {
-      select: {
-        id: true,
-        name: true,
-        users: {
-          select: { name: true, id: true }
-        },
-        permissions: true
-      }
-    },
-  }
-} satisfies Prisma.ClassDefaultArgs;
-
-export type CompactClassRoles = Prisma.ClassGetPayload<typeof classArgs>['classRoles'];
-
 export const getClassRoles = cache(async (payload: ClassRoleGetPayload): DatabaseAction<CompactClassRoles, typeof ClassRolesGetSchema> => {
   const parsed = await ClassRolesGetSchema.safeParseAsync(payload);
   if (!parsed.success) return {
@@ -42,10 +27,10 @@ export const getClassRoles = cache(async (payload: ClassRoleGetPayload): Databas
     errors: z.treeifyError(parsed.error)
   }
 
-  const { id, slug } = parsed.data;
+  const { id, shortId } = parsed.data;
 
   try {
-    const res = await getCachedClassRoles(id, slug);
+    const res = await getCachedClassRoles(id, shortId);
 
     return {
       success: true,
@@ -60,7 +45,7 @@ export const getClassRoles = cache(async (payload: ClassRoleGetPayload): Databas
 
     captureException(error, {
       tags: { action: 'getClassRoles' },
-      extra: { id, slug }
+      extra: { id, shortId }
     });
 
     return {

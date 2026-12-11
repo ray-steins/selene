@@ -37,11 +37,6 @@ export const APP_NAVIGATION_ROUTES: Record<string, Record<string, AppNavigationI
       path: ROUTES.dashboard.assignments,
       icon: RESOURCE_ICONS.assignment
     },
-    classes: {
-      name: 'Classes',
-      path: ROUTES.dashboard.classes,
-      icon: RESOURCE_ICONS.class
-    },
     collections: {
       name: 'Collections',
       path: ROUTES.dashboard.collections,

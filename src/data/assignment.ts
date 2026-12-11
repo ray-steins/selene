@@ -1,4 +1,5 @@
-import { prisma } from "@/lib/prisma";
+'use server';
+
 import { Assignment, Prisma } from "@/generated/prisma/client";
 import { AssignmentGetSchema, UserAssignmentsGetSchema } from "@/lib/schemas/assignment/AssignmentSchema";
 import { DatabaseAction } from "@/types/Database";
@@ -8,18 +9,7 @@ import { captureException } from "@sentry/nextjs";
 import { getCachedAssignment, getCachedAssignments, getCachedUserAssignments } from "./cache/assignment";
 import { ExpectedError } from "@/lib/errors";
 import { UserClasses } from "./cache/class/class";
-
-export const assignmentExtension = {
-  include: {
-    classes: {
-      include: {
-        users: {
-          select: { id: true, completedAssignments: true },
-        },
-      },
-    },
-  },
-} satisfies Prisma.AssignmentDefaultArgs;
+import { assignmentExtension } from "./assignment-config";
 
 /**
  * The extended data are as follows:

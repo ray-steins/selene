@@ -35,6 +35,8 @@ export async function createAssignment(payload: {
     classId: string
   }>
 }): DatabaseAction<{}, typeof AssignmentCreateSchema> {
+  console.log('createAssignment server function payload:', payload)
+
   const parsed = await AssignmentCreateSchema.safeParseAsync(payload);
   if (!parsed.success) return {
     success: false,

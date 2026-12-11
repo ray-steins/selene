@@ -1,7 +1,6 @@
 import { Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
-import { getCurrentUser } from "@/data/user";
 import { ExpectedError } from "@/lib/errors";
 import { verifyAssignmentStatus } from "@/lib/assignments";
 
@@ -94,17 +93,8 @@ export const getCachedClass = unstable_cache(
 );
 
 export const getCachedUserClasses = unstable_cache(
-  async (userId?: string) => {
-    let id = userId;
-
-    if (!id) {
-      const currentUser = await getCurrentUser();
-      if (!currentUser) throw new ExpectedError('No sessioned user');
-
-      id = currentUser.id
-    }
-    
-    const result = await getUserClassDetails(id);
+  async (userId: string) => {
+    const result = await getUserClassDetails(userId);
     if (result === null) throw new ExpectedError('User not found');
 
     const completedAssignmentSlugs = new Set(result.completedAssignments.map(({ shortId }) => shortId));

@@ -5,7 +5,7 @@ import { DashboardPercentageContainer } from "../../components/ui/dashboardConta
 
 import style from './class-info.module.scss';
 import { filterAssignmentOnDue } from "@/lib/assignments";
-import { ClassExtended } from "@/data/cache/class/class";
+import type { ClassExtended } from "@/data/cache/class/class";
 
 export default function ClassSlugClient({
   data,

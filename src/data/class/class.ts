@@ -1,3 +1,5 @@
+'use server';
+
 import { Prisma } from "@/generated/prisma/client";
 import { DatabaseAction } from "@/types/Database";
 import { ClassGetSchema, UserClassGetSchema } from "@/lib/schemas/class/ClassShema";
@@ -6,6 +8,7 @@ import { cache } from "react";
 import { captureException } from "@sentry/nextjs";
 import { ExpectedError } from "@/lib/errors";
 import { ClassExtended, getCachedClass, getCachedClasses, getCachedUserClasses, UserClasses } from '../cache/class/class'
+import { getCurrentUser } from "@/data/user";
 
 type ClassGetPayload = (
   {
@@ -90,9 +93,15 @@ export const getUserClasses = cache(async (payload: { userId?: string }): Databa
     errors: z.treeifyError(parsed.error)
   }
 
-  const { userId } = parsed.data;
+  let { userId } = parsed.data;
 
   try {
+    if (!userId) {
+      const currentUser = await getCurrentUser();
+      if (!currentUser) throw new ExpectedError('No sessioned user');
+      userId = currentUser.id;
+    }
+
     const result = await getCachedUserClasses(userId);
     const updated = result.map(userClass => {
       const updatedAssignments = userClass.assignments.flatMap(assignment => ({

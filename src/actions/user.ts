@@ -11,7 +11,7 @@ import z from "zod";
 
 const MarkAssignmentSchema = z.object({
   id: ResourceIdSchema
-});
+}); 
 
 export async function markCompleteAssignmentForUser(payload: { id: string }): DatabaseAction<{}, typeof MarkAssignmentSchema> {
   const parsed = await MarkAssignmentSchema.safeParseAsync(payload);

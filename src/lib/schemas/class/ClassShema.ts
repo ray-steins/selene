@@ -39,5 +39,5 @@ export const ClassGetSchema = ResourceIdOrShortSchema.extend({
 });
 
 export const UserClassGetSchema = z.object({
-  userId: ResourceIdSchema
+  userId: ResourceIdSchema.optional()
 })

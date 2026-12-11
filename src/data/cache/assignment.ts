@@ -3,7 +3,7 @@ import { getUserClasses } from "../class/class";
 import { prisma } from "@/lib/prisma";
 import { verifyAssignmentStatus } from "@/lib/assignments";
 import { ExpectedError } from "@/lib/errors";
-import { assignmentExtension } from "../assignment";
+import { assignmentExtension } from "../assignment-config";
 
 export const getCachedAssignments = unstable_cache(
   async () => {
