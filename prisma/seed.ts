@@ -24,14 +24,17 @@ const roles = {
 } satisfies Record<string, Record<string, string[]>>
 
 async function seedClassRolesAndPerms() {
-  const res = await getClasses({ id: true });
-  if (!res.success) return;
+  const classes = await prisma.class.findMany({
+    select: { id: true }
+  });
 
-  const classes = res.data;
+  console.log('Initiating class roles and perms seed...');
 
   /** Class permissions seeding */
   const seedClassPermissions = async () => {
     if (!permissions.class) return;
+
+    console.log('Seeding class perms...');
     
     await Promise.all(permissions.class.map(async (permission, index) => {
       try {
@@ -58,19 +61,25 @@ async function seedClassRolesAndPerms() {
   const seedClassRoles = async () => {
     if (!roles.class) return;
 
+    console.log('Seeding class roles...');
+
     await Promise.all(Object.entries(roles.class).map(async ([role, permissions]) => {
       const permissionRecord = permissions.map(v => ({ name :v }));
 
       await Promise.all(classes.map(async ({ id: classId }) => {
+        const shortId = generateShortId();
+
         try {
           const result = await prisma.classRole.upsert({
             where: { name_classId: { name: role, classId } },
             update: {
-              permissions: { set: permissionRecord }
+              permissions: { set: permissionRecord },
+              shortId
             },
             create: {
               name: role,
               permissions: { connect: permissionRecord },
+              shortId,
               classId
             }
           });
@@ -85,7 +94,7 @@ async function seedClassRolesAndPerms() {
   }
 
   await seedClassPermissions();
-  await seedClassRoles();  
+  await seedClassRoles();   
 }
 
 async function populateClassShortId() {
@@ -141,7 +150,7 @@ async function populateAssignmentShortId() {
 }
 
 async function main() {
-  await populateClassShortId();
+  await seedClassRolesAndPerms();
 }
 
 main()

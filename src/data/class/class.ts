@@ -35,6 +35,13 @@ export const getClasses = cache(
         message: 'Classes fetched'
       }
     } catch (error) {
+      if (error instanceof ExpectedError) {
+        return {
+          success: false,
+          message: error.message
+        }
+      }
+
       captureException(error, {
         tags: { action: 'getClasses' }
       });
@@ -80,7 +87,7 @@ export const getClass = cache(async (payload: ClassGetPayload): DatabaseAction<C
 
     return {
       success: false,
-      message: 'An unexpected error occurred'
+      message: 'An unexpected error occurred',
     }
   }
 });

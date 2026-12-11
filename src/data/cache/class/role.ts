@@ -4,8 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";
 
 export const getCachedClassRoles = unstable_cache(
-  async (id?: string, slug?: string): Promise<CompactClassRoles> => {
-    if (!id && !slug) throw new Error('No given data');
+  async (id?: string, shortId?: string): Promise<CompactClassRoles> => {
+    if (!id && !shortId) throw new Error('No given data');
 
     {/** TODO: Transition to shortId for class roles */}
     const result = await prisma.class.findUnique({

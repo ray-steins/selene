@@ -12,9 +12,9 @@ import { CompactClassRoles } from "./role-config";
 type ClassRoleGetPayload = (
   {
     id: string,
-    slug?: never
+    shortId?: never
   } | {
-    slug: string,
+    shortId: string,
     id?: never
   }
 )
