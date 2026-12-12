@@ -13,7 +13,7 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/app";
 import { neutralizeString } from "@/lib/utils/stringUtils";
 import { TabProps } from "@/types/Tab";
-import { Tab } from "@/components/containers/tab/Tab";
+import { Tab } from "@/components/containers/tab/Tab"
 import { Separator } from "radix-ui";
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 
