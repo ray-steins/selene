@@ -67,11 +67,6 @@ export const getAssignment = cache(async (payload: AssignmentGetSinglePayload): 
 
   try {
     const result = await getCachedAssignment(id, shortId, userId);
-    if (result === null) return {
-      success: false,
-      data: null,
-      message: 'Assignment not found'
-    };
     
     const updated: AssignmentExtended = {
       ...result,

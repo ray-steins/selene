@@ -43,6 +43,7 @@ model User {
   completedAssignments Assignment[]
 
   classes          Class[]
+  classCollections ClassCollection[]
   ClassPermissions ClassPermission[]
   classRoles       ClassRole[]
 
@@ -150,6 +151,7 @@ model ClassCollection {
 
   classes     Class[]
   assignments Assignment[]
+  users       User[]
 
   @@map("class_collection")
 }

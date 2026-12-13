@@ -20,3 +20,7 @@ export const ClassCollectionGetSchema = z
     (id !== undefined) !== (path !== undefined)), {
     error: 'Either id, or shortId, or path can only be present'
   });
+
+export const UserClassCollectionGetSchema = z.object({
+  userId: ResourceIdSchema.optional()
+});

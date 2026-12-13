@@ -1,4 +1,5 @@
 import { getUserClasses } from '@/data/class/class';
+import { ExpectedError } from '@/lib/errors';
 import { useQuery } from '@tanstack/react-query';
 
 export function useMyClasses() {
@@ -7,7 +8,7 @@ export function useMyClasses() {
     queryFn: async () => {
       const result = await getUserClasses({});
       
-      if (!result.success) throw new Error(result.message);
+      if (!result.success) throw new ExpectedError(result.message);
       return result.data;
     },
   });

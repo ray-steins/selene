@@ -20,7 +20,7 @@ export const getCachedAssignment = unstable_cache(
       ...assignmentExtension 
     });
 
-    if (!result) return null;
+    if (!result) throw new ExpectedError('Assignment not found');
 
     if (userId) {
       const users = result.classes.flatMap(v => v.users);
