@@ -2,7 +2,7 @@
 
 import { getClasses } from "@/data/class/class";
 import { getCurrentUser } from "@/data/user";
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma"
 import { ClassAddUserSchema, ClassCreateSchema, ClassDeleteSchema, ClassRemoveUserSchema, ClassUpdateSchema } from "@/lib/schemas/class/ClassShema";

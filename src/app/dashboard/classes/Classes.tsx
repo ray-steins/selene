@@ -10,7 +10,7 @@ import SearchBar from "@/components/misc/searchbar/Searchbar";
 
 import style from './dashboard-classes.module.scss';
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
-import { Class } from "@/generated/prisma";
+import { Class } from "@/generated/prisma/client";
 
 import { customAlphabet } from 'nanoid' 
 import { generateShortId } from "@/lib/utils/stringUtils";

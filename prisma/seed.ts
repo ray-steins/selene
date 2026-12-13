@@ -2,7 +2,7 @@ import { APP_CONFIGS } from "@/constants/app";
 import { ClassPermissions } from "@/constants/permissions";
 import { ClassRolePermissions } from "@/constants/roles";
 import { getClasses } from "@/data/class/class";
-import { PrismaClient } from "@/generated/prisma";
+import { PrismaClient } from "@/generated/prisma/client";
 import { mapPermissions } from "@/lib/permissions";
 import { mapRolePermissions } from "@/lib/roles";
 import { generateShortId, neutralizeString } from "@/lib/utils/stringUtils";

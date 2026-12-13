@@ -1,6 +1,6 @@
 'use server';
 
-import { CollectionType } from "@/generated/prisma";
+import { CollectionType } from "@/generated/prisma/client";
 import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
 import { ClassCollectionCreateSchema } from "@/lib/schemas/class/ClassCollectionSchema";

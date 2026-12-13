@@ -1,4 +1,4 @@
-import { AssignmentStatus } from "@/generated/prisma";
+import { AssignmentStatus } from "@/generated/prisma/client";
 import { ClipboardCheck, Clock, LucideIcon, TriangleAlert } from "lucide-react";
 
 export const AssignmentStatusMap = {

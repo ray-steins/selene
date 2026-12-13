@@ -5,7 +5,7 @@ import { PrimaryButton } from "@/components/ui/button"
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import Dropdown from "@/components/ui/dropdown/dropdown";
 import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
-import { Class, ClassCollection } from "@/generated/prisma"
+import { Class, ClassCollection } from "@/generated/prisma/client"
 import { capitalize, generateShortId, neutralizeString } from "@/lib/utils/stringUtils"
 import { DatabaseAction } from "@/types/Database"
 import { DropdownConfig } from "@/types/Dropdown";

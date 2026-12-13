@@ -1,6 +1,6 @@
 'use server';
 
-import { ClassCollection } from "@/generated/prisma";
+import { ClassCollection } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { ClassCollectionGetSchema, UserClassCollectionGetSchema } from "@/lib/schemas/class/ClassCollectionSchema";
 import { DatabaseAction } from "@/types/Database";

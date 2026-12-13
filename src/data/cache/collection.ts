@@ -1,4 +1,4 @@
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { ExpectedError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
 import { unstable_cache } from "next/cache";

@@ -12,7 +12,7 @@ import { useSnackbarContext } from "@/components/ui/snackbar/snackbar";
 import { useDialogContext } from "@/components/ui/dialog/Dialog";
 import { ROUTES } from "@/constants/app";
 import { usePathname } from "next/navigation";
-import { CollectionType } from "@/generated/prisma";
+import { CollectionType } from "@/generated/prisma/client";
 
 function CreateCollectionForm() {
   const currentPath = usePathname();

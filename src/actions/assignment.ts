@@ -1,6 +1,6 @@
 'use server';
 
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { AssignmentCreateSchema, AssignmentDeleteSchema } from "@/lib/schemas/assignment/AssignmentSchema";
 import { generateShortId } from "@/lib/utils/stringUtils";

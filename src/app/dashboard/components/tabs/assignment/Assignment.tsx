@@ -5,7 +5,7 @@ import DashboardContainer, { DashboardMinorContainer } from "../../ui/dashboardC
 import { AssignmentWithClass, filterAssignmentOnDue } from "@/lib/assignments";
 
 import style from './assignment.module.scss';
-import { AssignmentStatus } from "@/generated/prisma";
+import { AssignmentStatus } from "@/generated/prisma/client";
 import { AssignmentStatusMap } from "@/constants/assignments";
 import AssignmentList from "../../ui/assignmentList/assignmentList";
 import { convertCamel } from "@/lib/utils/stringUtils";
