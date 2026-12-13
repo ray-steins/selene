@@ -1,3 +1,5 @@
+import type { Role, RolesMap } from "@/types/Roles";
+
 export function mapRolePermissions(roleMap: RolesMap, permissions: string[]) {
   const mapRole = (
     items: Role,

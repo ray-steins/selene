@@ -1,12 +1,10 @@
 'use server';
 
-import { APP_CONFIGS } from "@/constants/app";
-import { Assignment, Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma";
 import { prisma } from "@/lib/prisma";
 import { AssignmentCreateSchema, AssignmentDeleteSchema } from "@/lib/schemas/assignment/AssignmentSchema";
-import { generateShortId, neutralizeString } from "@/lib/utils/stringUtils";
+import { generateShortId } from "@/lib/utils/stringUtils";
 import { DatabaseAction } from "@/types/Database";
-import { customAlphabet } from "nanoid";
 import z from "zod";
 
 import { captureException } from "@sentry/nextjs";
