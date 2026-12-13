@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { AssignmentSchema } from "@/lib/schemas/WorksShema";
-import { neutralizeString } from "@/lib/stringUtils";
+import { generateShortId } from "@/lib/utils/stringUtils";
 import { NextResponse } from "next/server";
 import z from "zod";
 
@@ -34,9 +34,16 @@ export async function POST(req: Request) {
 
   try {
     const data = parsed.data;
-    const slug = neutralizeString(data.title);
+    const shortId = generateShortId();
 
-    const existing = await prisma.assignment.findUnique({ where: { slug } });
+    const existing = await prisma.assignment.findFirst({
+      where: {
+        title: data.title,
+        classes: {
+          some: { id: { in: Object.values(body.classes).map((c) => c.classId) } }
+        }
+      }
+    });
     if (existing) {
       return NextResponse.json(
         { message: 'An assignment with this exact title alraedy exists.' },
@@ -52,7 +59,7 @@ export async function POST(req: Request) {
     const asgmnt = await prisma.assignment.create({
       data: {
         ...data,
-        slug,
+        shortId,
         submissionDate,
         totalScore,
         classes: {

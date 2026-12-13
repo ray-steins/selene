@@ -1,4 +1,4 @@
-import { CompactClassRoles } from "@/data/class/role";
+import type { CompactClassRoles } from "@/data/class/role-config";
 import { sortPrefixMapArray } from "@/lib/utils/prefix";
 import { capitalize } from "@/lib/utils/stringUtils";
 
