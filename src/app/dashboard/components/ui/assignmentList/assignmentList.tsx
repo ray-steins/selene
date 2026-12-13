@@ -1,6 +1,5 @@
 'use client';
 
-import { Assignment } from '@/generated/prisma';
 import style from './assignment-list.module.scss';
 import TableAssignmentList from './displayType/table/table';
 import { JSX } from 'react';
