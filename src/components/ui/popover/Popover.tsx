@@ -1,6 +1,6 @@
 'use client';
 
-import * as RadixPopover from '@radix-ui/react-popover';
+import { Popover as RadixPopover } from 'radix-ui';
 import { X } from 'lucide-react';
 import { ComponentPropsWithoutRef } from 'react';
 
